@@ -6,7 +6,7 @@ import {
   resolveActiveSection,
   resolveInitialTheme,
 } from '../portfolioUtils'
-import { PROJECTS } from '../../data/portfolio'
+import { NAV_ITEMS, PROJECTS } from '../../data/portfolio'
 
 describe('portfolioUtils', () => {
   describe('getFeaturedProjects', () => {
@@ -98,6 +98,19 @@ describe('portfolioUtils', () => {
 
     it('clamps to the last section when scrolled to the bottom of the page', () => {
       expect(resolveActiveSection(offsets, 736, 800, 1536)).toBe('contact')
+    })
+  })
+
+  describe('NAV_ITEMS', () => {
+    it('matches the vertical section order on the page with skills before projects', () => {
+      expect(NAV_ITEMS.map((item) => item.id)).toEqual([
+        'home',
+        'about',
+        'skills',
+        'projects',
+        'interests',
+        'contact',
+      ])
     })
   })
 

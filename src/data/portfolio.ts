@@ -3,8 +3,8 @@ export type ThemeMode = 'dark' | 'pastel'
 export type NavSectionId =
   | 'home'
   | 'about'
-  | 'projects'
   | 'skills'
+  | 'projects'
   | 'interests'
   | 'contact'
 
@@ -123,8 +123,8 @@ export const PROFILE = {
 export const NAV_ITEMS: NavItem[] = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
-  { id: 'projects', label: 'Projects' },
   { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Projects' },
   { id: 'interests', label: 'Interests' },
   { id: 'contact', label: 'Contact' },
 ]
