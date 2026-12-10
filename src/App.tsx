@@ -7,8 +7,13 @@ import {
   type ScrollSpyLock,
   type SectionOffset,
 } from './lib/portfolioUtils'
+import {
+  PORTFOLIO_PRELOAD_ASSETS,
+  preloadPortfolioAssets,
+} from './lib/assetPreloader'
 import { AmbientBackdrop } from './components/AmbientBackdrop'
 import { Navbar } from './components/Navbar'
+import { PortfolioLoader } from './components/PortfolioLoader'
 import { SparkleShower, type SparkleShowerHandle } from './components/SparkleShower'
 import { HeroSection } from './components/HeroSection'
 import { AboutSection } from './components/AboutSection'
@@ -42,6 +47,8 @@ export default function App() {
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null)
   const [contactModalOpen, setContactModalOpen] = useState(false)
   const [hasOpenedContact, setHasOpenedContact] = useState(false)
+  const [loaderPhase, setLoaderPhase] = useState<'loading' | 'exiting' | 'done'>('loading')
+  const [loadProgress, setLoadProgress] = useState(0)
 
   const mainRef = useRef<HTMLElement | null>(null)
   const sparkleShowerRef = useRef<SparkleShowerHandle | null>(null)
@@ -57,6 +64,52 @@ export default function App() {
     if (scrollSettleTimerRef.current !== null) {
       window.clearTimeout(scrollSettleTimerRef.current)
       scrollSettleTimerRef.current = null
+    }
+  }, [])
+
+  useEffect(() => {
+    let cancelled = false
+    const prevOverflow = document.documentElement.style.overflow
+    document.documentElement.style.overflow = 'hidden'
+
+    let floorTimer: number | null = null
+    let holdTimer: number | null = null
+    let exitTimer: number | null = null
+
+    const minFloorPromise = new Promise<void>((resolve) => {
+      floorTimer = window.setTimeout(resolve, 350)
+    })
+
+    const preloadPromise = preloadPortfolioAssets(PORTFOLIO_PRELOAD_ASSETS, {
+      timeoutMs: 4500,
+      onProgress: (p) => {
+        if (!cancelled) {
+          setLoadProgress((prev) => (p > prev ? p : prev))
+        }
+      },
+    })
+
+    Promise.all([preloadPromise, minFloorPromise]).then(() => {
+      if (cancelled) return
+      setLoadProgress(1)
+      holdTimer = window.setTimeout(() => {
+        if (cancelled) return
+        setLoaderPhase('exiting')
+        document.documentElement.style.overflow = prevOverflow
+        exitTimer = window.setTimeout(() => {
+          if (!cancelled) {
+            setLoaderPhase('done')
+          }
+        }, 300)
+      }, 120)
+    })
+
+    return () => {
+      cancelled = true
+      document.documentElement.style.overflow = prevOverflow
+      if (floorTimer !== null) window.clearTimeout(floorTimer)
+      if (holdTimer !== null) window.clearTimeout(holdTimer)
+      if (exitTimer !== null) window.clearTimeout(exitTimer)
     }
   }, [])
 
@@ -248,11 +301,17 @@ export default function App() {
     sparkleShowerRef.current?.trigger()
   }, [])
 
+  const animationsPaused = loaderPhase === 'loading'
+
   return (
     <div
       className="relative min-h-screen w-full overflow-x-clip text-[var(--text-primary)]"
       style={{ background: 'var(--bg-atmosphere)' }}
     >
+      {loaderPhase !== 'done' && (
+        <PortfolioLoader progress={loadProgress} phase={loaderPhase} />
+      )}
+
       <Navbar
         activeSection={activeSection}
         theme={theme}
@@ -264,16 +323,23 @@ export default function App() {
       <SparkleShower ref={sparkleShowerRef} />
 
       <main ref={mainRef} className="relative">
-        <AmbientBackdrop />
+        <AmbientBackdrop paused={animationsPaused} />
         <HeroSection
           onViewProjects={handleViewProjects}
           onContactMe={handleOpenContact}
+          animationsPaused={animationsPaused}
         />
-        <AboutSection />
-        <SkillsSection />
-        <ProjectsSection onOpenAllProjects={handleOpenProjectsModal} />
-        <InterestsSection />
-        <ConnectSection onOpenContact={handleOpenContact} />
+        <AboutSection animationsPaused={animationsPaused} />
+        <SkillsSection animationsPaused={animationsPaused} />
+        <ProjectsSection
+          onOpenAllProjects={handleOpenProjectsModal}
+          animationsPaused={animationsPaused}
+        />
+        <InterestsSection animationsPaused={animationsPaused} />
+        <ConnectSection
+          onOpenContact={handleOpenContact}
+          animationsPaused={animationsPaused}
+        />
       </main>
 
       <Footer />
