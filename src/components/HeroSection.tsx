@@ -24,7 +24,7 @@ export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
   return (
     <section
       id="home"
-      className="relative z-10 mx-auto max-w-[1140px] px-5 pt-2.5 pb-4 sm:px-6 sm:pt-3 sm:pb-4"
+      className="relative z-10 mx-auto max-w-[1140px] px-5 pt-2 pb-3 sm:px-6 sm:pt-2.5 sm:pb-3"
     >
       <div className="grid grid-cols-1 items-center gap-5 lg:grid-cols-[48%_52%] lg:gap-2">
         {/* Left Typography & CTAs */}
@@ -95,7 +95,7 @@ export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
             src="/assets/stickers/bow-outline-purple.png"
             alt=""
             aria-hidden="true"
-            className="pointer-events-none hidden lg:block absolute -right-5 bottom-0 w-[44px] anim-float-gentle opacity-95 drop-shadow-[0_4px_12px_rgba(165,103,238,0.45)]"
+            className="pointer-events-none hidden lg:block absolute -right-7 bottom-2 w-[52px] anim-float-gentle opacity-95 drop-shadow-[0_4px_12px_rgba(165,103,238,0.5)]"
             style={{ animationDelay: '1.2s' }}
           />
           <SparkleStar className="pointer-events-none hidden lg:block absolute right-8 top-0 h-4 w-4 text-[var(--text-hand)] anim-sparkle" />
@@ -106,9 +106,11 @@ export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
         </div>
 
         {/* Right Tilted Portrait Frame + Room Backdrop + Peeking Kuromi */}
-        <div className="relative flex justify-center lg:justify-end pt-1 pb-3 lg:pr-6">
-          <p className="pointer-events-none absolute -top-2 right-2 sm:right-0 z-20 font-hand text-[20px] sm:text-[21px] font-semibold text-[var(--text-hand)] rotate-[6deg] anim-script-sway">
-            Nice to meet you! ♡
+        <div className="relative flex justify-center lg:justify-end pt-1 pb-2 lg:pr-6">
+          <p className="pointer-events-none absolute -top-1 right-2 sm:right-0 z-20 font-hand text-[20px] sm:text-[21px] font-semibold leading-[1.02] text-center text-[var(--text-hand)] rotate-[6deg] anim-script-sway">
+            Nice to
+            <br />
+            meet you! ♡
           </p>
 
           {/* Subtle right-side peeking Kuromi poster slip behind main tilted card */}
@@ -124,8 +126,8 @@ export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
           </div>
 
           {/* Tilted Hero Portrait Card */}
-          <div className="group relative w-full max-w-[408px]">
-            <div className="relative aspect-[4/3.12] w-full rotate-[7deg] overflow-hidden rounded-[22px] tilted-frame-glow bg-[#1a0d30] transition-transform duration-300 ease-out group-hover:rotate-[5deg]">
+          <div className="group relative w-full max-w-[420px]">
+            <div className="relative aspect-[4/3.22] w-full rotate-[7deg] overflow-hidden rounded-[22px] tilted-frame-glow bg-[#1a0d30] transition-transform duration-300 ease-out group-hover:rotate-[5deg]">
               <img
                 src="/assets/backdrops/hero-room.png"
                 alt=""
@@ -134,7 +136,7 @@ export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#190b2e]/80 via-[#241142]/10 to-[#2e1554]/28"
+                className="absolute inset-0 bg-gradient-to-t from-[#190b2e]/82 via-[#241142]/10 to-[#2e1554]/28"
               />
               <div
                 aria-hidden="true"
@@ -145,13 +147,17 @@ export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
               <img
                 src="/assets/portraits/hero-grace.webp"
                 alt="Portrait of Mary Grace V. Soronio"
-                className="relative z-10 mx-auto mt-auto h-[97%] w-[92%] object-contain object-bottom brightness-[0.92] contrast-[1.05] saturate-[0.95] drop-shadow-[0_0_22px_rgba(92,42,168,0.55)]"
+                className="relative z-10 mx-auto mt-auto h-[97%] w-[92%] object-contain object-bottom brightness-[0.89] contrast-[1.06] saturate-[0.94] drop-shadow-[0_0_22px_rgba(92,42,168,0.58)]"
               />
 
-              {/* Soft ambient shadow blend over lower portrait edge */}
+              {/* Edge-softening atmospheric vignette so portrait merges naturally */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[28%] bg-gradient-to-t from-[#1a0b30]/65 via-[#251042]/20 to-transparent"
+                className="pointer-events-none absolute inset-0 z-20 bg-[radial-gradient(ellipse_at_50%_40%,transparent_44%,rgba(21,10,40,0.72)_100%)]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[28%] bg-gradient-to-t from-[#1a0b30]/70 via-[#251042]/24 to-transparent"
               />
             </div>
 

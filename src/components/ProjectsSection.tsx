@@ -17,7 +17,7 @@ export function ProjectsSection({ onOpenAllProjects }: ProjectsSectionProps) {
   return (
     <section
       id="projects"
-      className="relative z-10 mx-auto max-w-[1140px] px-5 pt-1 pb-3.5 sm:px-6 sm:pb-4"
+      className="relative z-10 mx-auto max-w-[1140px] px-5 pt-0.5 pb-2.5 sm:px-6 sm:pb-3"
     >
       {/* Header Row */}
       <div className="mb-2.5 flex flex-wrap items-center justify-between gap-3">

@@ -18,7 +18,7 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="relative z-10 mx-auto max-w-[1140px] px-5 pt-1 pb-3.5 sm:px-6 sm:pb-4"
+      className="relative z-10 mx-auto max-w-[1140px] px-5 pt-0.5 pb-2.5 sm:px-6 sm:pb-3"
     >
       {/* Section Heading */}
       <div className="mb-2 flex items-center gap-2">
@@ -108,11 +108,15 @@ export function AboutSection() {
               <img
                 src="/assets/portraits/about-grace.webp"
                 alt="Grace winking cheerfully"
-                className="relative z-10 mx-auto mt-auto h-[98%] w-[94%] object-contain object-bottom brightness-[0.93] contrast-[1.04] drop-shadow-[0_0_16px_rgba(62,28,118,0.65)]"
+                className="relative z-10 mx-auto mt-auto h-[98%] w-[94%] object-contain object-bottom brightness-[0.9] contrast-[1.05] drop-shadow-[0_0_16px_rgba(62,28,118,0.65)]"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[24%] bg-gradient-to-t from-[#190a2d]/60 via-transparent to-transparent"
+                className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(ellipse_at_50%_40%,transparent_44%,rgba(22,10,42,0.68)_100%)]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[26%] bg-gradient-to-t from-[#190a2d]/68 via-transparent to-transparent"
               />
               <img
                 src="/assets/stickers/kuromi-hug-plush-sitting.png"

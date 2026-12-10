@@ -6,7 +6,7 @@ export function InterestsSection() {
   return (
     <section
       id="interests"
-      className="relative z-10 mx-auto max-w-[1140px] px-5 pt-1 pb-3.5 sm:px-6 sm:pb-4"
+      className="relative z-10 mx-auto max-w-[1140px] px-5 pt-0.5 pb-2.5 sm:px-6 sm:pb-3"
     >
       {/* Header */}
       <div className="mb-2.5 flex items-center gap-2">

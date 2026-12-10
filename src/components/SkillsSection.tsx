@@ -44,7 +44,7 @@ export function SkillsSection() {
   return (
     <section
       id="skills"
-      className="relative z-10 mx-auto max-w-[1140px] px-5 pt-1 pb-3.5 sm:px-6 sm:pb-4"
+      className="relative z-10 mx-auto max-w-[1140px] px-5 pt-0.5 pb-2.5 sm:px-6 sm:pb-3"
     >
       {/* Clean Header matching reference (hover detail anchored without wrapping height) */}
       <div className="relative mb-2.5 flex items-center justify-between gap-3">

@@ -203,7 +203,7 @@ export const PROJECTS: ProjectItem[] = [
     id: 'fermonitor',
     title: 'FERMONITOR: ML E-Nose',
     shortDesc:
-      'ML-driven IoT electronic nose monitoring shrimp paste fermentation in real time.',
+      'ML-driven IoT electronic nose monitoring shrimp paste fermentation.',
     fullDesc:
       'Undergraduate Thesis (In Progress). Leading hardware-software integration for a non-invasive electronic nose using MQ-137, MQ-136, MQ-135, and NDIR CO2 gas sensors with a 16-bit ADS1115 ADC and edge machine learning to classify fermentation states (Normal, At-Risk, Possible Spoilage).',
     category: 'iot',

@@ -1,4 +1,4 @@
-import { Cpu, Globe, Linkedin, Mail, Send } from 'lucide-react'
+import { ArrowRight, Cpu, Globe, Linkedin, Mail } from 'lucide-react'
 import { PROFILE } from '../data/portfolio'
 import { SketchyHeartIcon } from './KawaiiIcons'
 
@@ -45,7 +45,7 @@ export function ConnectSection({ onOpenContact }: ConnectSectionProps) {
           >
             <Mail className="h-3.5 w-3.5" />
             <span>Send a Message</span>
-            <Send className="h-3.5 w-3.5" />
+            <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>
 
@@ -141,7 +141,7 @@ export function ConnectSection({ onOpenContact }: ConnectSectionProps) {
             {/* Speech Bubble */}
             <div className="relative -ml-3 -mt-12 z-20 anim-bubble-float">
               <div
-                className="relative rounded-[28px] px-4 py-2 shadow-[0_10px_28px_rgba(126,70,214,0.38)]"
+                className="relative rounded-[9999px] px-5 py-2.5 shadow-[0_10px_28px_rgba(126,70,214,0.42)]"
                 style={{
                   backgroundColor: 'var(--bg-bubble)',
                   color: 'var(--text-on-bubble)',
