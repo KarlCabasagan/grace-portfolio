@@ -54,7 +54,7 @@
   --silk-rim-stroke: #e9d3ff;
   --silk-rim-halo: #b985f5;
   --star-color: #f0e2ff;
-  --hero-bleed-opacity: 0.58;
+  --hero-bleed-opacity: 0.32;
   --frame-border: rgba(210, 178, 252, 0.55);
   --ease-out-ui: cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -110,7 +110,7 @@
   --silk-rim-stroke: #ffffff;
   --silk-rim-halo: #a470ef;
   --star-color: #7c3aed;
-  --hero-bleed-opacity: 0.28;
+  --hero-bleed-opacity: 0.18;
   --frame-border: rgba(126, 67, 206, 0.55);
 }
 

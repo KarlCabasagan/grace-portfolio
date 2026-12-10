@@ -114,15 +114,19 @@ export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
             style={{
               opacity: 'var(--hero-bleed-opacity)',
               maskImage:
-                'radial-gradient(ellipse 68% 66% at 56% 48%, black 22%, rgba(0,0,0,0.55) 54%, transparent 82%)',
+                'radial-gradient(ellipse 62% 58% at 58% 48%, black 14%, rgba(0,0,0,0.42) 44%, transparent 74%)',
               WebkitMaskImage:
-                'radial-gradient(ellipse 68% 66% at 56% 48%, black 22%, rgba(0,0,0,0.55) 54%, transparent 82%)',
+                'radial-gradient(ellipse 62% 58% at 58% 48%, black 14%, rgba(0,0,0,0.42) 44%, transparent 74%)',
             }}
           >
             <img
               src="/assets/backdrops/hero-collage-bleed.png"
               alt=""
               className="h-full w-full object-cover object-center"
+            />
+            <div
+              className="absolute inset-0 opacity-32"
+              style={{ backgroundColor: 'var(--bg-canvas)' }}
             />
           </div>
 
@@ -134,12 +138,6 @@ export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
 
           {/* Tilted Hero Portrait Card + Layered Behind-Frame Collage */}
           <div className="group relative w-full max-w-[495px]">
-            {/* Dreamy lilac-violet back-halo glow */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-4 z-0 rounded-[36px] blur-[44px] bg-[radial-gradient(circle,rgba(196,152,255,0.44),rgba(145,86,232,0.16)_60%,transparent_80%)]"
-            />
-
             {/* Subtle back-left offset lilac frosted frame accent */}
             <div
               aria-hidden="true"
