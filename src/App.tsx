@@ -58,6 +58,7 @@ export default function App() {
   const scrollSettleTimerRef = useRef<number | null>(null)
   const scrollRafRef = useRef<number | null>(null)
   const measureRafRef = useRef<number | null>(null)
+  const themeSaveTimerRef = useRef<number | null>(null)
 
   const releaseScrollLock = useCallback(() => {
     scrollLockRef.current = null
@@ -114,13 +115,18 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme
-    try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, theme)
-    } catch {
-      // Ignore storage failures in restricted contexts
+    if (document.documentElement.dataset.theme !== theme) {
+      document.documentElement.dataset.theme = theme
     }
   }, [theme])
+
+  useEffect(() => {
+    return () => {
+      if (themeSaveTimerRef.current !== null) {
+        window.clearTimeout(themeSaveTimerRef.current)
+      }
+    }
+  }, [])
 
   useEffect(() => {
     const syncSectionMetrics = () => {
@@ -271,7 +277,21 @@ export default function App() {
   )
 
   const handleToggleTheme = useCallback(() => {
-    setTheme((prev) => (prev === 'dark' ? 'pastel' : 'dark'))
+    const next: ThemeMode =
+      document.documentElement.dataset.theme === 'pastel' ? 'dark' : 'pastel'
+    document.documentElement.dataset.theme = next
+    setTheme(next)
+    if (themeSaveTimerRef.current !== null) {
+      window.clearTimeout(themeSaveTimerRef.current)
+    }
+    themeSaveTimerRef.current = window.setTimeout(() => {
+      themeSaveTimerRef.current = null
+      try {
+        window.localStorage.setItem(THEME_STORAGE_KEY, next)
+      } catch {
+        // Ignore storage failures in restricted contexts
+      }
+    }, 0)
   }, [])
 
   const handleViewProjects = useCallback(() => {
