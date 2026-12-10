@@ -443,6 +443,24 @@
   animation: confetti-burst 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+[data-anim-paused="true"] .anim-kuromi-bob,
+[data-anim-paused="true"] .anim-kuromi-snuggle,
+[data-anim-paused="true"] .anim-crown-rock,
+[data-anim-paused="true"] .anim-sparkle,
+[data-anim-paused="true"] .anim-float-gentle,
+[data-anim-paused="true"] .anim-bubble-float,
+[data-anim-paused="true"] .anim-heart-rise,
+[data-anim-paused="true"] .anim-silk-sheen,
+[data-anim-paused="true"] .anim-star-twinkle,
+[data-anim-paused="true"] .anim-script-sway {
+  animation-play-state: paused;
+}
+
+.cv-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

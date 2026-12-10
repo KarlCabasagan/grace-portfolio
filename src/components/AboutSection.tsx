@@ -1,5 +1,6 @@
 import { Calendar, GraduationCap, MapPin } from 'lucide-react'
 import { PROFILE } from '../data/portfolio'
+import { useSectionInView } from '../hooks/useSectionInView'
 import { KuromiEmblemIcon, SketchyHeartIcon } from './KawaiiIcons'
 
 function InfoRowIcon({ icon }: { icon: 'cap' | 'calendar' | 'pin' }) {
@@ -14,11 +15,19 @@ function InfoRowIcon({ icon }: { icon: 'cap' | 'calendar' | 'pin' }) {
   }
 }
 
-export function AboutSection() {
+interface AboutSectionProps {
+  animationsPaused?: boolean
+}
+
+export function AboutSection({ animationsPaused = false }: AboutSectionProps) {
+  const { ref, inView } = useSectionInView(false)
+
   return (
     <section
+      ref={ref}
       id="about"
-      className="relative z-10 mx-auto max-w-[1200px] scroll-mt-20 px-6 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28"
+      data-anim-paused={animationsPaused || !inView ? 'true' : undefined}
+      className="cv-section relative z-10 mx-auto max-w-[1200px] scroll-mt-20 px-6 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28"
     >
       {/* Section Heading */}
       <div className="mb-10 sm:mb-12 flex items-center gap-3">

@@ -9,6 +9,7 @@ import {
   Users,
 } from 'lucide-react'
 import { EXTRA_TOOLS, SKILL_TILES, TOOL_LOGOS, type SkillTile } from '../data/portfolio'
+import { useSectionInView } from '../hooks/useSectionInView'
 import { GamepadIcon, SketchyHeartIcon, SparkleStar, TechLogo } from './KawaiiIcons'
 
 function SkillIcon({ iconName }: { iconName: SkillTile['iconName'] }) {
@@ -32,16 +33,23 @@ function SkillIcon({ iconName }: { iconName: SkillTile['iconName'] }) {
   }
 }
 
-export function SkillsSection() {
+interface SkillsSectionProps {
+  animationsPaused?: boolean
+}
+
+export function SkillsSection({ animationsPaused = false }: SkillsSectionProps) {
   const [hoveredTool, setHoveredTool] = useState<string | null>(null)
+  const { ref, inView } = useSectionInView(false)
 
   const activeToolNote =
     TOOL_LOGOS.find((t) => t.id === hoveredTool)?.note ?? null
 
   return (
     <section
+      ref={ref}
       id="skills"
-      className="relative z-10 mx-auto max-w-[1200px] scroll-mt-20 px-6 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28"
+      data-anim-paused={animationsPaused || !inView ? 'true' : undefined}
+      className="cv-section relative z-10 mx-auto max-w-[1200px] scroll-mt-20 px-6 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28"
     >
       {/* Header Row */}
       <div className="relative mb-10 sm:mb-12 flex flex-wrap items-center justify-between gap-4">

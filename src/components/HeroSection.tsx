@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ArrowRight, Laptop, Mail } from 'lucide-react'
 import { PROFILE } from '../data/portfolio'
+import { useSectionInView } from '../hooks/useSectionInView'
 import {
   HeroUnderlineSwoosh,
   SketchyCrownIcon,
@@ -11,10 +12,16 @@ import {
 interface HeroSectionProps {
   onViewProjects: () => void
   onContactMe: () => void
+  animationsPaused?: boolean
 }
 
-export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
+export function HeroSection({
+  onViewProjects,
+  onContactMe,
+  animationsPaused = false,
+}: HeroSectionProps) {
   const [kuromiPop, setKuromiPop] = useState(false)
+  const { ref, inView } = useSectionInView(true)
 
   const handleKuromiBoop = () => {
     setKuromiPop(true)
@@ -23,7 +30,9 @@ export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
 
   return (
     <section
+      ref={ref}
       id="home"
+      data-anim-paused={animationsPaused || !inView ? 'true' : undefined}
       className="relative z-10 mx-auto flex min-h-[calc(100svh-68px)] lg:min-h-[min(86svh,820px)] max-w-[1200px] items-center scroll-mt-20 px-6 py-14 sm:px-8 sm:py-20 lg:px-10 lg:py-24"
     >
       <div className="relative z-10 grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-[50%_50%] lg:gap-12">

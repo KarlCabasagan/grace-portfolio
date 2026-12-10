@@ -1,71 +1,273 @@
-import type { CSSProperties } from 'react'
+import { useEffect, useRef } from 'react'
 
 interface SparkleSpot {
-  top: string
-  left: string
+  topPct: number
+  leftPct: number
   size: number
-  delay: string
-  opacity?: number
+  delaySec: number
+  opacity: number
 }
 
 interface StarDot {
-  top: string
-  left: string
-  sizeClass: string
-  delay: string
+  topPct: number
+  leftPct: number
+  radius: number
+  delaySec: number
   opacity: number
 }
 
 const SPARKLES: SparkleSpot[] = [
-  { top: '3.6%', left: '4.6%', size: 17, delay: '0s', opacity: 0.94 },
-  { top: '7.5%', left: '46.2%', size: 11, delay: '0.7s', opacity: 0.78 },
-  { top: '13.5%', left: '2.1%', size: 12, delay: '1.3s', opacity: 0.7 },
-  { top: '19.5%', left: '43.4%', size: 10, delay: '1.8s', opacity: 0.68 },
-  { top: '26.5%', left: '96.6%', size: 12, delay: '0.4s', opacity: 0.8 },
-  { top: '33%', left: '24%', size: 10, delay: '1.1s', opacity: 0.62 },
-  { top: '39.5%', left: '34.5%', size: 10, delay: '1.5s', opacity: 0.65 },
-  { top: '46%', left: '89.5%', size: 13, delay: '0.8s', opacity: 0.74 },
-  { top: '53.5%', left: '2.4%', size: 11, delay: '0.5s', opacity: 0.72 },
-  { top: '61.5%', left: '77.5%', size: 16, delay: '1.4s', opacity: 0.94 },
-  { top: '67.5%', left: '95.8%', size: 11, delay: '0.9s', opacity: 0.68 },
-  { top: '73.5%', left: '1.8%', size: 10, delay: '1.2s', opacity: 0.62 },
-  { top: '79.5%', left: '97.1%', size: 11, delay: '1.7s', opacity: 0.7 },
-  { top: '85.5%', left: '6.6%', size: 10, delay: '0.2s', opacity: 0.58 },
-  { top: '91.2%', left: '70.4%', size: 12, delay: '1.1s', opacity: 0.74 },
-  { top: '95.4%', left: '82.5%', size: 11, delay: '0.6s', opacity: 0.7 },
+  { topPct: 0.036, leftPct: 0.046, size: 17, delaySec: 0, opacity: 0.94 },
+  { topPct: 0.075, leftPct: 0.462, size: 11, delaySec: 0.7, opacity: 0.78 },
+  { topPct: 0.135, leftPct: 0.021, size: 12, delaySec: 1.3, opacity: 0.7 },
+  { topPct: 0.195, leftPct: 0.434, size: 10, delaySec: 1.8, opacity: 0.68 },
+  { topPct: 0.265, leftPct: 0.966, size: 12, delaySec: 0.4, opacity: 0.8 },
+  { topPct: 0.33, leftPct: 0.24, size: 10, delaySec: 1.1, opacity: 0.62 },
+  { topPct: 0.395, leftPct: 0.345, size: 10, delaySec: 1.5, opacity: 0.65 },
+  { topPct: 0.46, leftPct: 0.895, size: 13, delaySec: 0.8, opacity: 0.74 },
+  { topPct: 0.535, leftPct: 0.024, size: 11, delaySec: 0.5, opacity: 0.72 },
+  { topPct: 0.615, leftPct: 0.775, size: 16, delaySec: 1.4, opacity: 0.94 },
+  { topPct: 0.675, leftPct: 0.958, size: 11, delaySec: 0.9, opacity: 0.68 },
+  { topPct: 0.735, leftPct: 0.018, size: 10, delaySec: 1.2, opacity: 0.62 },
+  { topPct: 0.795, leftPct: 0.971, size: 11, delaySec: 1.7, opacity: 0.7 },
+  { topPct: 0.855, leftPct: 0.066, size: 10, delaySec: 0.2, opacity: 0.58 },
+  { topPct: 0.912, leftPct: 0.704, size: 12, delaySec: 1.1, opacity: 0.74 },
+  { topPct: 0.954, leftPct: 0.825, size: 11, delaySec: 0.6, opacity: 0.7 },
 ]
 
 const STAR_DOTS: StarDot[] = [
-  { top: '5.5%', left: '16%', sizeClass: 'h-[2px] w-[2px]', delay: '0.2s', opacity: 0.7 },
-  { top: '10.2%', left: '37%', sizeClass: 'h-[2.5px] w-[2.5px]', delay: '1.4s', opacity: 0.62 },
-  { top: '16.8%', left: '11%', sizeClass: 'h-[2px] w-[2px]', delay: '2.1s', opacity: 0.56 },
-  { top: '21.4%', left: '52%', sizeClass: 'h-[2px] w-[2px]', delay: '0.8s', opacity: 0.66 },
-  { top: '23.2%', left: '8%', sizeClass: 'h-[2.5px] w-[2.5px]', delay: '1.7s', opacity: 0.72 },
-  { top: '27.8%', left: '41%', sizeClass: 'h-[2px] w-[2px]', delay: '2.6s', opacity: 0.58 },
-  { top: '34.5%', left: '88%', sizeClass: 'h-[2px] w-[2px]', delay: '0.5s', opacity: 0.64 },
-  { top: '41.2%', left: '12%', sizeClass: 'h-[2.5px] w-[2.5px]', delay: '1.9s', opacity: 0.62 },
-  { top: '47.5%', left: '61%', sizeClass: 'h-[2px] w-[2px]', delay: '3.0s', opacity: 0.55 },
-  { top: '52.2%', left: '92%', sizeClass: 'h-[2px] w-[2px]', delay: '1.1s', opacity: 0.64 },
-  { top: '57.6%', left: '32%', sizeClass: 'h-[2px] w-[2px]', delay: '2.4s', opacity: 0.52 },
-  { top: '63.4%', left: '72%', sizeClass: 'h-[2.5px] w-[2.5px]', delay: '0.7s', opacity: 0.78 },
-  { top: '65.8%', left: '84%', sizeClass: 'h-[2px] w-[2px]', delay: '1.6s', opacity: 0.68 },
-  { top: '69.2%', left: '14%', sizeClass: 'h-[2px] w-[2px]', delay: '2.8s', opacity: 0.55 },
-  { top: '75.8%', left: '49%', sizeClass: 'h-[2px] w-[2px]', delay: '0.4s', opacity: 0.58 },
-  { top: '81.6%', left: '19%', sizeClass: 'h-[2.5px] w-[2.5px]', delay: '2.2s', opacity: 0.62 },
-  { top: '84.4%', left: '83%', sizeClass: 'h-[2px] w-[2px]', delay: '1.3s', opacity: 0.65 },
-  { top: '87.5%', left: '36%', sizeClass: 'h-[2px] w-[2px]', delay: '2.9s', opacity: 0.6 },
-  { top: '89.6%', left: '63%', sizeClass: 'h-[2.5px] w-[2.5px]', delay: '0.9s', opacity: 0.74 },
-  { top: '92.4%', left: '26%', sizeClass: 'h-[2px] w-[2px]', delay: '1.8s', opacity: 0.58 },
-  { top: '93.8%', left: '76%', sizeClass: 'h-[2px] w-[2px]', delay: '0.3s', opacity: 0.78 },
-  { top: '95.8%', left: '14%', sizeClass: 'h-[2px] w-[2px]', delay: '2.5s', opacity: 0.65 },
-  { top: '96.6%', left: '54%', sizeClass: 'h-[2px] w-[2px]', delay: '1.5s', opacity: 0.62 },
-  { top: '97.4%', left: '91%', sizeClass: 'h-[2.5px] w-[2.5px]', delay: '0.6s', opacity: 0.8 },
+  { topPct: 0.055, leftPct: 0.16, radius: 1, delaySec: 0.2, opacity: 0.7 },
+  { topPct: 0.102, leftPct: 0.37, radius: 1.25, delaySec: 1.4, opacity: 0.62 },
+  { topPct: 0.168, leftPct: 0.11, radius: 1, delaySec: 2.1, opacity: 0.56 },
+  { topPct: 0.214, leftPct: 0.52, radius: 1, delaySec: 0.8, opacity: 0.66 },
+  { topPct: 0.232, leftPct: 0.08, radius: 1.25, delaySec: 1.7, opacity: 0.72 },
+  { topPct: 0.278, leftPct: 0.41, radius: 1, delaySec: 2.6, opacity: 0.58 },
+  { topPct: 0.345, leftPct: 0.88, radius: 1, delaySec: 0.5, opacity: 0.64 },
+  { topPct: 0.412, leftPct: 0.12, radius: 1.25, delaySec: 1.9, opacity: 0.62 },
+  { topPct: 0.475, leftPct: 0.61, radius: 1, delaySec: 3.0, opacity: 0.55 },
+  { topPct: 0.522, leftPct: 0.92, radius: 1, delaySec: 1.1, opacity: 0.64 },
+  { topPct: 0.576, leftPct: 0.32, radius: 1, delaySec: 2.4, opacity: 0.52 },
+  { topPct: 0.634, leftPct: 0.72, radius: 1.25, delaySec: 0.7, opacity: 0.78 },
+  { topPct: 0.658, leftPct: 0.84, radius: 1, delaySec: 1.6, opacity: 0.68 },
+  { topPct: 0.692, leftPct: 0.14, radius: 1, delaySec: 2.8, opacity: 0.55 },
+  { topPct: 0.758, leftPct: 0.49, radius: 1, delaySec: 0.4, opacity: 0.58 },
+  { topPct: 0.816, leftPct: 0.19, radius: 1.25, delaySec: 2.2, opacity: 0.62 },
+  { topPct: 0.844, leftPct: 0.83, radius: 1, delaySec: 1.3, opacity: 0.65 },
+  { topPct: 0.875, leftPct: 0.36, radius: 1, delaySec: 2.9, opacity: 0.6 },
+  { topPct: 0.896, leftPct: 0.63, radius: 1.25, delaySec: 0.9, opacity: 0.74 },
+  { topPct: 0.924, leftPct: 0.26, radius: 1, delaySec: 1.8, opacity: 0.58 },
+  { topPct: 0.938, leftPct: 0.76, radius: 1, delaySec: 0.3, opacity: 0.78 },
+  { topPct: 0.958, leftPct: 0.14, radius: 1, delaySec: 2.5, opacity: 0.65 },
+  { topPct: 0.966, leftPct: 0.54, radius: 1, delaySec: 1.5, opacity: 0.62 },
+  { topPct: 0.974, leftPct: 0.91, radius: 1.25, delaySec: 0.6, opacity: 0.8 },
 ]
 
-export function AmbientBackdrop() {
+function drawFourPointStar(ctx: CanvasRenderingContext2D, radius: number) {
+  const inner = radius * 0.22
+  ctx.beginPath()
+  ctx.moveTo(0, -radius)
+  ctx.lineTo(inner, -inner)
+  ctx.lineTo(radius, 0)
+  ctx.lineTo(inner, inner)
+  ctx.lineTo(0, radius)
+  ctx.lineTo(-inner, inner)
+  ctx.lineTo(-radius, 0)
+  ctx.lineTo(-inner, -inner)
+  ctx.closePath()
+  ctx.fill()
+}
+
+interface AmbientBackdropProps {
+  paused?: boolean
+}
+
+export function AmbientBackdrop({ paused = false }: AmbientBackdropProps) {
+  const containerRef = useRef<HTMLDivElement | null>(null)
+  const canvasRef = useRef<HTMLCanvasElement | null>(null)
+
+  useEffect(() => {
+    const container = containerRef.current
+    const canvas = canvasRef.current
+    if (!container || !canvas) return
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return
+
+    let vw = window.innerWidth
+    let vh = window.innerHeight
+    let containerHeight = container.offsetHeight || 3600
+    let containerTop = container.getBoundingClientRect().top + window.scrollY
+    let starColor =
+      getComputedStyle(document.documentElement).getPropertyValue('--star-color').trim() ||
+      '#f0e2ff'
+
+    const syncCanvasSize = () => {
+      vw = window.innerWidth
+      vh = window.innerHeight
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      canvas.width = Math.max(1, Math.floor(vw * dpr))
+      canvas.height = Math.max(1, Math.floor(vh * dpr))
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    }
+
+    const syncContainerMetrics = () => {
+      containerHeight = container.offsetHeight || 3600
+      containerTop = container.getBoundingClientRect().top + window.scrollY
+    }
+
+    syncCanvasSize()
+    syncContainerMetrics()
+
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let rafId: number | null = null
+
+    const renderFrame = (timeMs: number) => {
+      ctx.clearRect(0, 0, vw, vh)
+      ctx.fillStyle = starColor
+
+      const scrollY = window.scrollY
+      const tSec = timeMs * 0.001
+      const reduced = reducedMotionQuery.matches
+
+      for (const dot of STAR_DOTS) {
+        const screenY = containerTop + dot.topPct * containerHeight - scrollY
+        if (screenY < -12 || screenY > vh + 12) continue
+        const screenX = dot.leftPct * vw
+
+        if (reduced) {
+          ctx.globalAlpha = dot.opacity * 0.72
+          ctx.beginPath()
+          ctx.arc(screenX, screenY, dot.radius, 0, Math.PI * 2)
+          ctx.fill()
+        } else {
+          const wave = (1 - Math.cos(((tSec + dot.delaySec) / 4.2) * Math.PI * 2)) * 0.5
+          const scale = 0.88 + wave * 0.22
+          ctx.globalAlpha = dot.opacity * (0.32 + wave * 0.6)
+          ctx.beginPath()
+          ctx.arc(screenX, screenY, dot.radius * scale, 0, Math.PI * 2)
+          ctx.fill()
+        }
+      }
+
+      for (const s of SPARKLES) {
+        const screenY = containerTop + s.topPct * containerHeight - scrollY
+        if (screenY < -36 || screenY > vh + 36) continue
+        const screenX = s.leftPct * vw
+
+        const wave = reduced
+          ? 0.65
+          : (1 - Math.cos(((tSec + s.delaySec) / 3.2) * Math.PI * 2)) * 0.5
+        const scale = reduced ? 1 : 0.84 + wave * 0.32
+        const rotRad = reduced ? 0 : (wave * 10 * Math.PI) / 180
+        const alpha = s.opacity * (reduced ? 0.85 : 0.42 + wave * 0.58)
+        const r = s.size * 0.44 * scale
+
+        ctx.save()
+        ctx.translate(screenX, screenY)
+        ctx.rotate(rotRad)
+        ctx.globalAlpha = alpha * 0.26
+        drawFourPointStar(ctx, r * 1.38)
+        ctx.globalAlpha = alpha
+        drawFourPointStar(ctx, r)
+        ctx.restore()
+      }
+
+      ctx.globalAlpha = 1
+    }
+
+    const stopLoop = () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId)
+        rafId = null
+      }
+    }
+
+    const startOrRender = () => {
+      stopLoop()
+      if (paused || document.hidden) return
+      if (reducedMotionQuery.matches) {
+        renderFrame(0)
+        return
+      }
+      const tick = (now: number) => {
+        renderFrame(now)
+        rafId = window.requestAnimationFrame(tick)
+      }
+      rafId = window.requestAnimationFrame(tick)
+    }
+
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => {
+            syncContainerMetrics()
+            if (reducedMotionQuery.matches && !paused) {
+              renderFrame(0)
+            }
+          })
+        : null
+    resizeObserver?.observe(container)
+
+    const themeObserver = new MutationObserver(() => {
+      starColor =
+        getComputedStyle(document.documentElement).getPropertyValue('--star-color').trim() ||
+        '#f0e2ff'
+      if (reducedMotionQuery.matches && !paused) {
+        renderFrame(0)
+      }
+    })
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    })
+
+    const handleResize = () => {
+      syncCanvasSize()
+      syncContainerMetrics()
+      if (reducedMotionQuery.matches && !paused) {
+        renderFrame(0)
+      }
+    }
+
+    const handleVisibility = () => {
+      if (document.hidden) {
+        stopLoop()
+      } else {
+        startOrRender()
+      }
+    }
+
+    const handleReducedMotion = () => {
+      startOrRender()
+    }
+
+    const handleScrollForReduced = () => {
+      if (reducedMotionQuery.matches && !paused && !document.hidden) {
+        renderFrame(0)
+      }
+    }
+
+    window.addEventListener('resize', handleResize, { passive: true })
+    window.addEventListener('scroll', handleScrollForReduced, { passive: true })
+    document.addEventListener('visibilitychange', handleVisibility)
+    reducedMotionQuery.addEventListener('change', handleReducedMotion)
+
+    startOrRender()
+
+    return () => {
+      stopLoop()
+      resizeObserver?.disconnect()
+      themeObserver.disconnect()
+      window.removeEventListener('resize', handleResize)
+      window.removeEventListener('scroll', handleScrollForReduced)
+      document.removeEventListener('visibilitychange', handleVisibility)
+      reducedMotionQuery.removeEventListener('change', handleReducedMotion)
+    }
+  }, [paused])
+
   return (
     <div
+      ref={containerRef}
       aria-hidden="true"
+      data-anim-paused={paused ? 'true' : undefined}
       className="pointer-events-none absolute inset-0 overflow-hidden select-none z-0"
     >
       <svg
@@ -437,44 +639,11 @@ export function AmbientBackdrop() {
         />
       </svg>
 
-      {/* Crisp pinpoint star dots */}
-      {STAR_DOTS.map((dot, idx) => (
-        <span
-          key={`star-dot-${idx}`}
-          className={`absolute rounded-full bg-[var(--star-color)] anim-star-twinkle ${dot.sizeClass}`}
-          style={{
-            top: dot.top,
-            left: dot.left,
-            animationDelay: dot.delay,
-            opacity: dot.opacity,
-          }}
-        />
-      ))}
-
-      {/* Crisp 4-point sparkles */}
-      {SPARKLES.map((s, idx) => {
-        const style: CSSProperties = {
-          top: s.top,
-          left: s.left,
-          animationDelay: s.delay,
-          opacity: s.opacity ?? 0.8,
-        }
-        return (
-          <svg
-            key={`sparkle-${idx}`}
-            width={s.size}
-            height={s.size}
-            viewBox="0 0 24 24"
-            className="absolute anim-sparkle text-[var(--star-color)] drop-shadow-[0_0_6px_rgba(226,196,255,0.85)]"
-            style={style}
-          >
-            <path
-              d="M12 1.5L14.3 9.7L22.5 12L14.3 14.3L12 22.5L9.7 14.3L1.5 12L9.7 9.7Z"
-              fill="currentColor"
-            />
-          </svg>
-        )
-      })}
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 h-full w-full"
+      />
     </div>
   )
 }

@@ -1,14 +1,20 @@
 import { ArrowRight, ExternalLink, Folder } from 'lucide-react'
 import { PROJECTS, type ProjectItem } from '../data/portfolio'
+import { useSectionInView } from '../hooks/useSectionInView'
 import { getFeaturedProjects } from '../lib/portfolioUtils'
 import { SketchyHeartIcon, SparkleStar } from './KawaiiIcons'
 
 interface ProjectsSectionProps {
   onOpenAllProjects: (selectedProjectId?: string) => void
+  animationsPaused?: boolean
 }
 
-export function ProjectsSection({ onOpenAllProjects }: ProjectsSectionProps) {
+export function ProjectsSection({
+  onOpenAllProjects,
+  animationsPaused = false,
+}: ProjectsSectionProps) {
   const featured = getFeaturedProjects(PROJECTS)
+  const { ref, inView } = useSectionInView(false)
 
   const handleCardInspect = (project: ProjectItem) => {
     onOpenAllProjects(project.id)
@@ -16,8 +22,10 @@ export function ProjectsSection({ onOpenAllProjects }: ProjectsSectionProps) {
 
   return (
     <section
+      ref={ref}
       id="projects"
-      className="relative z-10 mx-auto max-w-[1200px] scroll-mt-20 px-6 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28"
+      data-anim-paused={animationsPaused || !inView ? 'true' : undefined}
+      className="cv-section relative z-10 mx-auto max-w-[1200px] scroll-mt-20 px-6 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28"
     >
       {/* Header Row */}
       <div className="mb-10 sm:mb-12 flex flex-wrap items-center justify-between gap-4">

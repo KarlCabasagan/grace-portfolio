@@ -1,12 +1,21 @@
 import { Check, Star } from 'lucide-react'
 import { FUN_FACTS, INTERESTS } from '../data/portfolio'
+import { useSectionInView } from '../hooks/useSectionInView'
 import { SketchyHeartIcon } from './KawaiiIcons'
 
-export function InterestsSection() {
+interface InterestsSectionProps {
+  animationsPaused?: boolean
+}
+
+export function InterestsSection({ animationsPaused = false }: InterestsSectionProps) {
+  const { ref, inView } = useSectionInView(false)
+
   return (
     <section
+      ref={ref}
       id="interests"
-      className="relative z-10 mx-auto max-w-[1200px] scroll-mt-20 px-6 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28"
+      data-anim-paused={animationsPaused || !inView ? 'true' : undefined}
+      className="cv-section relative z-10 mx-auto max-w-[1200px] scroll-mt-20 px-6 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28"
     >
       {/* Header */}
       <div className="mb-10 sm:mb-12 flex items-center gap-3">
