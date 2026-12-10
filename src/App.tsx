@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { MotionConfig } from 'framer-motion'
 import { NAV_ITEMS, type NavSectionId, type ThemeMode } from './data/portfolio'
 import { resolveActiveSection, resolveInitialTheme } from './lib/portfolioUtils'
@@ -40,6 +40,7 @@ export default function App() {
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null)
   const [contactModalOpen, setContactModalOpen] = useState(false)
   const [particles, setParticles] = useState<SparkleParticle[]>([])
+  const sparkleTimerRef = useRef<number | null>(null)
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -102,7 +103,21 @@ export default function App() {
       glyph: glyphs[idx % glyphs.length],
     }))
     setParticles(created)
-    window.setTimeout(() => setParticles([]), 1300)
+    if (sparkleTimerRef.current !== null) {
+      window.clearTimeout(sparkleTimerRef.current)
+    }
+    sparkleTimerRef.current = window.setTimeout(() => {
+      setParticles([])
+      sparkleTimerRef.current = null
+    }, 1300)
+  }, [])
+
+  useEffect(() => {
+    return () => {
+      if (sparkleTimerRef.current !== null) {
+        window.clearTimeout(sparkleTimerRef.current)
+      }
+    }
   }, [])
 
   return (
