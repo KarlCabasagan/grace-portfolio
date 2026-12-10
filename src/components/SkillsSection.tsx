@@ -85,22 +85,17 @@ const HardwareStackChips = memo(function HardwareStackChips() {
   )
 })
 
-interface SkillsSectionProps {
-  animationsPaused?: boolean
-}
-
-export const SkillsSection = memo(function SkillsSection({ animationsPaused = false }: SkillsSectionProps) {
+export const SkillsSection = memo(function SkillsSection() {
   const [hoveredTool, setHoveredTool] = useState<string | null>(null)
-  const { ref, inView } = useSectionInView(false)
+  const sectionRef = useSectionInView(false)
 
   const activeToolNote =
     TOOL_LOGOS.find((t) => t.id === hoveredTool)?.note ?? null
 
   return (
     <section
-      ref={ref}
+      ref={sectionRef}
       id="skills"
-      data-anim-paused={animationsPaused || !inView ? 'true' : undefined}
       className="relative z-10 mx-auto max-w-[1200px] scroll-mt-[68px] px-6 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28"
     >
       {/* Header Row */}

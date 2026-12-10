@@ -7,15 +7,13 @@ import { SketchyHeartIcon, SparkleStar } from './KawaiiIcons'
 
 interface ProjectsSectionProps {
   onOpenAllProjects: (selectedProjectId?: string) => void
-  animationsPaused?: boolean
 }
 
 export const ProjectsSection = memo(function ProjectsSection({
   onOpenAllProjects,
-  animationsPaused = false,
 }: ProjectsSectionProps) {
   const featured = getFeaturedProjects(PROJECTS)
-  const { ref, inView } = useSectionInView(false)
+  const sectionRef = useSectionInView(false)
 
   const handleCardInspect = (project: ProjectItem) => {
     onOpenAllProjects(project.id)
@@ -23,9 +21,8 @@ export const ProjectsSection = memo(function ProjectsSection({
 
   return (
     <section
-      ref={ref}
+      ref={sectionRef}
       id="projects"
-      data-anim-paused={animationsPaused || !inView ? 'true' : undefined}
       className="relative z-10 mx-auto max-w-[1200px] scroll-mt-[68px] px-6 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28"
     >
       {/* Header Row */}
@@ -173,40 +170,40 @@ export const ProjectsSection = memo(function ProjectsSection({
               src="/assets/stickers/bow-lavender.webp"
               alt=""
               aria-hidden="true"
-              width={125}
-              height={92}
+              width={145}
+              height={112}
               loading="lazy"
               decoding="async"
-              className="mr-1.5 mb-1.5 w-9 anim-float-gentle drop-shadow-[0_4px_10px_rgba(165,103,238,0.45)]"
+              className="mr-1 mb-1 w-[42px] anim-float-gentle"
               style={{ animationDelay: '0.8s' }}
             />
 
-            <div className="relative flex items-end -space-x-3">
+            <div className="relative flex items-end -space-x-4">
               <img
                 src="/assets/stickers/stacked-books.webp"
                 alt=""
                 aria-hidden="true"
-                width={167}
-                height={130}
+                width={187}
+                height={150}
                 loading="lazy"
                 decoding="async"
-                className="w-[78px] drop-shadow-[0_6px_14px_rgba(10,4,22,0.75)]"
+                className="w-[87px]"
               />
               <div className="relative">
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute -top-2 right-4 text-[12px] text-[var(--accent-soft)] anim-heart-rise"
+                  className="pointer-events-none absolute -top-2 right-5 text-[12px] text-[var(--accent-soft)] anim-heart-rise"
                 >
                   ♥
                 </span>
                 <img
                   src="/assets/stickers/kuromi-thinking.webp"
                   alt="Cute thinking Kuromi beside stacked books"
-                  width={198}
-                  height={207}
+                  width={238}
+                  height={247}
                   loading="lazy"
                   decoding="async"
-                  className="w-[102px] anim-kuromi-bob drop-shadow-[0_8px_16px_rgba(10,4,22,0.8)]"
+                  className="w-[123px] anim-kuromi-bob"
                   style={{ animationDelay: '0.4s' }}
                 />
               </div>

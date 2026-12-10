@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useRef, useState } from 'react'
 import {
   FolderKanban,
   Home,
@@ -50,29 +50,35 @@ export const Navbar = memo(function Navbar({
   const [mobileOpen, setMobileOpen] = useState(false)
   const navRef = useRef<HTMLElement | null>(null)
   const linkRefs = useRef<Partial<Record<NavSectionId, HTMLAnchorElement | null>>>({})
-  const [pillStyle, setPillStyle] = useState<{ left: number; width: number }>({
-    left: 0,
-    width: 0,
-  })
+  const [pillMetrics, setPillMetrics] = useState<
+    Partial<Record<NavSectionId, { left: number; width: number }>>
+  >({})
   const [pillAnimate, setPillAnimate] = useState(false)
 
-  const measureActivePill = useCallback(() => {
-    const activeEl = linkRefs.current[activeSection]
-    if (!activeEl) return
-    const nextLeft = activeEl.offsetLeft
-    const nextWidth = activeEl.offsetWidth
-    setPillStyle((prev) =>
-      prev.left === nextLeft && prev.width === nextWidth
-        ? prev
-        : { left: nextLeft, width: nextWidth },
-    )
-  }, [activeSection])
+  const measureAllLinks = useCallback(() => {
+    const next: Partial<Record<NavSectionId, { left: number; width: number }>> = {}
+    let changed = false
+    for (const item of NAV_ITEMS) {
+      const el = linkRefs.current[item.id]
+      if (!el) continue
+      const left = el.offsetLeft
+      const width = el.offsetWidth
+      next[item.id] = { left, width }
+      const prev = pillMetrics[item.id]
+      if (!prev || prev.left !== left || prev.width !== width) {
+        changed = true
+      }
+    }
+    if (changed) {
+      setPillMetrics(next)
+    }
+  }, [pillMetrics])
 
-  useLayoutEffect(() => {
-    measureActivePill()
-  }, [measureActivePill])
+  const measureAllLinksRef = useRef(measureAllLinks)
+  measureAllLinksRef.current = measureAllLinks
 
   useEffect(() => {
+    measureAllLinksRef.current()
     const rafId = window.requestAnimationFrame(() => {
       setPillAnimate(true)
     })
@@ -86,7 +92,7 @@ export const Navbar = memo(function Navbar({
     let observer: ResizeObserver | null = null
     if (typeof ResizeObserver !== 'undefined') {
       observer = new ResizeObserver(() => {
-        measureActivePill()
+        measureAllLinksRef.current()
       })
       observer.observe(navEl)
     }
@@ -94,7 +100,7 @@ export const Navbar = memo(function Navbar({
     let cancelled = false
     document.fonts?.ready.then(() => {
       if (!cancelled) {
-        measureActivePill()
+        measureAllLinksRef.current()
       }
     })
 
@@ -102,7 +108,9 @@ export const Navbar = memo(function Navbar({
       cancelled = true
       observer?.disconnect()
     }
-  }, [measureActivePill])
+  }, [])
+
+  const pillStyle = pillMetrics[activeSection] ?? { left: 0, width: 0 }
 
   const handleNavClick = (id: NavSectionId) => {
     setMobileOpen(false)
@@ -111,7 +119,7 @@ export const Navbar = memo(function Navbar({
 
   return (
     <header
-      className="sticky top-0 z-40 h-[68px] w-full border-b border-white/[0.08] backdrop-blur-md transition-colors duration-200"
+      className="sticky top-0 z-40 h-[68px] w-full border-b border-white/[0.08] backdrop-blur-sm"
       style={{ backgroundColor: 'var(--bg-nav)' }}
     >
       <div className="mx-auto flex h-full max-w-[1200px] items-center justify-between px-5 sm:px-8 lg:px-10">
@@ -166,7 +174,7 @@ export const Navbar = memo(function Navbar({
                   handleNavClick(item.id)
                 }}
                 aria-current={isActive ? 'page' : undefined}
-                className={`group relative inline-flex items-center gap-2 rounded-full px-4 py-2 text-[14px] font-bold transition-colors duration-200 ${
+                className={`group relative inline-flex items-center gap-2 rounded-full px-4 py-2 text-[14px] font-bold ${
                   isActive
                     ? 'text-[#1c0836]'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -203,7 +211,7 @@ export const Navbar = memo(function Navbar({
                 : 'Switch to dark Kuromi theme'
             }
             onClick={onToggleTheme}
-            className="relative inline-flex h-[26px] w-[50px] items-center rounded-full border border-[var(--border-card-bright)] bg-[#3a2559] p-0.5 transition-colors duration-200 active:scale-95 cursor-pointer"
+            className="relative inline-flex h-[26px] w-[50px] items-center rounded-full border border-[var(--border-card-bright)] bg-[#3a2559] p-0.5 active:scale-95 cursor-pointer"
           >
             <span
               className={`inline-flex h-[20px] w-[20px] items-center justify-center rounded-full bg-[#e4cbfd] text-[#220e3d] shadow transition-transform duration-200 ${

@@ -16,7 +16,7 @@
     #2c1c44 93%,
     #231738 100%
   );
-  --bg-nav: rgba(22, 13, 38, 0.84);
+  --bg-nav: rgba(22, 13, 38, 0.88);
   --bg-drawer: rgba(20, 10, 36, 0.98);
   --bg-card: rgba(54, 36, 82, 0.86);
   --bg-card-top: rgba(64, 42, 98, 0.88);
@@ -74,7 +74,7 @@
     #f1e6ff 74%,
     #e5d2fd 100%
   );
-  --bg-nav: rgba(246, 238, 255, 0.88);
+  --bg-nav: rgba(246, 238, 255, 0.92);
   --bg-drawer: rgba(247, 240, 255, 0.98);
   --bg-card: rgba(255, 255, 255, 0.92);
   --bg-card-top: rgba(255, 255, 255, 0.94);
@@ -120,7 +120,6 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     background-color: var(--bg-canvas);
     color: var(--text-primary);
     font-family: 'Nunito', system-ui, -apple-system, sans-serif;
@@ -449,7 +448,17 @@
 [data-anim-paused="true"] .anim-heart-rise,
 [data-anim-paused="true"] .anim-silk-sheen,
 [data-anim-paused="true"] .anim-star-twinkle,
-[data-anim-paused="true"] .anim-script-sway {
+[data-anim-paused="true"] .anim-script-sway,
+[data-loader-paused="true"] .anim-kuromi-bob,
+[data-loader-paused="true"] .anim-kuromi-snuggle,
+[data-loader-paused="true"] .anim-crown-rock,
+[data-loader-paused="true"] .anim-sparkle,
+[data-loader-paused="true"] .anim-float-gentle,
+[data-loader-paused="true"] .anim-bubble-float,
+[data-loader-paused="true"] .anim-heart-rise,
+[data-loader-paused="true"] .anim-silk-sheen,
+[data-loader-paused="true"] .anim-star-twinkle,
+[data-loader-paused="true"] .anim-script-sway {
   animation-play-state: paused;
 }
 

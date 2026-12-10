@@ -16,18 +16,13 @@ function InfoRowIcon({ icon }: { icon: 'cap' | 'calendar' | 'pin' }) {
   }
 }
 
-interface AboutSectionProps {
-  animationsPaused?: boolean
-}
-
-export const AboutSection = memo(function AboutSection({ animationsPaused = false }: AboutSectionProps) {
-  const { ref, inView } = useSectionInView(false)
+export const AboutSection = memo(function AboutSection() {
+  const sectionRef = useSectionInView(false)
 
   return (
     <section
-      ref={ref}
+      ref={sectionRef}
       id="about"
-      data-anim-paused={animationsPaused || !inView ? 'true' : undefined}
       className="relative z-10 mx-auto max-w-[1200px] scroll-mt-[68px] px-6 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28"
     >
       {/* Section Heading */}
@@ -128,7 +123,7 @@ export const AboutSection = memo(function AboutSection({ animationsPaused = fals
                 height={765}
                 loading="lazy"
                 decoding="async"
-                className="relative z-10 mx-auto mt-auto h-[98%] w-[94%] object-contain object-bottom brightness-[0.9] contrast-[1.05] drop-shadow-[0_0_16px_rgba(62,28,118,0.65)]"
+                className="relative z-10 mx-auto mt-auto h-[98%] w-[94%] object-contain object-bottom"
               />
               <div
                 aria-hidden="true"
@@ -141,11 +136,11 @@ export const AboutSection = memo(function AboutSection({ animationsPaused = fals
               <img
                 src="/assets/stickers/kuromi-hug-plush-sitting.webp"
                 alt="Kuromi plush sticker"
-                width={216}
-                height={232}
+                width={256}
+                height={272}
                 loading="lazy"
                 decoding="async"
-                className="pointer-events-none absolute -bottom-1 left-5 z-20 w-[100px] sm:w-[114px] rotate-[4deg] anim-kuromi-bob drop-shadow-[0_8px_16px_rgba(12,5,24,0.85)]"
+                className="pointer-events-none absolute -bottom-3 left-3 z-20 w-[119px] sm:w-[135px] rotate-[4deg] anim-kuromi-bob"
                 style={{ animationDelay: '0.8s' }}
               />
             </div>

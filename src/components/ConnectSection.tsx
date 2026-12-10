@@ -6,7 +6,6 @@ import { SketchyHeartIcon } from './KawaiiIcons'
 
 interface ConnectSectionProps {
   onOpenContact: () => void
-  animationsPaused?: boolean
 }
 
 function GithubGlyph() {
@@ -19,15 +18,13 @@ function GithubGlyph() {
 
 export const ConnectSection = memo(function ConnectSection({
   onOpenContact,
-  animationsPaused = false,
 }: ConnectSectionProps) {
-  const { ref, inView } = useSectionInView(false)
+  const sectionRef = useSectionInView(false)
 
   return (
     <section
-      ref={ref}
+      ref={sectionRef}
       id="contact"
-      data-anim-paused={animationsPaused || !inView ? 'true' : undefined}
       className="relative z-10 mx-auto max-w-[1200px] scroll-mt-[68px] px-6 pt-20 pb-12 sm:px-8 sm:pt-24 sm:pb-14 lg:px-10 lg:pt-28 lg:pb-16"
     >
       <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.1fr_0.9fr_1fr] lg:gap-8">
@@ -145,11 +142,11 @@ export const ConnectSection = memo(function ConnectSection({
             <img
               src="/assets/stickers/kuromi-hug-plush-big.webp"
               alt="Winking Kuromi hugging a purple teddy bear"
-              width={220}
-              height={239}
+              width={260}
+              height={279}
               loading="lazy"
               decoding="async"
-              className="relative z-10 w-[196px] sm:w-[224px] anim-kuromi-snuggle drop-shadow-[0_12px_22px_rgba(8,3,20,0.78)]"
+              className="relative z-10 -mb-4 w-[232px] sm:w-[265px] anim-kuromi-snuggle"
             />
 
             {/* Speech Bubble */}

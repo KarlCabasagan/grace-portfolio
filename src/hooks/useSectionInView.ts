@@ -1,9 +1,6 @@
-import { useCallback, useEffect, useState } from 'react'
-
-type VisibilityListener = (inView: boolean) => void
+import { useCallback, useEffect, useRef } from 'react'
 
 let sharedObserver: IntersectionObserver | null = null
-const sectionListeners = new Map<Element, VisibilityListener>()
 
 function getSharedObserver(): IntersectionObserver | null {
   if (typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') {
@@ -13,10 +10,7 @@ function getSharedObserver(): IntersectionObserver | null {
     sharedObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          const listener = sectionListeners.get(entry.target)
-          if (listener) {
-            listener(entry.isIntersecting)
-          }
+          entry.target.toggleAttribute('data-anim-paused', !entry.isIntersecting)
         }
       },
       { rootMargin: '160px 0px 160px 0px', threshold: 0 },
@@ -26,27 +20,36 @@ function getSharedObserver(): IntersectionObserver | null {
 }
 
 export function useSectionInView(initialInView = false) {
-  const [element, setElement] = useState<HTMLElement | null>(null)
-  const [inView, setInView] = useState(initialInView)
+  const elementRef = useRef<HTMLElement | null>(null)
 
-  const ref = useCallback((node: HTMLElement | null) => {
-    setElement(node)
-  }, [])
+  const ref = useCallback(
+    (node: HTMLElement | null) => {
+      const observer = getSharedObserver()
+      if (elementRef.current && observer) {
+        observer.unobserve(elementRef.current)
+      }
+      elementRef.current = node
+      if (node) {
+        if (observer) {
+          node.toggleAttribute('data-anim-paused', !initialInView)
+          observer.observe(node)
+        } else {
+          node.removeAttribute('data-anim-paused')
+        }
+      }
+    },
+    [initialInView],
+  )
 
   useEffect(() => {
-    if (!element) return
-    const observer = getSharedObserver()
-    if (!observer) {
-      setInView(true)
-      return
-    }
-    sectionListeners.set(element, setInView)
-    observer.observe(element)
     return () => {
-      sectionListeners.delete(element)
-      observer.unobserve(element)
+      const observer = getSharedObserver()
+      if (elementRef.current && observer) {
+        observer.unobserve(elementRef.current)
+        elementRef.current = null
+      }
     }
-  }, [element])
+  }, [])
 
-  return { ref, inView }
+  return ref
 }

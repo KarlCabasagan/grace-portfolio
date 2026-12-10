@@ -12,16 +12,14 @@ import {
 interface HeroSectionProps {
   onViewProjects: () => void
   onContactMe: () => void
-  animationsPaused?: boolean
 }
 
 export const HeroSection = memo(function HeroSection({
   onViewProjects,
   onContactMe,
-  animationsPaused = false,
 }: HeroSectionProps) {
   const [kuromiPop, setKuromiPop] = useState(false)
-  const { ref, inView } = useSectionInView(true)
+  const sectionRef = useSectionInView(true)
 
   const handleKuromiBoop = () => {
     setKuromiPop(true)
@@ -30,9 +28,8 @@ export const HeroSection = memo(function HeroSection({
 
   return (
     <section
-      ref={ref}
+      ref={sectionRef}
       id="home"
-      data-anim-paused={animationsPaused || !inView ? 'true' : undefined}
       className="relative z-10 mx-auto flex min-h-[calc(100svh-68px)] lg:min-h-[min(86svh,820px)] max-w-[1200px] items-center scroll-mt-[68px] px-6 py-14 sm:px-8 sm:py-20 lg:px-10 lg:py-24"
     >
       <div className="relative z-10 grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-[50%_50%] lg:gap-12">
@@ -97,20 +94,20 @@ export const HeroSection = memo(function HeroSection({
             src="/assets/stickers/pixel-heart.webp"
             alt=""
             aria-hidden="true"
-            width={88}
-            height={77}
+            width={108}
+            height={97}
             decoding="async"
-            className="pointer-events-none hidden lg:block absolute right-0 top-[140px] w-[38px] anim-float-gentle opacity-90 drop-shadow-[0_4px_12px_rgba(165,103,238,0.45)]"
+            className="pointer-events-none hidden lg:block absolute right-0 top-[140px] w-[47px] anim-float-gentle opacity-90"
             style={{ animationDelay: '0.6s' }}
           />
           <img
             src="/assets/stickers/bow-outline-purple.webp"
             alt=""
             aria-hidden="true"
-            width={125}
-            height={101}
+            width={145}
+            height={121}
             decoding="async"
-            className="pointer-events-none hidden lg:block absolute -right-8 bottom-0 w-[56px] anim-float-gentle opacity-95 drop-shadow-[0_4px_12px_rgba(165,103,238,0.5)]"
+            className="pointer-events-none hidden lg:block absolute -right-8 bottom-0 w-[65px] anim-float-gentle opacity-95"
             style={{ animationDelay: '1.2s' }}
           />
           <SparkleStar className="pointer-events-none hidden lg:block absolute right-6 top-1 h-4.5 w-4.5 text-[var(--text-hand)] anim-sparkle" />
@@ -179,18 +176,18 @@ export const HeroSection = memo(function HeroSection({
               <img
                 src="/assets/stickers/kuromi-headphones.webp"
                 alt=""
-                width={228}
-                height={265}
+                width={248}
+                height={285}
                 decoding="async"
-                className="absolute right-2 top-4 w-[84px] opacity-95 drop-shadow-[0_6px_12px_rgba(12,4,28,0.65)]"
+                className="absolute right-2 top-4 w-[91px] opacity-95"
               />
               <img
                 src="/assets/stickers/kuromi-hug-bear-wink.webp"
                 alt=""
-                width={190}
-                height={256}
+                width={210}
+                height={276}
                 decoding="async"
-                className="absolute bottom-3 right-3 w-[74px] -rotate-[8deg] opacity-92 drop-shadow-[0_6px_12px_rgba(12,4,28,0.65)]"
+                className="absolute bottom-3 right-3 w-[82px] -rotate-[8deg] opacity-92"
               />
               <SparkleStar className="absolute left-4 top-6 h-3.5 w-3.5 text-[#ebd7ff] anim-sparkle" />
             </div>
@@ -207,7 +204,7 @@ export const HeroSection = memo(function HeroSection({
                   loading="eager"
                   fetchPriority="high"
                   decoding="async"
-                  className="absolute inset-0 h-full w-full object-cover object-center scale-[1.02] brightness-[1.06] contrast-[1.04]"
+                  className="absolute inset-0 h-full w-full object-cover object-center scale-[1.02]"
                 />
                 <div
                   aria-hidden="true"
@@ -237,7 +234,7 @@ export const HeroSection = memo(function HeroSection({
                   loading="eager"
                   fetchPriority="high"
                   decoding="async"
-                  className="absolute bottom-0 left-1/2 z-10 h-[114%] w-auto max-w-none -translate-x-1/2 object-contain object-bottom brightness-[0.95] contrast-[1.04] saturate-[0.97] drop-shadow-[0_0_18px_rgba(118,62,204,0.48)]"
+                  className="absolute bottom-0 left-1/2 z-10 h-[114%] w-auto max-w-none -translate-x-1/2 object-contain object-bottom"
                 />
                 <div
                   aria-hidden="true"
@@ -252,17 +249,17 @@ export const HeroSection = memo(function HeroSection({
               onClick={handleKuromiBoop}
               title="Boop Kuromi!"
               aria-label="Playful winking Kuromi sticker"
-              className={`absolute -bottom-7 -right-3 sm:-right-5 z-30 w-[138px] sm:w-[162px] cursor-pointer focus-visible:rounded-2xl transition-transform duration-200 active:scale-95 ${
+              className={`absolute -bottom-9 -right-5 sm:-right-7 z-30 w-[156px] sm:w-[183px] cursor-pointer focus-visible:rounded-2xl transition-transform duration-200 active:scale-95 ${
                 kuromiPop ? 'scale-110 -translate-y-2' : 'hover:scale-105'
               }`}
             >
               <img
                 src="/assets/stickers/kuromi-peek-wink.webp"
                 alt="Winking Kuromi sticker"
-                width={311}
-                height={271}
+                width={351}
+                height={311}
                 decoding="async"
-                className="w-full h-auto anim-kuromi-bob drop-shadow-[0_12px_22px_rgba(8,3,20,0.82)]"
+                className="w-full h-auto anim-kuromi-bob"
               />
             </button>
           </div>

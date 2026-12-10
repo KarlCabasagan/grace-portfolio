@@ -321,24 +321,21 @@ export default function App() {
 
       <SparkleShower ref={sparkleShowerRef} />
 
-      <main ref={mainRef} className="relative">
+      <main
+        ref={mainRef}
+        data-loader-paused={animationsPaused ? 'true' : undefined}
+        className="relative"
+      >
         <AmbientBackdrop paused={animationsPaused} theme={theme} />
         <HeroSection
           onViewProjects={handleViewProjects}
           onContactMe={handleOpenContact}
-          animationsPaused={animationsPaused}
         />
-        <AboutSection animationsPaused={animationsPaused} />
-        <SkillsSection animationsPaused={animationsPaused} />
-        <ProjectsSection
-          onOpenAllProjects={handleOpenProjectsModal}
-          animationsPaused={animationsPaused}
-        />
-        <InterestsSection animationsPaused={animationsPaused} />
-        <ConnectSection
-          onOpenContact={handleOpenContact}
-          animationsPaused={animationsPaused}
-        />
+        <AboutSection />
+        <SkillsSection />
+        <ProjectsSection onOpenAllProjects={handleOpenProjectsModal} />
+        <InterestsSection />
+        <ConnectSection onOpenContact={handleOpenContact} />
       </main>
 
       <Footer />

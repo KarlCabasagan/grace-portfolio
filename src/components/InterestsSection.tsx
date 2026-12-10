@@ -4,18 +4,13 @@ import { FUN_FACTS, INTERESTS } from '../data/portfolio'
 import { useSectionInView } from '../hooks/useSectionInView'
 import { SketchyHeartIcon } from './KawaiiIcons'
 
-interface InterestsSectionProps {
-  animationsPaused?: boolean
-}
-
-export const InterestsSection = memo(function InterestsSection({ animationsPaused = false }: InterestsSectionProps) {
-  const { ref, inView } = useSectionInView(false)
+export const InterestsSection = memo(function InterestsSection() {
+  const sectionRef = useSectionInView(false)
 
   return (
     <section
-      ref={ref}
+      ref={sectionRef}
       id="interests"
-      data-anim-paused={animationsPaused || !inView ? 'true' : undefined}
       className="relative z-10 mx-auto max-w-[1200px] scroll-mt-[68px] px-6 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28"
     >
       {/* Header */}

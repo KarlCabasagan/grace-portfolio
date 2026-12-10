@@ -75,8 +75,8 @@ export function ProjectsCvModal({
                 <img
                   src="/assets/stickers/kuromi-headphones.webp"
                   alt=""
-                  width={228}
-                  height={265}
+                  width={248}
+                  height={285}
                   loading="lazy"
                   decoding="async"
                   className="h-10 w-10 object-contain"
