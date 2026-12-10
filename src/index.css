@@ -461,9 +461,37 @@
   contain-intrinsic-size: auto 720px;
 }
 
+.modal-backdrop {
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+}
+
+.modal-backdrop[data-state="open"] {
+  opacity: 1;
+}
+
+.modal-panel {
+  opacity: 0;
+  transform: scale(0.95) translate3d(0, 10px, 0);
+  transform-origin: center;
+  transition:
+    opacity 220ms var(--ease-out-ui),
+    transform 220ms var(--ease-out-ui);
+}
+
+.modal-panel[data-state="open"] {
+  opacity: 1;
+  transform: scale(1) translate3d(0, 0, 0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .modal-panel {
+    transform: none;
+    transition: opacity 120ms ease;
   }
 
   .anim-kuromi-bob,

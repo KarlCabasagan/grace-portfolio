@@ -1,6 +1,7 @@
+import { memo } from 'react'
 import { PROFILE } from '../data/portfolio'
 
-export function Footer() {
+export const Footer = memo(function Footer() {
   return (
     <footer
       className="relative z-10 border-t border-[#b886f4]/25 py-7 sm:py-8"
@@ -23,4 +24,4 @@ export function Footer() {
       </div>
     </footer>
   )
-}
+})

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { memo, useState } from 'react'
 import { ArrowRight, Laptop, Mail } from 'lucide-react'
 import { PROFILE } from '../data/portfolio'
 import { useSectionInView } from '../hooks/useSectionInView'
@@ -15,7 +15,7 @@ interface HeroSectionProps {
   animationsPaused?: boolean
 }
 
-export function HeroSection({
+export const HeroSection = memo(function HeroSection({
   onViewProjects,
   onContactMe,
   animationsPaused = false,
@@ -270,4 +270,4 @@ export function HeroSection({
       </div>
     </section>
   )
-}
+})

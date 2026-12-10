@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import { Check, Star } from 'lucide-react'
 import { FUN_FACTS, INTERESTS } from '../data/portfolio'
 import { useSectionInView } from '../hooks/useSectionInView'
@@ -7,7 +8,7 @@ interface InterestsSectionProps {
   animationsPaused?: boolean
 }
 
-export function InterestsSection({ animationsPaused = false }: InterestsSectionProps) {
+export const InterestsSection = memo(function InterestsSection({ animationsPaused = false }: InterestsSectionProps) {
   const { ref, inView } = useSectionInView(false)
 
   return (
@@ -82,4 +83,4 @@ export function InterestsSection({ animationsPaused = false }: InterestsSectionP
       </div>
     </section>
   )
-}
+})

@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import { ArrowRight, Cpu, Globe, Linkedin, Mail } from 'lucide-react'
 import { PROFILE } from '../data/portfolio'
 import { useSectionInView } from '../hooks/useSectionInView'
@@ -16,7 +17,7 @@ function GithubGlyph() {
   )
 }
 
-export function ConnectSection({
+export const ConnectSection = memo(function ConnectSection({
   onOpenContact,
   animationsPaused = false,
 }: ConnectSectionProps) {
@@ -180,4 +181,4 @@ export function ConnectSection({
       </div>
     </section>
   )
-}
+})

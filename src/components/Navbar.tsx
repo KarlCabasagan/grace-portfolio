@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import {
   FolderKanban,
   Home,
@@ -40,7 +40,7 @@ function NavItemIcon({ id }: { id: NavSectionId }) {
   }
 }
 
-export function Navbar({
+export const Navbar = memo(function Navbar({
   activeSection,
   theme,
   onToggleTheme,
@@ -263,4 +263,4 @@ export function Navbar({
       )}
     </header>
   )
-}
+})

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { memo, useEffect, useRef } from 'react'
 
 interface SparkleSpot {
   topPct: number
@@ -81,7 +81,7 @@ interface AmbientBackdropProps {
   paused?: boolean
 }
 
-export function AmbientBackdrop({ paused = false }: AmbientBackdropProps) {
+export const AmbientBackdrop = memo(function AmbientBackdrop({ paused = false }: AmbientBackdropProps) {
   const containerRef = useRef<HTMLDivElement | null>(null)
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
 
@@ -646,4 +646,4 @@ export function AmbientBackdrop({ paused = false }: AmbientBackdropProps) {
       />
     </div>
   )
-}
+})

@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import { ArrowRight, ExternalLink, Folder } from 'lucide-react'
 import { PROJECTS, type ProjectItem } from '../data/portfolio'
 import { useSectionInView } from '../hooks/useSectionInView'
@@ -9,7 +10,7 @@ interface ProjectsSectionProps {
   animationsPaused?: boolean
 }
 
-export function ProjectsSection({
+export const ProjectsSection = memo(function ProjectsSection({
   onOpenAllProjects,
   animationsPaused = false,
 }: ProjectsSectionProps) {
@@ -215,4 +216,4 @@ export function ProjectsSection({
       </div>
     </section>
   )
-}
+})

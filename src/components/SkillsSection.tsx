@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { memo, useState } from 'react'
 import {
   Code2,
   Cpu,
@@ -33,11 +33,63 @@ function SkillIcon({ iconName }: { iconName: SkillTile['iconName'] }) {
   }
 }
 
+const SkillTilesGrid = memo(function SkillTilesGrid() {
+  return (
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+      {SKILL_TILES.map((tile, index) => (
+        <article
+          key={tile.id}
+          className={`group kuromi-card kuromi-card-interactive flex items-start gap-4 rounded-2xl p-5 text-left ${
+            index === SKILL_TILES.length - 1 ? 'sm:col-span-2' : ''
+          }`}
+        >
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--tag-border)] bg-[var(--tag-bg)]">
+            <SkillIcon iconName={tile.iconName} />
+          </div>
+          <div className="min-w-0">
+            <h3 className="font-display text-[16px] font-bold leading-snug text-[var(--text-primary)]">
+              {tile.title}
+            </h3>
+            <p className="mt-1 text-[13.5px] leading-[1.5] text-[var(--text-secondary)]">
+              {tile.detail}
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+  )
+})
+
+const HardwareStackChips = memo(function HardwareStackChips() {
+  return (
+    <div className="border-t border-[var(--border-card)] pt-5">
+      <p className="text-[12px] font-bold uppercase tracking-[0.06em] text-[var(--text-muted)]">
+        Hardware &amp; Stack
+      </p>
+      <div className="mt-3 flex flex-wrap gap-1.5">
+        {EXTRA_TOOLS.map((tool) => (
+          <span
+            key={tool}
+            className="rounded-full border px-2.5 py-1 text-[12px] font-semibold"
+            style={{
+              backgroundColor: 'var(--tag-bg)',
+              borderColor: 'var(--tag-border)',
+              color: 'var(--tag-text)',
+            }}
+          >
+            {tool}
+          </span>
+        ))}
+      </div>
+    </div>
+  )
+})
+
 interface SkillsSectionProps {
   animationsPaused?: boolean
 }
 
-export function SkillsSection({ animationsPaused = false }: SkillsSectionProps) {
+export const SkillsSection = memo(function SkillsSection({ animationsPaused = false }: SkillsSectionProps) {
   const [hoveredTool, setHoveredTool] = useState<string | null>(null)
   const { ref, inView } = useSectionInView(false)
 
@@ -73,28 +125,7 @@ export function SkillsSection({ animationsPaused = false }: SkillsSectionProps) 
 
       {/* 7 Expanded Skill Cards + Enriched Tools & Languages Box */}
       <div className="grid grid-cols-1 gap-7 lg:grid-cols-[1fr_340px] xl:grid-cols-[1fr_370px] lg:items-stretch">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
-          {SKILL_TILES.map((tile, index) => (
-            <article
-              key={tile.id}
-              className={`group kuromi-card kuromi-card-interactive flex items-start gap-4 rounded-2xl p-5 text-left ${
-                index === SKILL_TILES.length - 1 ? 'sm:col-span-2' : ''
-              }`}
-            >
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--tag-border)] bg-[var(--tag-bg)]">
-                <SkillIcon iconName={tile.iconName} />
-              </div>
-              <div className="min-w-0">
-                <h3 className="font-display text-[16px] font-bold leading-snug text-[var(--text-primary)]">
-                  {tile.title}
-                </h3>
-                <p className="mt-1 text-[13.5px] leading-[1.5] text-[var(--text-secondary)]">
-                  {tile.detail}
-                </p>
-              </div>
-            </article>
-          ))}
-        </div>
+        <SkillTilesGrid />
 
         {/* Tools & Languages Card */}
         <aside className="kuromi-card flex flex-col justify-between gap-6 rounded-2xl p-6 sm:p-7">
@@ -128,28 +159,9 @@ export function SkillsSection({ animationsPaused = false }: SkillsSectionProps) 
             </div>
           </div>
 
-          <div className="border-t border-[var(--border-card)] pt-5">
-            <p className="text-[12px] font-bold uppercase tracking-[0.06em] text-[var(--text-muted)]">
-              Hardware &amp; Stack
-            </p>
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              {EXTRA_TOOLS.map((tool) => (
-                <span
-                  key={tool}
-                  className="rounded-full border px-2.5 py-1 text-[12px] font-semibold"
-                  style={{
-                    backgroundColor: 'var(--tag-bg)',
-                    borderColor: 'var(--tag-border)',
-                    color: 'var(--tag-text)',
-                  }}
-                >
-                  {tool}
-                </span>
-              ))}
-            </div>
-          </div>
+          <HardwareStackChips />
         </aside>
       </div>
     </section>
   )
-}
+})

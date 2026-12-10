@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import { Calendar, GraduationCap, MapPin } from 'lucide-react'
 import { PROFILE } from '../data/portfolio'
 import { useSectionInView } from '../hooks/useSectionInView'
@@ -19,7 +20,7 @@ interface AboutSectionProps {
   animationsPaused?: boolean
 }
 
-export function AboutSection({ animationsPaused = false }: AboutSectionProps) {
+export const AboutSection = memo(function AboutSection({ animationsPaused = false }: AboutSectionProps) {
   const { ref, inView } = useSectionInView(false)
 
   return (
@@ -153,4 +154,4 @@ export function AboutSection({ animationsPaused = false }: AboutSectionProps) {
       </div>
     </section>
   )
-}
+})

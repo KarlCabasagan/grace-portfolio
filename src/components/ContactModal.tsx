@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Check, Copy, Mail, Phone, Send, X } from 'lucide-react'
-import { AnimatePresence, motion } from 'framer-motion'
 import { PROFILE } from '../data/portfolio'
+import { useModalPresence } from '../hooks/useModalPresence'
 import { buildMailtoHref } from '../lib/portfolioUtils'
 
 interface ContactModalProps {
@@ -16,6 +16,7 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
   const [error, setError] = useState<string | null>(null)
   const [sent, setSent] = useState(false)
   const [copiedKey, setCopiedKey] = useState<'email' | 'phone' | null>(null)
+  const { rendered, state } = useModalPresence(open, 200)
 
   useEffect(() => {
     if (!open) return
@@ -28,6 +29,8 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [open, onClose])
+
+  if (!rendered) return null
 
   const handleCopy = async (kind: 'email' | 'phone', value: string) => {
     try {
@@ -59,30 +62,22 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
   }
 
   return (
-    <AnimatePresence>
-      {open && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="contact-modal-title"
-        >
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.18 }}
-            onClick={onClose}
-            className="absolute inset-0 bg-[#090314]/80 backdrop-blur-sm"
-          />
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="contact-modal-title"
+    >
+      <div
+        data-state={state}
+        onClick={onClose}
+        className="modal-backdrop absolute inset-0 bg-[#090314]/80 backdrop-blur-sm"
+      />
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 10 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 10 }}
-            transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
-            className="relative z-10 w-full max-w-[520px] overflow-hidden rounded-3xl border border-[#c89cf9]/35 bg-[#1b0e30]/95 p-6 shadow-[0_24px_70px_rgba(8,3,20,0.85)] backdrop-blur-xl"
-          >
+      <div
+        data-state={state}
+        className="modal-panel relative z-10 w-full max-w-[520px] overflow-hidden rounded-3xl border border-[#c89cf9]/35 bg-[#1b0e30]/95 p-6 shadow-[0_24px_70px_rgba(8,3,20,0.85)] backdrop-blur-xl"
+      >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
                 <img
@@ -213,9 +208,7 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
                 <span>Compose Email to Grace</span>
               </button>
             </form>
-          </motion.div>
+          </div>
         </div>
-      )}
-    </AnimatePresence>
   )
 }

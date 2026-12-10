@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { Award, Briefcase, ExternalLink, FolderKanban, GraduationCap, X } from 'lucide-react'
-import { motion, AnimatePresence } from 'framer-motion'
 import {
   EDUCATION,
   EXPERIENCE,
@@ -10,6 +9,7 @@ import {
   SEMINARS,
   type ProjectCategory,
 } from '../data/portfolio'
+import { useModalPresence } from '../hooks/useModalPresence'
 import { filterProjectsByCategory } from '../lib/portfolioUtils'
 
 interface ProjectsCvModalProps {
@@ -34,6 +34,7 @@ export function ProjectsCvModal({
 }: ProjectsCvModalProps) {
   const [tab, setTab] = useState<ModalTab>('projects')
   const [category, setCategory] = useState<ProjectCategory>('all')
+  const { rendered, state } = useModalPresence(open, 200)
 
   useEffect(() => {
     if (!open) return
@@ -47,33 +48,27 @@ export function ProjectsCvModal({
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [open, onClose])
 
+  if (!rendered) return null
+
   const visibleProjects = filterProjectsByCategory(PROJECTS, category)
 
   return (
-    <AnimatePresence>
-      {open && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="cv-modal-title"
-        >
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.18 }}
-            onClick={onClose}
-            className="absolute inset-0 bg-[#090314]/80 backdrop-blur-sm"
-          />
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cv-modal-title"
+    >
+      <div
+        data-state={state}
+        onClick={onClose}
+        className="modal-backdrop absolute inset-0 bg-[#090314]/80 backdrop-blur-sm"
+      />
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 10 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 10 }}
-            transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
-            className="relative z-10 flex max-h-[86vh] w-full max-w-[880px] flex-col overflow-hidden rounded-3xl border border-[#c89cf9]/35 bg-[#1b0e30]/95 shadow-[0_24px_70px_rgba(8,3,20,0.85)] backdrop-blur-xl"
-          >
+      <div
+        data-state={state}
+        className="modal-panel relative z-10 flex max-h-[86vh] w-full max-w-[880px] flex-col overflow-hidden rounded-3xl border border-[#c89cf9]/35 bg-[#1b0e30]/95 shadow-[0_24px_70px_rgba(8,3,20,0.85)] backdrop-blur-xl"
+      >
             {/* Header */}
             <div className="flex items-center justify-between gap-4 border-b border-white/10 px-6 py-4">
               <div className="flex items-center gap-3">
@@ -321,9 +316,7 @@ export function ProjectsCvModal({
                 </div>
               )}
             </div>
-          </motion.div>
+          </div>
         </div>
-      )}
-    </AnimatePresence>
   )
 }
