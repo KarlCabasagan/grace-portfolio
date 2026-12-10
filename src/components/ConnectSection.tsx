@@ -28,7 +28,7 @@ export const ConnectSection = memo(function ConnectSection({
       ref={ref}
       id="contact"
       data-anim-paused={animationsPaused || !inView ? 'true' : undefined}
-      className="cv-section relative z-10 mx-auto max-w-[1200px] scroll-mt-20 px-6 pt-20 pb-12 sm:px-8 sm:pt-24 sm:pb-14 lg:px-10 lg:pt-28 lg:pb-16"
+      className="relative z-10 mx-auto max-w-[1200px] scroll-mt-[68px] px-6 pt-20 pb-12 sm:px-8 sm:pt-24 sm:pb-14 lg:px-10 lg:pt-28 lg:pb-16"
     >
       <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.1fr_0.9fr_1fr] lg:gap-8">
         {/* Left: Heading + Copy + Send a Message CTA */}

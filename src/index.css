@@ -456,10 +456,7 @@
   animation-play-state: paused;
 }
 
-.cv-section {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 720px;
-}
+/* Keep full layout height upfront so anchor/nav smooth-scrolling never shifts mid-flight */
 
 .modal-backdrop {
   opacity: 0;

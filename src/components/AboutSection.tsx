@@ -28,7 +28,7 @@ export const AboutSection = memo(function AboutSection({ animationsPaused = fals
       ref={ref}
       id="about"
       data-anim-paused={animationsPaused || !inView ? 'true' : undefined}
-      className="cv-section relative z-10 mx-auto max-w-[1200px] scroll-mt-20 px-6 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28"
+      className="relative z-10 mx-auto max-w-[1200px] scroll-mt-[68px] px-6 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28"
     >
       {/* Section Heading */}
       <div className="mb-10 sm:mb-12 flex items-center gap-3">
