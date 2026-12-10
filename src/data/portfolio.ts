@@ -115,7 +115,6 @@ export const PROFILE = {
     github: 'https://github.com/MaryGraceSoronio',
     linkedin: 'https://www.linkedin.com/in/mary-grace-soronio-943663298',
     hackster: 'https://www.hackster.io/marygracesoronio',
-    portfolio: 'https://mg-soronio.netlify.app/',
     email: 'mailto:marygrace.soronio@g.msuiit.edu.ph',
   },
 } as const

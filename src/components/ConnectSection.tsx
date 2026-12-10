@@ -1,5 +1,5 @@
 import { memo } from 'react'
-import { ArrowRight, Cpu, Globe, Linkedin, Mail } from 'lucide-react'
+import { ArrowRight, Cpu, Linkedin, Mail } from 'lucide-react'
 import { PROFILE } from '../data/portfolio'
 import { useSectionInView } from '../hooks/useSectionInView'
 import { SketchyHeartIcon } from './KawaiiIcons'
@@ -90,17 +90,6 @@ export const ConnectSection = memo(function ConnectSection({
               className="flex h-11 w-11 items-center justify-center rounded-full bg-[#c89cf9] text-[#1c0836] shadow-[0_4px_12px_rgba(176,120,244,0.4)] transition-transform duration-150 hover:scale-110 active:scale-95 hover:bg-[#dcbaff]"
             >
               <Cpu className="h-5 w-5" />
-            </a>
-
-            <a
-              href={PROFILE.links.portfolio}
-              target="_blank"
-              rel="noreferrer"
-              title="Live Portfolio Mirror"
-              aria-label="Personal portfolio website"
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-[#c89cf9] text-[#1c0836] shadow-[0_4px_12px_rgba(176,120,244,0.4)] transition-transform duration-150 hover:scale-110 active:scale-95 hover:bg-[#dcbaff]"
-            >
-              <Globe className="h-5 w-5" />
             </a>
 
             <button
