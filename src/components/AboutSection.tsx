@@ -3,7 +3,7 @@ import { PROFILE } from '../data/portfolio'
 import { KuromiEmblemIcon, SketchyHeartIcon } from './KawaiiIcons'
 
 function InfoRowIcon({ icon }: { icon: 'cap' | 'calendar' | 'pin' }) {
-  const cls = 'h-4.5 w-4.5 text-[var(--accent-soft)] shrink-0'
+  const cls = 'h-5 w-5 text-[var(--accent-soft)] shrink-0'
   switch (icon) {
     case 'cap':
       return <GraduationCap className={cls} />
@@ -18,22 +18,22 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="relative z-10 mx-auto max-w-[1140px] px-5 pt-0.5 pb-2.5 sm:px-6 sm:pb-3"
+      className="relative z-10 mx-auto max-w-[1200px] scroll-mt-20 px-6 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28"
     >
       {/* Section Heading */}
-      <div className="mb-2 flex items-center gap-2">
-        <KuromiEmblemIcon className="h-6.5 w-6.5" />
-        <h2 className="font-display text-[23px] sm:text-[26px] font-bold tracking-[-0.015em] text-[var(--text-primary)]">
+      <div className="mb-10 sm:mb-12 flex items-center gap-3">
+        <KuromiEmblemIcon className="h-8 w-8" />
+        <h2 className="font-display text-[30px] sm:text-[36px] font-bold tracking-[-0.02em] text-[var(--text-primary)]">
           About Me
         </h2>
-        <SketchyHeartIcon className="h-4.5 w-4.5 text-[var(--accent-soft)] anim-float-gentle" />
+        <SketchyHeartIcon className="h-5.5 w-5.5 text-[var(--accent-soft)] anim-float-gentle" />
       </div>
 
       {/* 3-Column Desktop Grid matching reference proportions */}
-      <div className="grid grid-cols-1 items-center gap-4 lg:grid-cols-[36%_22%_42%] lg:gap-4">
+      <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.08fr_0.78fr_1.14fr] lg:gap-10">
         {/* Column 1: Friendly Bio + Handwritten Let's Be Friends */}
         <div className="flex flex-col">
-          <p className="text-[12.5px] leading-[1.5] text-[var(--text-secondary)]">
+          <p className="text-[15.5px] sm:text-[16px] leading-[1.72] text-[var(--text-secondary)]">
             {PROFILE.aboutIntroPrefix}
             <strong className="font-extrabold text-[var(--text-primary)]">
               {PROFILE.aboutIntroName}
@@ -44,14 +44,14 @@ export function AboutSection() {
             </span>
           </p>
 
-          <div className="mt-1.5 self-end pr-2 text-right">
-            <p className="font-hand text-[21px] font-semibold text-[var(--text-hand)] anim-script-sway inline-block">
-              {PROFILE.aboutScript} <span className="text-[16px]">♡</span>
+          <div className="mt-5 self-end pr-2 text-right">
+            <p className="font-hand text-[26px] sm:text-[28px] font-semibold text-[var(--text-hand)] anim-script-sway inline-block">
+              {PROFILE.aboutScript} <span className="text-[18px]">♡</span>
             </p>
             <svg
               viewBox="0 0 130 14"
               fill="none"
-              className="ml-auto -mt-1 w-24 h-2.5 text-[var(--accent-soft)] opacity-75"
+              className="ml-auto -mt-1 w-32 h-3 text-[var(--accent-soft)] opacity-75"
               aria-hidden="true"
             >
               <path
@@ -65,7 +65,7 @@ export function AboutSection() {
         </div>
 
         {/* Column 2: Clean Course / Year Level / Location Glass Card */}
-        <div className="kuromi-card rounded-2xl px-4 py-3 space-y-2">
+        <div className="kuromi-card rounded-2xl p-6 sm:p-7 space-y-5">
           {PROFILE.infoRows.map((row) => (
             <div
               key={row.label}
@@ -76,14 +76,16 @@ export function AboutSection() {
                     ? `${PROFILE.university} (${PROFILE.cgpa})`
                     : PROFILE.seeking
               }
-              className="flex items-center gap-2.5"
+              className="flex items-center gap-3.5"
             >
-              <InfoRowIcon icon={row.icon} />
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--tag-border)] bg-[var(--tag-bg)]">
+                <InfoRowIcon icon={row.icon} />
+              </div>
               <div className="min-w-0">
-                <p className="text-[11px] font-semibold text-[var(--text-muted)]">
+                <p className="text-[11.5px] font-bold uppercase tracking-[0.06em] text-[var(--text-muted)]">
                   {row.label}
                 </p>
-                <p className="text-[12.5px] font-bold leading-snug text-[var(--text-primary)]">
+                <p className="mt-0.5 text-[15px] font-bold leading-snug text-[var(--text-primary)]">
                   {row.value}
                 </p>
               </div>
@@ -92,9 +94,9 @@ export function AboutSection() {
         </div>
 
         {/* Column 3: Counter-Tilted Manga Collage + Lower Portrait + Kuromi Plush */}
-        <div className="relative flex justify-center py-0.5">
-          <div className="group relative w-full max-w-[390px]">
-            <div className="relative aspect-[16/9] w-full -rotate-[7.5deg] overflow-hidden rounded-[18px] tilted-frame-glow bg-[#1a0d30] transition-transform duration-300 ease-out group-hover:-rotate-[5deg]">
+        <div className="relative flex justify-center py-2">
+          <div className="group relative w-full max-w-[460px]">
+            <div className="relative aspect-[16/10] w-full -rotate-[6deg] overflow-hidden rounded-[22px] tilted-frame-glow bg-[#1a0d30] transition-transform duration-300 ease-out group-hover:-rotate-[4deg]">
               <img
                 src="/assets/backdrops/manga-collage.png"
                 alt=""
@@ -121,7 +123,7 @@ export function AboutSection() {
               <img
                 src="/assets/stickers/kuromi-hug-plush-sitting.png"
                 alt="Kuromi plush sticker"
-                className="pointer-events-none absolute -bottom-1 left-4 z-20 w-[86px] sm:w-[92px] rotate-[4deg] anim-kuromi-bob drop-shadow-[0_8px_16px_rgba(12,5,24,0.85)]"
+                className="pointer-events-none absolute -bottom-1 left-5 z-20 w-[100px] sm:w-[114px] rotate-[4deg] anim-kuromi-bob drop-shadow-[0_8px_16px_rgba(12,5,24,0.85)]"
                 style={{ animationDelay: '0.8s' }}
               />
             </div>
