@@ -77,7 +77,10 @@ export function AmbientBackdrop() {
           <filter id="silk-rim-halo" x="-10%" y="-10%" width="120%" height="120%">
             <feGaussianBlur stdDeviation="4.5" />
           </filter>
-          <filter id="silk-pocket-blur" x="-25%" y="-25%" width="150%" height="150%">
+          <filter id="silk-soft-fold" x="-40%" y="-60%" width="180%" height="220%">
+            <feGaussianBlur stdDeviation="24" />
+          </filter>
+          <filter id="silk-pocket-blur" x="-40%" y="-60%" width="180%" height="220%">
             <feGaussianBlur stdDeviation="42" />
           </filter>
 
@@ -98,9 +101,9 @@ export function AmbientBackdrop() {
             <stop offset="100%" style={{ stopColor: 'var(--silk-sheen-dark)' }} stopOpacity="0" />
           </linearGradient>
 
-          <linearGradient id="grad-hero-wave-left" x1="0" y1="0.6" x2="1" y2="0.2">
-            <stop offset="0%" style={{ stopColor: 'var(--silk-lilac-glow)' }} stopOpacity="0.62" />
-            <stop offset="52%" style={{ stopColor: 'var(--silk-sheen-mid)' }} stopOpacity="0.38" />
+          <linearGradient id="grad-hero-wave-left" x1="0" y1="0.7" x2="1" y2="0.2">
+            <stop offset="0%" style={{ stopColor: 'var(--silk-lilac-glow)' }} stopOpacity="0.78" />
+            <stop offset="48%" style={{ stopColor: 'var(--silk-sheen-mid)' }} stopOpacity="0.48" />
             <stop offset="100%" style={{ stopColor: 'var(--silk-sheen-mid)' }} stopOpacity="0" />
           </linearGradient>
 
@@ -116,10 +119,11 @@ export function AmbientBackdrop() {
             <stop offset="100%" style={{ stopColor: 'var(--silk-sheen-dark)' }} stopOpacity="0" />
           </linearGradient>
 
-          <linearGradient id="grad-interests-wave" x1="0" y1="0.8" x2="1" y2="0.2">
+          <linearGradient id="grad-interests-wave" x1="0" y1="1" x2="0" y2="0">
             <stop offset="0%" style={{ stopColor: 'var(--silk-lilac-glow)' }} stopOpacity="0.62" />
-            <stop offset="48%" style={{ stopColor: 'var(--silk-sheen-mid)' }} stopOpacity="0.36" />
-            <stop offset="100%" style={{ stopColor: 'var(--silk-sheen-dark)' }} stopOpacity="0.16" />
+            <stop offset="38%" style={{ stopColor: 'var(--silk-sheen-mid)' }} stopOpacity="0.34" />
+            <stop offset="75%" style={{ stopColor: 'var(--silk-sheen-dark)' }} stopOpacity="0.12" />
+            <stop offset="100%" style={{ stopColor: 'var(--silk-sheen-dark)' }} stopOpacity="0" />
           </linearGradient>
 
           <linearGradient id="grad-connect-satin" x1="0" y1="0.8" x2="1" y2="0.2">
@@ -142,36 +146,38 @@ export function AmbientBackdrop() {
           </linearGradient>
         </defs>
 
-        {/* 1. Hero Left Satin Curtain Fold */}
+        {/* 1. Hero Left Satin Curtain Fold (softly feathered so mobile text has zero seam) */}
         <path
-          d="M0,0 L290,0 C255,155 185,295 250,455 C290,560 225,665 150,745 L0,745 Z"
+          d="M-40,-40 L310,-40 C265,155 190,295 255,455 C295,560 225,665 150,745 L-40,745 Z"
           fill="url(#grad-left-curtain)"
+          filter="url(#silk-soft-fold)"
         />
 
-        {/* 2. Top-Right Sweeping Silk Veil */}
+        {/* 2. Top-Right Sweeping Silk Veil (softly feathered) */}
         <path
-          d="M780,0 L1440,0 L1440,340 C1310,275 1170,220 1015,175 C900,140 830,75 780,0 Z"
+          d="M780,-40 L1480,-40 L1480,350 C1330,280 1180,225 1015,175 C900,140 830,75 780,-40 Z"
           fill="url(#grad-top-right-silk)"
+          filter="url(#silk-soft-fold)"
         />
 
         {/* 3. Hero -> About Me Signature Double-Ribbon Silk Wave */}
         <path
-          d="M0,530 L1440,560 L1440,735 C1290,752 1120,732 865,772 C550,822 260,820 0,742 Z"
+          d="M0,515 L1440,555 L1440,735 C1290,752 1120,732 865,772 C550,822 260,820 0,742 Z"
           fill="url(#grad-hero-wave-up)"
         />
         <ellipse
-          cx="140"
-          cy="765"
-          rx="260"
-          ry="95"
+          cx="110"
+          cy="755"
+          rx="320"
+          ry="110"
           fill="url(#grad-hero-wave-left)"
           filter="url(#silk-pocket-blur)"
           className="anim-silk-sheen"
         />
         <path
-          d="M0,700 C240,782 540,792 865,752 C1130,720 1310,740 1440,722 L1440,755 C1280,775 1100,755 865,786 C540,830 250,832 0,762 Z"
+          d="M0,690 C240,782 540,792 865,752 C1130,720 1310,740 1440,722 L1440,755 C1280,775 1100,755 865,786 C540,830 250,832 0,762 Z"
           fill="url(#grad-hero-wave-left)"
-          opacity="0.45"
+          opacity="0.72"
         />
         <path
           d="M0,744 C260,822 550,824 865,774 C1120,734 1290,754 1440,737 L1440,940 L0,940 Z"
@@ -292,12 +298,12 @@ export function AmbientBackdrop() {
 
         {/* 7. Interests Bottom-Left Creamy Lavender Silk Wave -> Let's Connect */}
         <ellipse
-          cx="145"
+          cx="80"
           cy="3135"
-          rx="300"
-          ry="95"
+          rx="420"
+          ry="110"
           style={{ fill: 'var(--silk-lilac-glow)' }}
-          opacity="0.34"
+          opacity="0.26"
           filter="url(#silk-pocket-blur)"
           className="anim-silk-sheen"
         />
@@ -348,33 +354,33 @@ export function AmbientBackdrop() {
           strokeOpacity="0.48"
         />
         <path
-          d="M640,3600 C920,3538 1190,3472 1440,3360 L1440,3600 Z"
+          d="M640,3600 C920,3555 1190,3455 1440,3390 L1440,3600 Z"
           fill="url(#grad-bottom-right-crest)"
-          opacity="0.42"
+          opacity="0.38"
         />
         <path
-          d="M830,3600 C1040,3562 1235,3498 1440,3418 L1440,3600 Z"
+          d="M810,3600 C1020,3578 1220,3488 1440,3442 L1440,3600 Z"
           fill="url(#grad-bottom-right-crest)"
-          opacity="0.92"
+          opacity="0.88"
           className="anim-silk-sheen"
         />
         <path
-          d="M830,3600 C1040,3562 1235,3498 1440,3418"
+          d="M810,3600 C1020,3578 1220,3488 1440,3442"
           fill="none"
           vectorEffect="non-scaling-stroke"
           filter="url(#silk-rim-halo)"
           className="anim-silk-sheen"
           style={{ stroke: 'var(--silk-rim-halo)' }}
           strokeWidth="6"
-          strokeOpacity="0.65"
+          strokeOpacity="0.58"
         />
         <path
-          d="M830,3600 C1040,3562 1235,3498 1440,3418"
+          d="M810,3600 C1020,3578 1220,3488 1440,3442"
           fill="none"
           vectorEffect="non-scaling-stroke"
           style={{ stroke: 'var(--silk-rim-stroke)' }}
-          strokeWidth="1.5"
-          strokeOpacity="0.8"
+          strokeWidth="1.4"
+          strokeOpacity="0.72"
         />
       </svg>
 
