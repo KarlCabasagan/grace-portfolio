@@ -1,7 +1,12 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { MotionConfig } from 'framer-motion'
 import { NAV_ITEMS, type NavSectionId, type ThemeMode } from './data/portfolio'
-import { resolveActiveSection, resolveInitialTheme } from './lib/portfolioUtils'
+import {
+  isScrollSpyLocked,
+  resolveActiveSection,
+  resolveInitialTheme,
+  type ScrollSpyLock,
+} from './lib/portfolioUtils'
 import { AmbientBackdrop } from './components/AmbientBackdrop'
 import { Navbar } from './components/Navbar'
 import { HeroSection } from './components/HeroSection'
@@ -41,6 +46,17 @@ export default function App() {
   const [contactModalOpen, setContactModalOpen] = useState(false)
   const [particles, setParticles] = useState<SparkleParticle[]>([])
   const sparkleTimerRef = useRef<number | null>(null)
+  const scrollLockRef = useRef<ScrollSpyLock | null>(null)
+  const scrollSettleTimerRef = useRef<number | null>(null)
+  const scrollRafRef = useRef<number | null>(null)
+
+  const releaseScrollLock = useCallback(() => {
+    scrollLockRef.current = null
+    if (scrollSettleTimerRef.current !== null) {
+      window.clearTimeout(scrollSettleTimerRef.current)
+      scrollSettleTimerRef.current = null
+    }
+  }, [])
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -66,24 +82,97 @@ export default function App() {
         window.innerHeight,
         document.documentElement.scrollHeight,
       )
-      setActiveSection(next)
+      setActiveSection((prev) => (prev === next ? prev : next))
+    }
+
+    const scheduleScrollSpy = () => {
+      if (scrollRafRef.current !== null) return
+      scrollRafRef.current = window.requestAnimationFrame(() => {
+        scrollRafRef.current = null
+        if (!isScrollSpyLocked(scrollLockRef.current, Date.now())) {
+          updateScrollSpy()
+        }
+      })
+    }
+
+    const handleScroll = () => {
+      if (isScrollSpyLocked(scrollLockRef.current, Date.now())) {
+        if (scrollSettleTimerRef.current !== null) {
+          window.clearTimeout(scrollSettleTimerRef.current)
+        }
+        scrollSettleTimerRef.current = window.setTimeout(releaseScrollLock, 160)
+        return
+      }
+      if (scrollLockRef.current !== null) {
+        releaseScrollLock()
+      }
+      scheduleScrollSpy()
+    }
+
+    const handleScrollEnd = () => {
+      if (scrollLockRef.current !== null) {
+        releaseScrollLock()
+      }
+    }
+
+    const handleManualInterrupt = () => {
+      if (scrollLockRef.current !== null) {
+        releaseScrollLock()
+      }
+    }
+
+    const handleKeyInterrupt = (e: KeyboardEvent) => {
+      if (
+        ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(
+          e.key,
+        )
+      ) {
+        handleManualInterrupt()
+      }
     }
 
     updateScrollSpy()
-    window.addEventListener('scroll', updateScrollSpy, { passive: true })
-    window.addEventListener('resize', updateScrollSpy, { passive: true })
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    window.addEventListener('resize', scheduleScrollSpy, { passive: true })
+    window.addEventListener('scrollend', handleScrollEnd)
+    window.addEventListener('wheel', handleManualInterrupt, { passive: true })
+    window.addEventListener('touchstart', handleManualInterrupt, { passive: true })
+    window.addEventListener('keydown', handleKeyInterrupt)
     return () => {
-      window.removeEventListener('scroll', updateScrollSpy)
-      window.removeEventListener('resize', updateScrollSpy)
+      window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('resize', scheduleScrollSpy)
+      window.removeEventListener('scrollend', handleScrollEnd)
+      window.removeEventListener('wheel', handleManualInterrupt)
+      window.removeEventListener('touchstart', handleManualInterrupt)
+      window.removeEventListener('keydown', handleKeyInterrupt)
+      if (scrollRafRef.current !== null) {
+        window.cancelAnimationFrame(scrollRafRef.current)
+        scrollRafRef.current = null
+      }
+      releaseScrollLock()
     }
-  }, [])
+  }, [releaseScrollLock])
 
-  const scrollToSection = useCallback((id: NavSectionId) => {
-    const target = document.getElementById(id)
-    if (!target) return
-    setActiveSection(id)
-    target.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }, [])
+  const scrollToSection = useCallback(
+    (id: NavSectionId) => {
+      const target = document.getElementById(id)
+      if (!target) return
+      scrollLockRef.current = { target: id, expiresAt: Date.now() + 1200 }
+      if (scrollSettleTimerRef.current !== null) {
+        window.clearTimeout(scrollSettleTimerRef.current)
+      }
+      scrollSettleTimerRef.current = window.setTimeout(releaseScrollLock, 900)
+      setActiveSection(id)
+      const prefersReduced = window.matchMedia(
+        '(prefers-reduced-motion: reduce)',
+      ).matches
+      target.scrollIntoView({
+        behavior: prefersReduced ? 'auto' : 'smooth',
+        block: 'start',
+      })
+    },
+    [releaseScrollLock],
+  )
 
   const handleOpenProjectsModal = useCallback((projectId?: string) => {
     setSelectedProjectId(projectId ?? null)

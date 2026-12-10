@@ -3,6 +3,7 @@ import {
   filterProjectsByCategory,
   getFeaturedProjects,
   buildMailtoHref,
+  isScrollSpyLocked,
   resolveActiveSection,
   resolveInitialTheme,
 } from '../portfolioUtils'
@@ -123,6 +124,21 @@ describe('portfolioUtils', () => {
     it('preserves valid stored theme modes', () => {
       expect(resolveInitialTheme('pastel')).toBe('pastel')
       expect(resolveInitialTheme('dark')).toBe('dark')
+    })
+  })
+
+  describe('isScrollSpyLocked', () => {
+    it('returns false when lock is null', () => {
+      expect(isScrollSpyLocked(null, 1000)).toBe(false)
+    })
+
+    it('returns true while now is strictly before expiresAt', () => {
+      expect(isScrollSpyLocked({ target: 'projects', expiresAt: 1500 }, 1499)).toBe(true)
+    })
+
+    it('returns false once now reaches or passes expiresAt', () => {
+      expect(isScrollSpyLocked({ target: 'projects', expiresAt: 1500 }, 1500)).toBe(false)
+      expect(isScrollSpyLocked({ target: 'projects', expiresAt: 1500 }, 1800)).toBe(false)
     })
   })
 })

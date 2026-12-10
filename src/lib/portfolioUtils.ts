@@ -92,3 +92,15 @@ export function resolveActiveSection(
 export function resolveInitialTheme(storedValue: string | null): ThemeMode {
   return storedValue === 'pastel' ? 'pastel' : 'dark'
 }
+
+export interface ScrollSpyLock {
+  target: NavSectionId
+  expiresAt: number
+}
+
+export function isScrollSpyLocked(
+  lock: ScrollSpyLock | null,
+  now: number,
+): boolean {
+  return lock !== null && now < lock.expiresAt
+}

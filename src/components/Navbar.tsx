@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import {
   FolderKanban,
   Home,
@@ -11,7 +11,6 @@ import {
   User,
   X,
 } from 'lucide-react'
-import { motion } from 'framer-motion'
 import { NAV_ITEMS, PROFILE, type NavSectionId, type ThemeMode } from '../data/portfolio'
 import { GamepadIcon, KuromiEmblemIcon } from './KawaiiIcons'
 
@@ -49,6 +48,61 @@ export function Navbar({
   onTriggerSparkles,
 }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false)
+  const navRef = useRef<HTMLElement | null>(null)
+  const linkRefs = useRef<Partial<Record<NavSectionId, HTMLAnchorElement | null>>>({})
+  const [pillStyle, setPillStyle] = useState<{ left: number; width: number }>({
+    left: 0,
+    width: 0,
+  })
+  const [pillAnimate, setPillAnimate] = useState(false)
+
+  const measureActivePill = useCallback(() => {
+    const activeEl = linkRefs.current[activeSection]
+    if (!activeEl) return
+    const nextLeft = activeEl.offsetLeft
+    const nextWidth = activeEl.offsetWidth
+    setPillStyle((prev) =>
+      prev.left === nextLeft && prev.width === nextWidth
+        ? prev
+        : { left: nextLeft, width: nextWidth },
+    )
+  }, [activeSection])
+
+  useLayoutEffect(() => {
+    measureActivePill()
+  }, [measureActivePill])
+
+  useEffect(() => {
+    const rafId = window.requestAnimationFrame(() => {
+      setPillAnimate(true)
+    })
+    return () => window.cancelAnimationFrame(rafId)
+  }, [])
+
+  useEffect(() => {
+    const navEl = navRef.current
+    if (!navEl) return
+
+    let observer: ResizeObserver | null = null
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(() => {
+        measureActivePill()
+      })
+      observer.observe(navEl)
+    }
+
+    let cancelled = false
+    document.fonts?.ready.then(() => {
+      if (!cancelled) {
+        measureActivePill()
+      }
+    })
+
+    return () => {
+      cancelled = true
+      observer?.disconnect()
+    }
+  }, [measureActivePill])
 
   const handleNavClick = (id: NavSectionId) => {
     setMobileOpen(false)
@@ -80,32 +134,45 @@ export function Navbar({
         </a>
 
         {/* Center pill navigation (desktop) */}
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-1.5">
+        <nav
+          ref={navRef}
+          aria-label="Primary navigation"
+          className="relative hidden md:flex items-center gap-1.5"
+        >
+          <span
+            aria-hidden="true"
+            className={`pointer-events-none absolute top-0 bottom-0 left-0 rounded-full bg-gradient-to-r from-[#b57cf6] to-[#c798fb] shadow-[0_4px_16px_rgba(176,120,244,0.52)] will-change-transform motion-reduce:transition-none ${
+              pillAnimate
+                ? 'transition-[transform,width] duration-[260ms] ease-[cubic-bezier(0.23,1,0.32,1)]'
+                : ''
+            }`}
+            style={{
+              transform: `translate3d(${pillStyle.left}px, 0, 0)`,
+              width: `${pillStyle.width}px`,
+              opacity: pillStyle.width > 0 ? 1 : 0,
+            }}
+          />
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id
             return (
               <a
                 key={item.id}
+                ref={(el) => {
+                  linkRefs.current[item.id] = el
+                }}
                 href={`#${item.id}`}
                 onClick={(e) => {
                   e.preventDefault()
                   handleNavClick(item.id)
                 }}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative inline-flex items-center gap-2 rounded-full px-4 py-2 text-[14px] font-bold transition-colors duration-200 active:scale-95 ${
+                className={`group relative inline-flex items-center gap-2 rounded-full px-4 py-2 text-[14px] font-bold transition-colors duration-200 ${
                   isActive
                     ? 'text-[#1c0836]'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
-                {isActive && (
-                  <motion.span
-                    layoutId="active-nav-pill"
-                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-gradient-to-r from-[#b57cf6] to-[#c798fb] shadow-[0_4px_16px_rgba(176,120,244,0.52)]"
-                  />
-                )}
-                <span className="relative z-10 inline-flex items-center gap-2">
+                <span className="relative z-10 inline-flex items-center gap-2 transition-transform duration-150 group-active:scale-[0.97]">
                   <NavItemIcon id={item.id} />
                   {item.label}
                 </span>
