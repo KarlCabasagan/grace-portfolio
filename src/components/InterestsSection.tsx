@@ -1,0 +1,65 @@
+import { Check, Star } from 'lucide-react'
+import { FUN_FACTS, INTERESTS } from '../data/portfolio'
+import { SketchyHeartIcon } from './KawaiiIcons'
+
+export function InterestsSection() {
+  return (
+    <section
+      id="interests"
+      className="relative z-10 mx-auto max-w-[1060px] px-5 pt-4 pb-10 sm:px-7 sm:pb-12"
+    >
+      {/* Header */}
+      <div className="mb-5 flex items-center gap-2.5">
+        <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#b078f4]/25 text-[#d6b4fc]">
+          <Star className="h-5 w-5 fill-[#d6b4fc] text-[#e8d5ff]" />
+        </div>
+        <h2 className="font-display text-[26px] sm:text-[30px] font-bold tracking-[-0.015em] text-[var(--text-primary)]">
+          My Interests
+        </h2>
+        <SketchyHeartIcon className="h-5 w-5 text-[var(--accent-soft)] anim-float-gentle" />
+      </div>
+
+      {/* 6 Photo Interest Cards + Fun Facts Card */}
+      <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-[75%_25%] lg:items-stretch">
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
+          {INTERESTS.map((item) => (
+            <div
+              key={item.id}
+              title={item.subtitle}
+              className="group relative flex aspect-[1/1.06] flex-col overflow-hidden rounded-2xl border border-[var(--border-card)] bg-[#190d2e] shadow-md transition-transform duration-200 hover:-translate-y-1 hover:border-[var(--border-card-bright)]"
+            >
+              <img
+                src={item.image}
+                alt={item.title}
+                className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-108"
+              />
+              <div className="absolute inset-x-0 bottom-0 border-t border-white/10 bg-[#140729]/84 px-1.5 py-1.5 text-center backdrop-blur-sm">
+                <p className="truncate text-[11px] font-bold text-[#f4ecff]">
+                  {item.title}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Fun Facts Card */}
+        <aside className="kuromi-card flex flex-col justify-center rounded-2xl px-4 py-3.5">
+          <h3 className="font-display text-[15px] font-bold text-[var(--text-primary)]">
+            Fun Facts!
+          </h3>
+          <ul className="mt-2.5 space-y-1.5">
+            {FUN_FACTS.map((fact) => (
+              <li
+                key={fact}
+                className="flex items-start gap-2 text-[11.5px] leading-snug text-[var(--text-secondary)]"
+              >
+                <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-soft)]" strokeWidth={2.5} />
+                <span>{fact}</span>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      </div>
+    </section>
+  )
+}

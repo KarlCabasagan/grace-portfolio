@@ -1,0 +1,170 @@
+import { ArrowRight, ExternalLink, Folder } from 'lucide-react'
+import { PROJECTS, type ProjectItem } from '../data/portfolio'
+import { getFeaturedProjects } from '../lib/portfolioUtils'
+import { SketchyHeartIcon, SparkleStar } from './KawaiiIcons'
+
+interface ProjectsSectionProps {
+  onOpenAllProjects: (selectedProjectId?: string) => void
+}
+
+export function ProjectsSection({ onOpenAllProjects }: ProjectsSectionProps) {
+  const featured = getFeaturedProjects(PROJECTS)
+
+  const handleCardInspect = (project: ProjectItem) => {
+    onOpenAllProjects(project.id)
+  }
+
+  return (
+    <section
+      id="projects"
+      className="relative z-10 mx-auto max-w-[1060px] px-5 pt-4 pb-10 sm:px-7 sm:pb-12"
+    >
+      {/* Header Row */}
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5">
+          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#b078f4]/25 text-[#d6b4fc]">
+            <Folder className="h-5 w-5 fill-[#c99ef8]/40 text-[#e4cbfd]" />
+          </div>
+          <h2 className="font-display text-[26px] sm:text-[30px] font-bold tracking-[-0.015em] text-[var(--text-primary)]">
+            My Projects
+          </h2>
+          <SketchyHeartIcon className="h-5 w-5 text-[var(--accent-soft)] anim-float-gentle" />
+        </div>
+
+        <button
+          type="button"
+          onClick={() => onOpenAllProjects()}
+          className="kuromi-pill-outline inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[12.5px] font-bold cursor-pointer"
+        >
+          <span>View All Projects</span>
+          <ArrowRight className="h-3.5 w-3.5" />
+        </button>
+      </div>
+
+      {/* 3 Project Cards + Right Quote/Books/Kuromi Column */}
+      <div className="grid grid-cols-1 items-center gap-5 lg:grid-cols-[76%_24%] lg:gap-4">
+        <div className="grid grid-cols-1 gap-3.5 md:grid-cols-3">
+          {featured.map((project) => (
+            <article
+              key={project.id}
+              className="group kuromi-card kuromi-card-interactive flex flex-col overflow-hidden rounded-2xl"
+            >
+              <button
+                type="button"
+                onClick={() => handleCardInspect(project)}
+                className="relative aspect-[16/9.4] w-full overflow-hidden bg-[#1a0d30] text-left cursor-pointer"
+                aria-label={`Inspect ${project.title} details`}
+              >
+                {project.image && (
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                  />
+                )}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#24133d]/65 via-transparent to-transparent"
+                />
+              </button>
+
+              <div className="flex flex-1 flex-col justify-between p-3.5">
+                <div>
+                  <h3 className="font-display text-[15px] font-bold leading-snug text-[var(--text-primary)]">
+                    {project.title}
+                  </h3>
+                  <p className="mt-1 text-[11.5px] leading-[1.45] text-[var(--text-muted)] line-clamp-2">
+                    {project.shortDesc}
+                  </p>
+                </div>
+
+                <div className="mt-3 flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap gap-1">
+                    {project.tags.slice(0, 3).map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full border border-[#c89cf9]/28 bg-[#9b65eb]/22 px-2 py-0.5 text-[10px] font-bold text-[#dcc0ff]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  {project.githubUrl ? (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Open ${project.title} repository`}
+                      title="View Repository"
+                      className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[#c89cf9]/25 bg-white/5 text-[#d6b4fc] transition-colors hover:bg-[#b078f4]/30 hover:text-white"
+                    >
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => handleCardInspect(project)}
+                      aria-label={`Inspect ${project.title}`}
+                      className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[#c89cf9]/25 bg-white/5 text-[#d6b4fc] transition-colors hover:bg-[#b078f4]/30 hover:text-white cursor-pointer"
+                    >
+                      <ExternalLink className="h-3 w-3" />
+                    </button>
+                  )}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {/* Right Decorative Quote + Books + Thinking Kuromi */}
+        <div className="relative flex min-h-[225px] flex-col items-center justify-between px-1 pt-2">
+          <SparkleStar className="self-start h-4 w-4 text-[#efe0ff] anim-sparkle" />
+
+          <blockquote className="my-1 px-1 text-center font-hand text-[21px] sm:text-[22px] font-semibold leading-[1.22] text-[#ebd7ff] anim-float-gentle">
+            &ldquo;Dream big,
+            <br />
+            code harder,
+            <br />
+            and never stop
+            <br />
+            being you. ♡&rdquo;
+          </blockquote>
+
+          <div className="relative mt-2 flex w-full items-end justify-between">
+            <img
+              src="/assets/stickers/bow-lavender.png"
+              alt=""
+              aria-hidden="true"
+              className="mb-3 ml-1 w-9 anim-float-gentle drop-shadow-[0_4px_10px_rgba(165,103,238,0.45)]"
+              style={{ animationDelay: '0.8s' }}
+            />
+
+            <div className="relative flex items-end -space-x-3">
+              <img
+                src="/assets/stickers/stacked-books.png"
+                alt=""
+                aria-hidden="true"
+                className="w-[68px] drop-shadow-[0_6px_14px_rgba(10,4,22,0.75)]"
+              />
+              <div className="relative">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-2 right-4 text-[11px] text-[#d8b4fe] anim-heart-rise"
+                >
+                  ♥
+                </span>
+                <img
+                  src="/assets/stickers/kuromi-thinking.png"
+                  alt="Cute thinking Kuromi beside stacked books"
+                  className="w-[88px] anim-kuromi-bob drop-shadow-[0_8px_16px_rgba(10,4,22,0.8)]"
+                  style={{ animationDelay: '0.4s' }}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
