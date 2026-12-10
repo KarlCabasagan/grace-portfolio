@@ -20,7 +20,7 @@ export function InterestsSection() {
       </div>
 
       {/* 3x2 Photo Interest Gallery + Fun Facts Card */}
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_310px] xl:grid-cols-[1fr_330px] lg:items-stretch">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_330px] xl:grid-cols-[1fr_360px] lg:items-stretch">
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5">
           {INTERESTS.map((item) => (
             <div
@@ -53,7 +53,7 @@ export function InterestsSection() {
             {FUN_FACTS.map((fact) => (
               <li
                 key={fact}
-                className="flex items-start gap-3 text-[14.5px] sm:text-[15px] leading-[1.5] text-[var(--text-secondary)]"
+                className="flex items-start gap-3 text-[14px] sm:text-[14.5px] leading-[1.5] text-[var(--text-secondary)]"
               >
                 <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[var(--tag-border)] bg-[var(--tag-bg)]">
                   <Check

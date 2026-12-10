@@ -64,7 +64,7 @@ export function SkillsSection() {
       </div>
 
       {/* 7 Expanded Skill Cards + Enriched Tools & Languages Box */}
-      <div className="grid grid-cols-1 gap-7 lg:grid-cols-[1fr_320px] xl:grid-cols-[1fr_350px] lg:items-stretch">
+      <div className="grid grid-cols-1 gap-7 lg:grid-cols-[1fr_340px] xl:grid-cols-[1fr_370px] lg:items-stretch">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
           {SKILL_TILES.map((tile, index) => (
             <article
@@ -109,10 +109,10 @@ export function SkillsSection() {
                   onBlur={() => setHoveredTool(null)}
                   title={`${tool.name} — ${tool.note}`}
                   aria-label={`${tool.name}: ${tool.note}`}
-                  className="flex items-center gap-2.5 rounded-xl border border-[var(--border-card)] bg-[var(--bg-pill-outline)] px-3 py-2.5 text-left transition-transform duration-150 hover:-translate-y-0.5 active:scale-95 cursor-pointer"
+                  className="flex items-center gap-2.5 rounded-xl border border-[var(--border-card)] bg-[var(--bg-pill-outline)] px-2.5 py-2.5 text-left transition-transform duration-150 hover:-translate-y-0.5 active:scale-95 cursor-pointer"
                 >
                   <TechLogo id={tool.id} className="h-7 w-7 shrink-0" />
-                  <span className="truncate text-[13px] font-bold text-[var(--text-primary)]">
+                  <span className="text-[12.5px] font-bold leading-tight text-[var(--text-primary)]">
                     {tool.name}
                   </span>
                 </button>
