@@ -339,9 +339,9 @@ export const INTERESTS: InterestItem[] = [
   },
   {
     id: 'collecting',
-    title: 'Collecting Stuff',
+    title: 'Collecting Pandas',
     image: '/assets/interests/collecting.webp',
-    subtitle: 'Figures, plushies & keepsakes',
+    subtitle: 'Panda plushies, figures & keepsakes',
   },
 ]
 
@@ -349,8 +349,7 @@ export const FUN_FACTS: string[] = [
   'I love playing games!',
   "I'm a manga & manhwa enthusiast!",
   'I adore Kuromi ♡',
-  'I treasure a lot of stuff!',
-  "I'm always here for my loved ones! ♡",
+  'I like pandas!',
 ]
 
 export const EXPERIENCE: ExperienceItem[] = [
