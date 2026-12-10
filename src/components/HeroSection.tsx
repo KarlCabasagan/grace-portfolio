@@ -106,7 +106,7 @@ export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
         </div>
 
         {/* Right Tilted Portrait Frame + Room Backdrop + Layered Collage + Peeking Kuromi */}
-        <div className="relative flex justify-center lg:justify-end pt-4 pb-6 lg:pr-6">
+        <div className="relative flex justify-center lg:justify-end pt-10 sm:pt-12 lg:pt-8 pb-6 lg:pr-6">
           {/* Atmospheric behind-frame collector & moodboard visual bleed */}
           <div
             aria-hidden="true"
@@ -130,7 +130,7 @@ export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
             />
           </div>
 
-          <p className="pointer-events-none absolute -top-4 right-2 sm:right-0 z-30 font-hand text-[23px] sm:text-[26px] font-semibold leading-[1.02] text-center text-[var(--text-hand)] rotate-[6deg] anim-script-sway">
+          <p className="pointer-events-none absolute -top-1 right-1 sm:-top-2 sm:right-0 lg:-right-2 z-30 font-hand text-[23px] sm:text-[26px] font-semibold leading-[1.02] text-center text-[var(--text-hand)] rotate-[6deg] anim-script-sway">
             Nice to
             <br />
             meet you! ♡
@@ -168,38 +168,45 @@ export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
               <SparkleStar className="absolute left-4 top-6 h-3.5 w-3.5 text-[#ebd7ff] anim-sparkle" />
             </div>
 
-            <div className="relative z-10 aspect-[4/3.3] w-full rotate-[6deg] overflow-hidden rounded-[26px] tilted-frame-glow bg-[#1a0d30] transition-transform duration-300 ease-out group-hover:rotate-[4deg]">
-              <img
-                src="/assets/backdrops/hero-room.png"
-                alt=""
-                aria-hidden="true"
-                className="absolute inset-0 h-full w-full object-cover object-center scale-[1.02] brightness-[1.06] contrast-[1.04]"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#1c0d36]/42 via-transparent to-[#47207c]/18"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-[radial-gradient(circle_at_30%_35%,rgba(216,180,254,0.22),transparent_58%)]"
-              />
+            <div className="relative z-10 aspect-[4/3.3] w-full rotate-[6deg] transition-transform duration-300 ease-out group-hover:rotate-[4deg]">
+              {/* Clipped Room Background & Glowing Frame Border */}
+              <div className="absolute inset-0 overflow-hidden rounded-[26px] tilted-frame-glow bg-[#1a0d30]">
+                <img
+                  src="/assets/backdrops/hero-room.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute inset-0 h-full w-full object-cover object-center scale-[1.02] brightness-[1.06] contrast-[1.04]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#1c0d36]/42 via-transparent to-[#47207c]/18"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-[radial-gradient(circle_at_30%_35%,rgba(216,180,254,0.22),transparent_58%)]"
+                />
+                {/* Gentle soft-focus rim vignette keeping shelves and chair crisp */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_42%,transparent_54%,rgba(22,10,44,0.36)_100%)]"
+                />
+              </div>
 
-              {/* Grace Cutout Portrait */}
-              <img
-                src="/assets/portraits/hero-grace.webp"
-                alt="Portrait of Mary Grace V. Soronio"
-                className="relative z-10 mx-auto mt-auto h-[96%] w-[88%] object-contain object-bottom brightness-[0.95] contrast-[1.04] saturate-[0.97] drop-shadow-[0_0_18px_rgba(118,62,204,0.48)]"
-              />
-
-              {/* Gentle soft-focus rim vignette keeping shelves and chair crisp */}
+              {/* Grace Cutout Portrait Stage: flush to bottom inner border, open at top for pop-out */}
               <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 z-20 bg-[radial-gradient(ellipse_at_50%_42%,transparent_54%,rgba(22,10,44,0.36)_100%)]"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[20%] bg-gradient-to-t from-[#1a0b30]/46 via-[#251042]/14 to-transparent"
-              />
+                className="pointer-events-none absolute inset-[2px] z-10"
+                style={{ clipPath: 'inset(-35% 0 0 0 round 0 0 24px 24px)' }}
+              >
+                <img
+                  src="/assets/portraits/hero-grace.webp"
+                  alt="Portrait of Mary Grace V. Soronio"
+                  className="absolute bottom-0 left-1/2 z-10 h-[114%] w-auto max-w-none -translate-x-1/2 object-contain object-bottom brightness-[0.95] contrast-[1.04] saturate-[0.97] drop-shadow-[0_0_18px_rgba(118,62,204,0.48)]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[20%] bg-gradient-to-t from-[#1a0b30]/46 via-[#251042]/14 to-transparent"
+                />
+              </div>
             </div>
 
             {/* Bottom-right overlapping Peeking Winking Kuromi */}
