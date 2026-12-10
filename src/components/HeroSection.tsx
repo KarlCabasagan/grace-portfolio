@@ -26,25 +26,6 @@ export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
       id="home"
       className="relative z-10 mx-auto flex min-h-[calc(100svh-68px)] lg:min-h-[min(86svh,820px)] max-w-[1200px] items-center scroll-mt-20 px-6 py-14 sm:px-8 sm:py-20 lg:px-10 lg:py-24"
     >
-      {/* Atmospheric behind-hero collector & moodboard visual bleed on the right */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-10 -right-8 lg:-right-16 z-0 h-[520px] w-[min(92vw,720px)] overflow-hidden"
-        style={{
-          opacity: 'var(--hero-bleed-opacity)',
-          maskImage:
-            'radial-gradient(ellipse 68% 66% at 62% 46%, black 22%, rgba(0,0,0,0.55) 54%, transparent 82%)',
-          WebkitMaskImage:
-            'radial-gradient(ellipse 68% 66% at 62% 46%, black 22%, rgba(0,0,0,0.55) 54%, transparent 82%)',
-        }}
-      >
-        <img
-          src="/assets/backdrops/hero-collage-bleed.png"
-          alt=""
-          className="h-full w-full object-cover object-center"
-        />
-      </div>
-
       <div className="relative z-10 grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-[50%_50%] lg:gap-12">
         {/* Left Typography & CTAs */}
         <div className="relative z-20 flex flex-col items-start">
@@ -126,6 +107,25 @@ export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
 
         {/* Right Tilted Portrait Frame + Room Backdrop + Layered Collage + Peeking Kuromi */}
         <div className="relative flex justify-center lg:justify-end pt-4 pb-6 lg:pr-6">
+          {/* Atmospheric behind-frame collector & moodboard visual bleed */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-x-6 -top-10 -bottom-8 lg:-left-20 lg:-right-20 lg:-top-24 lg:-bottom-14 z-0 overflow-hidden"
+            style={{
+              opacity: 'var(--hero-bleed-opacity)',
+              maskImage:
+                'radial-gradient(ellipse 68% 66% at 56% 48%, black 22%, rgba(0,0,0,0.55) 54%, transparent 82%)',
+              WebkitMaskImage:
+                'radial-gradient(ellipse 68% 66% at 56% 48%, black 22%, rgba(0,0,0,0.55) 54%, transparent 82%)',
+            }}
+          >
+            <img
+              src="/assets/backdrops/hero-collage-bleed.png"
+              alt=""
+              className="h-full w-full object-cover object-center"
+            />
+          </div>
+
           <p className="pointer-events-none absolute -top-4 right-2 sm:right-0 z-30 font-hand text-[23px] sm:text-[26px] font-semibold leading-[1.02] text-center text-[var(--text-hand)] rotate-[6deg] anim-script-sway">
             Nice to
             <br />
@@ -149,7 +149,7 @@ export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
             {/* Expanded right-side peeking Kuromi & manga art collage card */}
             <div
               aria-hidden="true"
-              className="pointer-events-none hidden sm:block absolute -right-3 lg:-right-6 top-10 z-0 h-[250px] w-[165px] rotate-[12deg] overflow-hidden rounded-[22px] border border-[#d6b4fc]/45 bg-[#2a154b]/85 shadow-[0_14px_34px_rgba(12,4,28,0.68)]"
+              className="pointer-events-none hidden sm:block absolute -right-3 lg:-right-10 top-10 z-0 h-[250px] w-[165px] rotate-[12deg] overflow-hidden rounded-[22px] border border-[#d6b4fc]/45 bg-[#2a154b]/85 shadow-[0_14px_34px_rgba(12,4,28,0.68)]"
             >
               <img
                 src="/assets/backdrops/manga-collage.png"
