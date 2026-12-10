@@ -17,24 +17,24 @@ export function ProjectsSection({ onOpenAllProjects }: ProjectsSectionProps) {
   return (
     <section
       id="projects"
-      className="relative z-10 mx-auto max-w-[1140px] px-5 pt-2 pb-5 sm:px-6 sm:pb-6"
+      className="relative z-10 mx-auto max-w-[1140px] px-5 pt-1 pb-3.5 sm:px-6 sm:pb-4"
     >
       {/* Header Row */}
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+      <div className="mb-2.5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <div className="flex h-6.5 w-6.5 items-center justify-center rounded-lg bg-[#b078f4]/25 text-[#d6b4fc]">
-            <Folder className="h-4.5 w-4.5 fill-[#c99ef8]/40 text-[#e4cbfd]" />
+          <div className="flex h-6.5 w-6.5 items-center justify-center rounded-lg bg-[#b078f4]/25 text-[var(--accent-soft)]">
+            <Folder className="h-4.5 w-4.5 fill-current opacity-85" />
           </div>
-          <h2 className="font-display text-[24px] sm:text-[27px] font-bold tracking-[-0.015em] text-[var(--text-primary)]">
+          <h2 className="font-display text-[23px] sm:text-[26px] font-bold tracking-[-0.015em] text-[var(--text-primary)]">
             My Projects
           </h2>
-          <SketchyHeartIcon className="h-5 w-5 text-[var(--accent-soft)] anim-float-gentle" />
+          <SketchyHeartIcon className="h-4.5 w-4.5 text-[var(--accent-soft)] anim-float-gentle" />
         </div>
 
         <button
           type="button"
           onClick={() => onOpenAllProjects()}
-          className="kuromi-pill-outline inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-bold cursor-pointer"
+          className="kuromi-pill-outline inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[12px] font-bold cursor-pointer"
         >
           <span>View All Projects</span>
           <ArrowRight className="h-3.5 w-3.5" />
@@ -52,7 +52,7 @@ export function ProjectsSection({ onOpenAllProjects }: ProjectsSectionProps) {
               <button
                 type="button"
                 onClick={() => handleCardInspect(project)}
-                className="relative aspect-[16/8.6] w-full overflow-hidden bg-[#1a0d30] text-left cursor-pointer"
+                className="relative aspect-[16/8.2] w-full overflow-hidden bg-[#1a0d30] text-left cursor-pointer"
                 aria-label={`Inspect ${project.title} details`}
               >
                 {project.image && (
@@ -64,26 +64,31 @@ export function ProjectsSection({ onOpenAllProjects }: ProjectsSectionProps) {
                 )}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#24133d]/60 via-transparent to-transparent"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#24133d]/55 via-transparent to-transparent"
                 />
               </button>
 
-              <div className="flex flex-1 flex-col justify-between px-3 py-2.5">
+              <div className="flex flex-1 flex-col justify-between px-3 py-2">
                 <div>
                   <h3 className="truncate font-display text-[13.5px] font-bold leading-snug text-[var(--text-primary)]">
                     {project.title}
                   </h3>
-                  <p className="mt-0.5 text-[12px] leading-[1.38] text-[var(--text-muted)] line-clamp-2">
+                  <p className="mt-0.5 text-[12px] leading-[1.34] text-[var(--text-muted)] line-clamp-2">
                     {project.shortDesc}
                   </p>
                 </div>
 
-                <div className="mt-2.5 flex items-center justify-between gap-1.5">
+                <div className="mt-2 flex items-center justify-between gap-1.5">
                   <div className="flex items-center gap-1 overflow-hidden">
                     {project.tags.slice(0, 3).map((tag) => (
                       <span
                         key={tag}
-                        className="whitespace-nowrap rounded-full border border-[#c89cf9]/28 bg-[#9b65eb]/22 px-2 py-0.5 text-[11px] font-bold text-[#dcc0ff]"
+                        className="whitespace-nowrap rounded-full border px-2 py-0.5 text-[11px] font-bold"
+                        style={{
+                          backgroundColor: 'var(--tag-bg)',
+                          borderColor: 'var(--tag-border)',
+                          color: 'var(--tag-text)',
+                        }}
                       >
                         {tag}
                       </span>
@@ -97,7 +102,7 @@ export function ProjectsSection({ onOpenAllProjects }: ProjectsSectionProps) {
                       rel="noreferrer"
                       aria-label={`Open ${project.title} repository`}
                       title="View Repository"
-                      className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[#c89cf9]/25 bg-white/5 text-[#d6b4fc] transition-colors hover:bg-[#b078f4]/30 hover:text-white"
+                      className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[var(--tag-border)] bg-[var(--tag-bg)] text-[var(--tag-text)] transition-colors hover:opacity-85"
                     >
                       <ExternalLink className="h-3 w-3" />
                     </a>
@@ -106,7 +111,7 @@ export function ProjectsSection({ onOpenAllProjects }: ProjectsSectionProps) {
                       type="button"
                       onClick={() => handleCardInspect(project)}
                       aria-label={`Inspect ${project.title}`}
-                      className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[#c89cf9]/25 bg-white/5 text-[#d6b4fc] transition-colors hover:bg-[#b078f4]/30 hover:text-white cursor-pointer"
+                      className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[var(--tag-border)] bg-[var(--tag-bg)] text-[var(--tag-text)] transition-colors hover:opacity-85 cursor-pointer"
                     >
                       <ExternalLink className="h-3 w-3" />
                     </button>
@@ -117,26 +122,43 @@ export function ProjectsSection({ onOpenAllProjects }: ProjectsSectionProps) {
           ))}
         </div>
 
-        {/* Right Decorative Quote + Books + Thinking Kuromi */}
-        <div className="relative flex min-h-[195px] flex-col items-center justify-between px-1 pt-1">
-          <SparkleStar className="self-start h-4 w-4 text-[#efe0ff] anim-sparkle" />
+        {/* Right Decorative Quote Bubble + Books + Thinking Kuromi */}
+        <div className="relative flex min-h-[182px] flex-col items-center justify-between px-1">
+          <SparkleStar className="self-start h-3.5 w-3.5 text-[var(--text-hand)] anim-sparkle" />
 
-          <blockquote className="my-0.5 px-1 text-center font-hand text-[20px] sm:text-[21px] font-semibold leading-[1.18] text-[#ebd7ff] anim-float-gentle">
-            &ldquo;Dream big,
-            <br />
-            code harder,
-            <br />
-            and never stop
-            <br />
-            being you. ♡&rdquo;
-          </blockquote>
+          {/* Hand-drawn quote bubble outline matching reference */}
+          <div className="relative w-full max-w-[230px] px-3 py-2 anim-float-gentle">
+            <svg
+              viewBox="0 0 240 120"
+              fill="none"
+              preserveAspectRatio="none"
+              className="pointer-events-none absolute inset-0 h-full w-full text-[var(--accent-soft)] opacity-45"
+              aria-hidden="true"
+            >
+              <path
+                d="M28 16C78 6 164 8 212 18C228 22 234 45 230 72C226 95 205 104 176 104L184 115L156 105C110 107 52 106 24 96C8 90 6 58 12 34C15 22 20 18 28 16Z"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              />
+            </svg>
+            <blockquote className="relative z-10 text-center font-hand text-[19px] sm:text-[20px] font-semibold leading-[1.15] text-[var(--text-hand)]">
+              &ldquo;Dream big,
+              <br />
+              code harder,
+              <br />
+              and never stop
+              <br />
+              being you. ♡&rdquo;
+            </blockquote>
+          </div>
 
-          <div className="relative mt-1 flex w-full items-end justify-between">
+          <div className="relative flex w-full items-end justify-between -mt-1">
             <img
               src="/assets/stickers/bow-lavender.png"
               alt=""
               aria-hidden="true"
-              className="mb-2 ml-1 w-8.5 anim-float-gentle drop-shadow-[0_4px_10px_rgba(165,103,238,0.45)]"
+              className="mb-2 ml-1 w-8 anim-float-gentle drop-shadow-[0_4px_10px_rgba(165,103,238,0.45)]"
               style={{ animationDelay: '0.8s' }}
             />
 
@@ -145,19 +167,19 @@ export function ProjectsSection({ onOpenAllProjects }: ProjectsSectionProps) {
                 src="/assets/stickers/stacked-books.png"
                 alt=""
                 aria-hidden="true"
-                className="w-[72px] drop-shadow-[0_6px_14px_rgba(10,4,22,0.75)]"
+                className="w-[68px] drop-shadow-[0_6px_14px_rgba(10,4,22,0.75)]"
               />
               <div className="relative">
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute -top-2 right-4 text-[11px] text-[#d8b4fe] anim-heart-rise"
+                  className="pointer-events-none absolute -top-2 right-4 text-[11px] text-[var(--accent-soft)] anim-heart-rise"
                 >
                   ♥
                 </span>
                 <img
                   src="/assets/stickers/kuromi-thinking.png"
                   alt="Cute thinking Kuromi beside stacked books"
-                  className="w-[92px] anim-kuromi-bob drop-shadow-[0_8px_16px_rgba(10,4,22,0.8)]"
+                  className="w-[86px] anim-kuromi-bob drop-shadow-[0_8px_16px_rgba(10,4,22,0.8)]"
                   style={{ animationDelay: '0.4s' }}
                 />
               </div>

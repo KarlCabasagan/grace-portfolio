@@ -54,7 +54,7 @@ export function SketchyHeartIcon({
     >
       <path
         d="M14.2 22.8C14.2 22.8 5.2 16.8 4.4 10.6C3.9 7 6.8 4.5 9.8 5C12.1 5.4 13.6 7.1 14.3 8.8C15.5 6.8 17.8 4.8 20.4 5.3C23.5 5.9 24.8 9.2 23.4 12.6C21.6 17 14.2 22.8 14.2 22.8Z"
-        stroke="#cda8ff"
+        stroke="currentColor"
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -77,21 +77,22 @@ export function SketchyCrownIcon({
     >
       <path
         d="M10 35L6 15L18.5 23.5L28 9L37.5 23.5L50 15L46 35H10Z"
-        stroke="#e8d6ff"
+        stroke="currentColor"
         strokeWidth="2.4"
         strokeLinecap="round"
         strokeLinejoin="round"
-        fill="rgba(216, 180, 254, 0.14)"
+        fill="rgba(176, 120, 244, 0.16)"
       />
       <path
         d="M11 39H45"
-        stroke="#d5b4fc"
+        stroke="currentColor"
+        strokeOpacity="0.85"
         strokeWidth="2.2"
         strokeLinecap="round"
       />
-      <circle cx="6" cy="12" r="2.3" fill="#f3e8ff" />
-      <circle cx="28" cy="6" r="2.6" fill="#f3e8ff" />
-      <circle cx="50" cy="12" r="2.3" fill="#f3e8ff" />
+      <circle cx="6" cy="12" r="2.3" fill="currentColor" />
+      <circle cx="28" cy="6" r="2.6" fill="currentColor" />
+      <circle cx="50" cy="12" r="2.3" fill="currentColor" />
     </svg>
   )
 }

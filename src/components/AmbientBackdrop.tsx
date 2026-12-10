@@ -36,7 +36,7 @@ export function AmbientBackdrop() {
       />
       <div
         className="absolute top-[40px] right-[3%] h-[420px] w-[420px] rounded-full blur-[110px]"
-        style={{ background: 'radial-gradient(circle, rgba(168,110,245,0.34) 0%, transparent 72%)' }}
+        style={{ background: 'radial-gradient(circle, var(--aura-glow) 0%, transparent 72%)' }}
       />
       <div
         className="absolute top-[30%] left-[44%] h-[360px] w-[460px] rounded-full blur-[120px]"
@@ -44,11 +44,11 @@ export function AmbientBackdrop() {
       />
       <div
         className="absolute top-[58%] right-[2%] h-[320px] w-[360px] rounded-full blur-[110px]"
-        style={{ background: 'radial-gradient(circle, rgba(164,104,242,0.3) 0%, transparent 72%)' }}
+        style={{ background: 'radial-gradient(circle, var(--aura-glow) 0%, transparent 72%)' }}
       />
       <div
         className="absolute bottom-[3%] right-[6%] h-[320px] w-[440px] rounded-full blur-[110px]"
-        style={{ background: 'radial-gradient(circle, rgba(168,110,245,0.32) 0%, transparent 72%)' }}
+        style={{ background: 'radial-gradient(circle, var(--aura-glow) 0%, transparent 72%)' }}
       />
 
       {/* Full-height silk wave ribbons calibrated to reference 1024x1536 bands */}
@@ -57,87 +57,68 @@ export function AmbientBackdrop() {
         preserveAspectRatio="none"
         className="absolute inset-0 h-full w-full anim-wave-breathe"
       >
-        <defs>
-          <linearGradient id="ribbonHeroGlow" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="rgba(216, 178, 255, 0.72)" />
-            <stop offset="45%" stopColor="rgba(182, 134, 248, 0.48)" />
-            <stop offset="100%" stopColor="rgba(154, 102, 232, 0.36)" />
-          </linearGradient>
-          <linearGradient id="ribbonHeroFill" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="rgba(116, 72, 178, 0.48)" />
-            <stop offset="45%" stopColor="rgba(68, 38, 110, 0.34)" />
-            <stop offset="100%" stopColor="rgba(96, 56, 152, 0.42)" />
-          </linearGradient>
-          <linearGradient id="ribbonLine" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="rgba(182, 134, 248, 0.2)" />
-            <stop offset="50%" stopColor="rgba(220, 184, 255, 0.5)" />
-            <stop offset="100%" stopColor="rgba(182, 134, 248, 0.22)" />
-          </linearGradient>
-        </defs>
-
-        {/* Subtle top silk drape behind navbar / hero */}
         <path
           d="M0,95 C320,25 620,145 960,96 C1180,64 1340,92 1440,52 L1440,0 L0,0 Z"
-          fill="rgba(60, 34, 98, 0.3)"
+          style={{ fill: 'var(--wave-fill-2)' }}
         />
 
         {/* Hero -> About Me signature glowing diagonal silk wave */}
         <path
-          d="M0,478 C300,425 585,428 910,482 C1160,524 1325,505 1440,468 L1440,665 C1120,715 800,648 470,682 C245,705 100,685 0,655 Z"
-          fill="url(#ribbonHeroFill)"
+          d="M0,455 C300,404 585,408 910,462 C1160,502 1325,482 1440,446 L1440,645 C1120,695 800,628 470,662 C245,685 100,665 0,635 Z"
+          style={{ fill: 'var(--wave-fill-1)' }}
         />
         <path
-          d="M0,478 C300,425 585,428 910,482 C1160,524 1325,505 1440,468"
+          d="M0,455 C300,404 585,408 910,462 C1160,502 1325,482 1440,446"
           fill="none"
-          stroke="url(#ribbonHeroGlow)"
+          style={{ stroke: 'var(--wave-stroke)' }}
           strokeWidth="2.8"
         />
 
         {/* About -> Skills silk fold */}
         <path
-          d="M0,745 C310,708 680,765 1030,732 C1240,712 1350,722 1440,748 L1440,928 C1110,955 760,900 410,928 C210,944 90,938 0,918 Z"
-          fill="rgba(52, 30, 88, 0.36)"
+          d="M0,728 C310,692 680,748 1030,715 C1240,695 1350,705 1440,730 L1440,910 C1110,938 760,882 410,910 C210,926 90,920 0,900 Z"
+          style={{ fill: 'var(--wave-fill-2)' }}
         />
         <path
-          d="M0,745 C310,708 680,765 1030,732 C1240,712 1350,722 1440,748"
+          d="M0,728 C310,692 680,748 1030,715 C1240,695 1350,705 1440,730"
           fill="none"
-          stroke="url(#ribbonLine)"
+          style={{ stroke: 'var(--wave-stroke-soft)' }}
           strokeWidth="1.8"
         />
 
         {/* Skills -> Projects sweeping ribbon */}
         <path
-          d="M0,945 C280,922 620,972 970,936 C1190,915 1330,932 1440,958 L1440,1195 C1120,1232 760,1165 420,1195 C200,1215 85,1205 0,1180 Z"
-          fill="rgba(58, 34, 96, 0.32)"
+          d="M0,925 C280,902 620,952 970,916 C1190,895 1330,912 1440,938 L1440,1180 C1120,1218 760,1150 420,1180 C200,1200 85,1190 0,1165 Z"
+          style={{ fill: 'var(--wave-fill-2)' }}
         />
         <path
-          d="M0,945 C280,922 620,972 970,936 C1190,915 1330,932 1440,958"
+          d="M0,925 C280,902 620,952 970,916 C1190,895 1330,912 1440,938"
           fill="none"
-          stroke="url(#ribbonLine)"
+          style={{ stroke: 'var(--wave-stroke-soft)' }}
           strokeWidth="1.7"
         />
 
         {/* Projects -> Interests ribbon */}
         <path
-          d="M0,1210 C320,1175 690,1225 1040,1190 C1235,1170 1360,1188 1440,1210 L1440,1390 C1140,1425 780,1372 430,1405 C220,1424 90,1410 0,1385 Z"
-          fill="rgba(48, 28, 82, 0.38)"
+          d="M0,1195 C320,1160 690,1210 1040,1175 C1235,1155 1360,1172 1440,1195 L1440,1380 C1140,1415 780,1362 430,1395 C220,1414 90,1400 0,1375 Z"
+          style={{ fill: 'var(--wave-fill-2)' }}
         />
         <path
-          d="M0,1210 C320,1175 690,1225 1040,1190 C1235,1170 1360,1188 1440,1210"
+          d="M0,1195 C320,1160 690,1210 1040,1175 C1235,1155 1360,1172 1440,1195"
           fill="none"
-          stroke="url(#ribbonLine)"
+          style={{ stroke: 'var(--wave-stroke-soft)' }}
           strokeWidth="1.6"
         />
 
         {/* Interests -> Connect final silk curve */}
         <path
-          d="M0,1405 C360,1368 720,1432 1080,1388 C1260,1365 1370,1384 1440,1404 L1440,1595 L0,1595 Z"
-          fill="rgba(78, 46, 126, 0.38)"
+          d="M0,1395 C360,1358 720,1422 1080,1378 C1260,1355 1370,1374 1440,1394 L1440,1595 L0,1595 Z"
+          style={{ fill: 'var(--wave-fill-3)' }}
         />
         <path
-          d="M0,1405 C360,1368 720,1432 1080,1388 C1260,1365 1370,1384 1440,1404"
+          d="M0,1395 C360,1358 720,1422 1080,1378 C1260,1355 1370,1374 1440,1394"
           fill="none"
-          stroke="url(#ribbonHeroGlow)"
+          style={{ stroke: 'var(--wave-stroke)' }}
           strokeWidth="2.1"
         />
       </svg>
@@ -156,7 +137,7 @@ export function AmbientBackdrop() {
             width={s.size}
             height={s.size}
             viewBox="0 0 24 24"
-            className="absolute anim-sparkle text-[#e6d0ff]"
+            className="absolute anim-sparkle text-[var(--accent-soft)]"
             style={style}
           >
             <path

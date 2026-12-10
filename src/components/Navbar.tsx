@@ -70,8 +70,8 @@ export function Navbar({
           }}
           className="group inline-flex items-center gap-2 rounded-full py-1 pr-2 text-left transition-transform duration-200 hover:scale-[1.02]"
         >
-          <KuromiEmblemIcon className="h-8 w-8 transition-transform duration-300 group-hover:-rotate-6" />
-          <span className="font-display text-[15.5px] font-bold tracking-[-0.01em] text-[var(--text-primary)]">
+          <KuromiEmblemIcon className="h-8 w-8 shrink-0 transition-transform duration-300 group-hover:-rotate-6" />
+          <span className="whitespace-nowrap font-display text-[15.5px] font-bold tracking-[-0.01em] text-[var(--text-primary)]">
             {PROFILE.brandName}
           </span>
           <span className="text-[13px] text-[var(--accent-soft)]" aria-hidden="true">
@@ -166,8 +166,8 @@ export function Navbar({
       {/* Mobile Drawer */}
       {mobileOpen && (
         <div
-          className="border-b border-[var(--border-card)] px-4 py-3 backdrop-blur-xl md:hidden"
-          style={{ backgroundColor: 'var(--bg-nav)' }}
+          className="border-b border-[var(--border-card-bright)] px-4 py-3 shadow-2xl backdrop-blur-xl md:hidden"
+          style={{ backgroundColor: 'var(--bg-drawer)' }}
         >
           <nav aria-label="Mobile navigation" className="grid grid-cols-3 gap-2">
             {NAV_ITEMS.map((item) => {

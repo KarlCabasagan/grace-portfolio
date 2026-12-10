@@ -6,17 +6,17 @@ export function InterestsSection() {
   return (
     <section
       id="interests"
-      className="relative z-10 mx-auto max-w-[1140px] px-5 pt-2 pb-5 sm:px-6 sm:pb-6"
+      className="relative z-10 mx-auto max-w-[1140px] px-5 pt-1 pb-3.5 sm:px-6 sm:pb-4"
     >
       {/* Header */}
-      <div className="mb-3 flex items-center gap-2">
-        <div className="flex h-6.5 w-6.5 items-center justify-center rounded-lg bg-[#b078f4]/25 text-[#d6b4fc]">
-          <Star className="h-4.5 w-4.5 fill-[#d6b4fc] text-[#e8d5ff]" />
+      <div className="mb-2.5 flex items-center gap-2">
+        <div className="flex h-6.5 w-6.5 items-center justify-center rounded-lg bg-[#b078f4]/25 text-[var(--accent-soft)]">
+          <Star className="h-4.5 w-4.5 fill-current" />
         </div>
-        <h2 className="font-display text-[24px] sm:text-[27px] font-bold tracking-[-0.015em] text-[var(--text-primary)]">
+        <h2 className="font-display text-[23px] sm:text-[26px] font-bold tracking-[-0.015em] text-[var(--text-primary)]">
           My Interests
         </h2>
-        <SketchyHeartIcon className="h-5 w-5 text-[var(--accent-soft)] anim-float-gentle" />
+        <SketchyHeartIcon className="h-4.5 w-4.5 text-[var(--accent-soft)] anim-float-gentle" />
       </div>
 
       {/* 6 Photo Interest Cards + Fun Facts Card */}
@@ -26,7 +26,7 @@ export function InterestsSection() {
             <div
               key={item.id}
               title={item.subtitle}
-              className="group relative flex aspect-[1/1.02] flex-col overflow-hidden rounded-2xl border border-[var(--border-card)] bg-[#190d2e] shadow-md transition-transform duration-200 hover:-translate-y-1 hover:border-[var(--border-card-bright)]"
+              className="group relative flex aspect-[1/0.98] flex-col overflow-hidden rounded-2xl border border-[var(--border-card)] bg-[#190d2e] shadow-md transition-transform duration-200 hover:-translate-y-1 hover:border-[var(--border-card-bright)]"
             >
               <img
                 src={item.image}
@@ -43,21 +43,21 @@ export function InterestsSection() {
         </div>
 
         {/* Fun Facts Card */}
-        <aside className="kuromi-card flex flex-col justify-center rounded-2xl px-3.5 py-3">
-          <h3 className="font-display text-[14px] font-bold text-[var(--text-primary)]">
+        <aside className="kuromi-card flex flex-col justify-center rounded-2xl px-3 py-2.5">
+          <h3 className="font-display text-[13.5px] font-bold text-[var(--text-primary)]">
             Fun Facts!
           </h3>
-          <ul className="mt-2 space-y-1">
+          <ul className="mt-1.5 space-y-1">
             {FUN_FACTS.map((fact) => (
               <li
                 key={fact}
-                className="flex items-start gap-1.5 text-[12px] leading-snug text-[var(--text-secondary)]"
+                className="flex items-center gap-1.5 text-[11.5px] sm:text-[12px] leading-tight text-[var(--text-secondary)]"
               >
                 <Check
-                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-soft)]"
+                  className="h-3.5 w-3.5 shrink-0 text-[var(--accent-soft)]"
                   strokeWidth={2.5}
                 />
-                <span>{fact}</span>
+                <span className="truncate">{fact}</span>
               </li>
             ))}
           </ul>

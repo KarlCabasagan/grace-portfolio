@@ -18,22 +18,22 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="relative z-10 mx-auto max-w-[1140px] px-5 pt-2 pb-5 sm:px-6 sm:pb-6"
+      className="relative z-10 mx-auto max-w-[1140px] px-5 pt-1 pb-3.5 sm:px-6 sm:pb-4"
     >
       {/* Section Heading */}
-      <div className="mb-3 flex items-center gap-2">
-        <KuromiEmblemIcon className="h-7 w-7" />
-        <h2 className="font-display text-[24px] sm:text-[27px] font-bold tracking-[-0.015em] text-[var(--text-primary)]">
+      <div className="mb-2 flex items-center gap-2">
+        <KuromiEmblemIcon className="h-6.5 w-6.5" />
+        <h2 className="font-display text-[23px] sm:text-[26px] font-bold tracking-[-0.015em] text-[var(--text-primary)]">
           About Me
         </h2>
-        <SketchyHeartIcon className="h-5 w-5 text-[var(--accent-soft)] anim-float-gentle" />
+        <SketchyHeartIcon className="h-4.5 w-4.5 text-[var(--accent-soft)] anim-float-gentle" />
       </div>
 
       {/* 3-Column Desktop Grid matching reference proportions */}
-      <div className="grid grid-cols-1 items-center gap-5 lg:grid-cols-[36%_22%_42%] lg:gap-4">
+      <div className="grid grid-cols-1 items-center gap-4 lg:grid-cols-[36%_22%_42%] lg:gap-4">
         {/* Column 1: Friendly Bio + Handwritten Let's Be Friends */}
         <div className="flex flex-col">
-          <p className="text-[13px] leading-[1.54] text-[var(--text-secondary)]">
+          <p className="text-[12.5px] leading-[1.5] text-[var(--text-secondary)]">
             {PROFILE.aboutIntroPrefix}
             <strong className="font-extrabold text-[var(--text-primary)]">
               {PROFILE.aboutIntroName}
@@ -44,14 +44,14 @@ export function AboutSection() {
             </span>
           </p>
 
-          <div className="mt-2 self-end pr-2 text-right">
-            <p className="font-hand text-[22px] font-semibold text-[#d9b8ff] anim-script-sway inline-block">
-              {PROFILE.aboutScript} <span className="text-[17px]">♡</span>
+          <div className="mt-1.5 self-end pr-2 text-right">
+            <p className="font-hand text-[21px] font-semibold text-[var(--text-hand)] anim-script-sway inline-block">
+              {PROFILE.aboutScript} <span className="text-[16px]">♡</span>
             </p>
             <svg
               viewBox="0 0 130 14"
               fill="none"
-              className="ml-auto -mt-1 w-24 h-2.5 text-[#b987f5]/70"
+              className="ml-auto -mt-1 w-24 h-2.5 text-[var(--accent-soft)] opacity-75"
               aria-hidden="true"
             >
               <path
@@ -65,7 +65,7 @@ export function AboutSection() {
         </div>
 
         {/* Column 2: Clean Course / Year Level / Location Glass Card */}
-        <div className="kuromi-card rounded-2xl px-4 py-3.5 space-y-2.5">
+        <div className="kuromi-card rounded-2xl px-4 py-3 space-y-2">
           {PROFILE.infoRows.map((row) => (
             <div
               key={row.label}
@@ -76,7 +76,7 @@ export function AboutSection() {
                     ? `${PROFILE.university} (${PROFILE.cgpa})`
                     : PROFILE.seeking
               }
-              className="flex items-center gap-3"
+              className="flex items-center gap-2.5"
             >
               <InfoRowIcon icon={row.icon} />
               <div className="min-w-0">
@@ -92,31 +92,32 @@ export function AboutSection() {
         </div>
 
         {/* Column 3: Counter-Tilted Manga Collage + Lower Portrait + Kuromi Plush */}
-        <div className="relative flex justify-center py-1">
-          <div className="group relative w-full max-w-[410px]">
-            <div className="relative aspect-[16/9.6] w-full -rotate-[7.5deg] overflow-hidden rounded-[18px] tilted-frame-glow bg-[#1a0d30] transition-transform duration-300 ease-out group-hover:-rotate-[5deg]">
+        <div className="relative flex justify-center py-0.5">
+          <div className="group relative w-full max-w-[390px]">
+            <div className="relative aspect-[16/9] w-full -rotate-[7.5deg] overflow-hidden rounded-[18px] tilted-frame-glow bg-[#1a0d30] transition-transform duration-300 ease-out group-hover:-rotate-[5deg]">
               <img
                 src="/assets/backdrops/manga-collage.png"
                 alt=""
                 aria-hidden="true"
                 className="absolute inset-0 h-full w-full object-cover object-center opacity-92"
               />
-              {/* Subtle violet integration */}
               <div
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-t from-[#1f0f38]/55 via-transparent to-[#2e1554]/22"
               />
-              {/* Winking Portrait Cutout */}
               <img
                 src="/assets/portraits/about-grace.webp"
                 alt="Grace winking cheerfully"
-                className="relative z-10 mx-auto mt-auto h-[98%] w-[94%] object-contain object-bottom brightness-[0.97] contrast-[1.03] drop-shadow-[0_0_16px_rgba(62,28,118,0.65)]"
+                className="relative z-10 mx-auto mt-auto h-[98%] w-[94%] object-contain object-bottom brightness-[0.93] contrast-[1.04] drop-shadow-[0_0_16px_rgba(62,28,118,0.65)]"
               />
-              {/* Kuromi plush nestled in lower-left foreground */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[24%] bg-gradient-to-t from-[#190a2d]/60 via-transparent to-transparent"
+              />
               <img
                 src="/assets/stickers/kuromi-hug-plush-sitting.png"
                 alt="Kuromi plush sticker"
-                className="pointer-events-none absolute -bottom-1 left-4 z-20 w-[88px] sm:w-[96px] rotate-[4deg] anim-kuromi-bob drop-shadow-[0_8px_16px_rgba(12,5,24,0.85)]"
+                className="pointer-events-none absolute -bottom-1 left-4 z-20 w-[86px] sm:w-[92px] rotate-[4deg] anim-kuromi-bob drop-shadow-[0_8px_16px_rgba(12,5,24,0.85)]"
                 style={{ animationDelay: '0.8s' }}
               />
             </div>

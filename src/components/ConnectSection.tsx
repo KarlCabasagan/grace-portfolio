@@ -18,22 +18,22 @@ export function ConnectSection({ onOpenContact }: ConnectSectionProps) {
   return (
     <section
       id="contact"
-      className="relative z-10 mx-auto max-w-[1140px] px-5 pt-2 pb-4 sm:px-6 sm:pb-5"
+      className="relative z-10 mx-auto max-w-[1140px] px-5 pt-1 pb-2 sm:px-6 sm:pb-2"
     >
-      <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[35%_32%_33%] lg:gap-3">
+      <div className="grid grid-cols-1 items-center gap-5 lg:grid-cols-[35%_32%_33%] lg:gap-3">
         {/* Left: Heading + Copy + Send a Message CTA */}
-        <div className="flex flex-col items-start">
+        <div className="flex flex-col items-start pb-2">
           <div className="flex items-center gap-2">
-            <div className="flex h-6.5 w-6.5 items-center justify-center rounded-lg bg-[#b078f4]/25 text-[#d6b4fc]">
+            <div className="flex h-6.5 w-6.5 items-center justify-center rounded-lg bg-[#b078f4]/25 text-[var(--accent-soft)]">
               <Mail className="h-4 w-4" />
             </div>
-            <h2 className="font-display text-[24px] sm:text-[27px] font-bold tracking-[-0.015em] text-[var(--text-primary)]">
+            <h2 className="font-display text-[23px] sm:text-[26px] font-bold tracking-[-0.015em] text-[var(--text-primary)]">
               Let&apos;s Connect!
             </h2>
-            <SketchyHeartIcon className="h-5 w-5 text-[var(--accent-soft)] anim-float-gentle" />
+            <SketchyHeartIcon className="h-4.5 w-4.5 text-[var(--accent-soft)] anim-float-gentle" />
           </div>
 
-          <p className="mt-1.5 max-w-[330px] text-[12.5px] leading-[1.52] text-[var(--text-secondary)]">
+          <p className="mt-1.5 max-w-[330px] text-[12.5px] leading-[1.48] text-[var(--text-secondary)]">
             Feel free to reach out to me! Whether it&apos;s for OJT collaboration,
             embedded systems projects, or just to say hi — I&apos;d love to hear from you!
           </p>
@@ -108,25 +108,25 @@ export function ConnectSection({ onOpenContact }: ConnectSectionProps) {
           </div>
         </div>
 
-        {/* Right: Hugging Kuromi + Rising Hearts + Thanks for visiting! Speech Bubble */}
-        <div className="relative flex items-end justify-center lg:justify-end -mb-2">
+        {/* Right: Hugging Kuromi Grounded on Footer + Rising Hearts + Speech Bubble */}
+        <div className="relative flex items-end justify-center lg:justify-end -mb-2 lg:-mb-3">
           <div className="relative flex items-center">
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -top-2 left-2 text-[13px] text-[#c792ff] anim-heart-rise"
+              className="pointer-events-none absolute -top-2 left-2 text-[13px] text-[var(--accent-highlight)] anim-heart-rise"
             >
               ♥
             </span>
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute top-4 -left-3 text-[11px] text-[#e8d5ff] anim-heart-rise"
+              className="pointer-events-none absolute top-4 -left-3 text-[11px] text-[var(--text-hand)] anim-heart-rise"
               style={{ animationDelay: '1.1s' }}
             >
               ♥
             </span>
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute top-1 left-24 text-[10px] text-[#b078f4] anim-heart-rise"
+              className="pointer-events-none absolute top-1 left-24 text-[10px] text-[var(--accent-primary)] anim-heart-rise"
               style={{ animationDelay: '2.1s' }}
             >
               ♥
@@ -135,19 +135,19 @@ export function ConnectSection({ onOpenContact }: ConnectSectionProps) {
             <img
               src="/assets/stickers/kuromi-hug-plush-big.png"
               alt="Winking Kuromi hugging a purple teddy bear"
-              className="relative z-10 w-[165px] sm:w-[180px] anim-kuromi-snuggle drop-shadow-[0_12px_22px_rgba(8,3,20,0.78)]"
+              className="relative z-10 w-[162px] sm:w-[176px] anim-kuromi-snuggle drop-shadow-[0_12px_22px_rgba(8,3,20,0.78)]"
             />
 
             {/* Speech Bubble */}
             <div className="relative -ml-3 -mt-12 z-20 anim-bubble-float">
               <div
-                className="relative rounded-[28px] px-4 py-2.5 shadow-[0_10px_28px_rgba(126,70,214,0.38)]"
+                className="relative rounded-[28px] px-4 py-2 shadow-[0_10px_28px_rgba(126,70,214,0.38)]"
                 style={{
                   backgroundColor: 'var(--bg-bubble)',
                   color: 'var(--text-on-bubble)',
                 }}
               >
-                <p className="font-hand text-[21px] sm:text-[22px] font-bold leading-[1.05] text-center whitespace-nowrap">
+                <p className="font-hand text-[20px] sm:text-[21px] font-bold leading-[1.05] text-center whitespace-nowrap">
                   Thanks for
                   <br />
                   visiting! ♡
