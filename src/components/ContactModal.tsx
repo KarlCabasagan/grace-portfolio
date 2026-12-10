@@ -86,8 +86,12 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
                 <img
-                  src="/assets/stickers/kuromi-cloud-hug.png"
+                  src="/assets/stickers/kuromi-cloud-hug.webp"
                   alt=""
+                  width={246}
+                  height={274}
+                  loading="lazy"
+                  decoding="async"
                   className="h-12 w-12 object-contain"
                 />
                 <div>

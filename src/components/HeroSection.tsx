@@ -85,16 +85,22 @@ export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
 
           {/* Center-gap floating stickers matching reference */}
           <img
-            src="/assets/stickers/pixel-heart.png"
+            src="/assets/stickers/pixel-heart.webp"
             alt=""
             aria-hidden="true"
+            width={88}
+            height={77}
+            decoding="async"
             className="pointer-events-none hidden lg:block absolute right-0 top-[140px] w-[38px] anim-float-gentle opacity-90 drop-shadow-[0_4px_12px_rgba(165,103,238,0.45)]"
             style={{ animationDelay: '0.6s' }}
           />
           <img
-            src="/assets/stickers/bow-outline-purple.png"
+            src="/assets/stickers/bow-outline-purple.webp"
             alt=""
             aria-hidden="true"
+            width={125}
+            height={101}
+            decoding="async"
             className="pointer-events-none hidden lg:block absolute -right-8 bottom-0 w-[56px] anim-float-gentle opacity-95 drop-shadow-[0_4px_12px_rgba(165,103,238,0.5)]"
             style={{ animationDelay: '1.2s' }}
           />
@@ -120,8 +126,11 @@ export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
             }}
           >
             <img
-              src="/assets/backdrops/hero-collage-bleed.png"
+              src="/assets/backdrops/hero-collage-bleed.webp"
               alt=""
+              width={960}
+              height={720}
+              decoding="async"
               className="h-full w-full object-cover object-center"
             />
             <div
@@ -150,19 +159,28 @@ export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
               className="pointer-events-none hidden sm:block absolute -right-3 lg:-right-10 top-10 z-0 h-[250px] w-[165px] rotate-[12deg] overflow-hidden rounded-[22px] border border-[#d6b4fc]/45 bg-[#2a154b]/85 shadow-[0_14px_34px_rgba(12,4,28,0.68)]"
             >
               <img
-                src="/assets/backdrops/manga-collage.png"
+                src="/assets/backdrops/manga-collage.webp"
                 alt=""
+                width={1120}
+                height={700}
+                decoding="async"
                 className="h-full w-full object-cover object-center opacity-55 mix-blend-luminosity"
               />
               <div className="absolute inset-0 bg-gradient-to-br from-[#6b34b8]/45 via-[#3d1c6e]/35 to-[#1f0d3b]/70" />
               <img
-                src="/assets/stickers/kuromi-headphones.png"
+                src="/assets/stickers/kuromi-headphones.webp"
                 alt=""
+                width={228}
+                height={265}
+                decoding="async"
                 className="absolute right-2 top-4 w-[84px] opacity-95 drop-shadow-[0_6px_12px_rgba(12,4,28,0.65)]"
               />
               <img
-                src="/assets/stickers/kuromi-hug-bear-wink.png"
+                src="/assets/stickers/kuromi-hug-bear-wink.webp"
                 alt=""
+                width={190}
+                height={256}
+                decoding="async"
                 className="absolute bottom-3 right-3 w-[74px] -rotate-[8deg] opacity-92 drop-shadow-[0_6px_12px_rgba(12,4,28,0.65)]"
               />
               <SparkleStar className="absolute left-4 top-6 h-3.5 w-3.5 text-[#ebd7ff] anim-sparkle" />
@@ -172,9 +190,14 @@ export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
               {/* Clipped Room Background & Glowing Frame Border */}
               <div className="absolute inset-0 overflow-hidden rounded-[26px] tilted-frame-glow bg-[#1a0d30]">
                 <img
-                  src="/assets/backdrops/hero-room.png"
+                  src="/assets/backdrops/hero-room.webp"
                   alt=""
                   aria-hidden="true"
+                  width={1024}
+                  height={768}
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
                   className="absolute inset-0 h-full w-full object-cover object-center scale-[1.02] brightness-[1.06] contrast-[1.04]"
                 />
                 <div
@@ -200,6 +223,11 @@ export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
                 <img
                   src="/assets/portraits/hero-grace.webp"
                   alt="Portrait of Mary Grace V. Soronio"
+                  width={900}
+                  height={1195}
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
                   className="absolute bottom-0 left-1/2 z-10 h-[114%] w-auto max-w-none -translate-x-1/2 object-contain object-bottom brightness-[0.95] contrast-[1.04] saturate-[0.97] drop-shadow-[0_0_18px_rgba(118,62,204,0.48)]"
                 />
                 <div
@@ -220,8 +248,11 @@ export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
               }`}
             >
               <img
-                src="/assets/stickers/kuromi-peek-wink.png"
+                src="/assets/stickers/kuromi-peek-wink.webp"
                 alt="Winking Kuromi sticker"
+                width={311}
+                height={271}
+                decoding="async"
                 className="w-full h-auto anim-kuromi-bob drop-shadow-[0_12px_22px_rgba(8,3,20,0.82)]"
               />
             </button>

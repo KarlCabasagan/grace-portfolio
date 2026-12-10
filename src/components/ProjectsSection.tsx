@@ -59,6 +59,10 @@ export function ProjectsSection({ onOpenAllProjects }: ProjectsSectionProps) {
                   <img
                     src={project.image}
                     alt={project.title}
+                    width={800}
+                    height={500}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
                   />
                 )}
@@ -157,18 +161,26 @@ export function ProjectsSection({ onOpenAllProjects }: ProjectsSectionProps) {
 
           <div className="relative flex w-full items-end justify-center">
             <img
-              src="/assets/stickers/bow-lavender.png"
+              src="/assets/stickers/bow-lavender.webp"
               alt=""
               aria-hidden="true"
+              width={125}
+              height={92}
+              loading="lazy"
+              decoding="async"
               className="mr-1.5 mb-1.5 w-9 anim-float-gentle drop-shadow-[0_4px_10px_rgba(165,103,238,0.45)]"
               style={{ animationDelay: '0.8s' }}
             />
 
             <div className="relative flex items-end -space-x-3">
               <img
-                src="/assets/stickers/stacked-books.png"
+                src="/assets/stickers/stacked-books.webp"
                 alt=""
                 aria-hidden="true"
+                width={167}
+                height={130}
+                loading="lazy"
+                decoding="async"
                 className="w-[78px] drop-shadow-[0_6px_14px_rgba(10,4,22,0.75)]"
               />
               <div className="relative">
@@ -179,8 +191,12 @@ export function ProjectsSection({ onOpenAllProjects }: ProjectsSectionProps) {
                   ♥
                 </span>
                 <img
-                  src="/assets/stickers/kuromi-thinking.png"
+                  src="/assets/stickers/kuromi-thinking.webp"
                   alt="Cute thinking Kuromi beside stacked books"
+                  width={198}
+                  height={207}
+                  loading="lazy"
+                  decoding="async"
                   className="w-[102px] anim-kuromi-bob drop-shadow-[0_8px_16px_rgba(10,4,22,0.8)]"
                   style={{ animationDelay: '0.4s' }}
                 />

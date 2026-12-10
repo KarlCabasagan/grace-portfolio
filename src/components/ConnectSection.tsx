@@ -133,8 +133,12 @@ export function ConnectSection({ onOpenContact }: ConnectSectionProps) {
             </span>
 
             <img
-              src="/assets/stickers/kuromi-hug-plush-big.png"
+              src="/assets/stickers/kuromi-hug-plush-big.webp"
               alt="Winking Kuromi hugging a purple teddy bear"
+              width={220}
+              height={239}
+              loading="lazy"
+              decoding="async"
               className="relative z-10 w-[196px] sm:w-[224px] anim-kuromi-snuggle drop-shadow-[0_12px_22px_rgba(8,3,20,0.78)]"
             />
 

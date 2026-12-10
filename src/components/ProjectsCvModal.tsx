@@ -78,8 +78,12 @@ export function ProjectsCvModal({
             <div className="flex items-center justify-between gap-4 border-b border-white/10 px-6 py-4">
               <div className="flex items-center gap-3">
                 <img
-                  src="/assets/stickers/kuromi-headphones.png"
+                  src="/assets/stickers/kuromi-headphones.webp"
                   alt=""
+                  width={228}
+                  height={265}
+                  loading="lazy"
+                  decoding="async"
                   className="h-10 w-10 object-contain"
                 />
                 <div>

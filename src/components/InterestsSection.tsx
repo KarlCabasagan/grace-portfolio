@@ -30,6 +30,10 @@ export function InterestsSection() {
               <img
                 src={item.image}
                 alt={item.title}
+                width={480}
+                height={480}
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-108"
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#100425]/96 via-[#100425]/76 to-transparent px-4 pt-9 pb-3.5 text-left">

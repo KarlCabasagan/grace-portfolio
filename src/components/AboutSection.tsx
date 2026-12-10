@@ -98,9 +98,13 @@ export function AboutSection() {
           <div className="group relative w-full max-w-[460px]">
             <div className="relative aspect-[16/10] w-full -rotate-[6deg] overflow-hidden rounded-[22px] tilted-frame-glow bg-[#1a0d30] transition-transform duration-300 ease-out group-hover:-rotate-[4deg]">
               <img
-                src="/assets/backdrops/manga-collage.png"
+                src="/assets/backdrops/manga-collage.webp"
                 alt=""
                 aria-hidden="true"
+                width={1120}
+                height={700}
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 h-full w-full object-cover object-center opacity-92"
               />
               <div
@@ -110,6 +114,10 @@ export function AboutSection() {
               <img
                 src="/assets/portraits/about-grace.webp"
                 alt="Grace winking cheerfully"
+                width={960}
+                height={765}
+                loading="lazy"
+                decoding="async"
                 className="relative z-10 mx-auto mt-auto h-[98%] w-[94%] object-contain object-bottom brightness-[0.9] contrast-[1.05] drop-shadow-[0_0_16px_rgba(62,28,118,0.65)]"
               />
               <div
@@ -121,8 +129,12 @@ export function AboutSection() {
                 className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[26%] bg-gradient-to-t from-[#190a2d]/68 via-transparent to-transparent"
               />
               <img
-                src="/assets/stickers/kuromi-hug-plush-sitting.png"
+                src="/assets/stickers/kuromi-hug-plush-sitting.webp"
                 alt="Kuromi plush sticker"
+                width={216}
+                height={232}
+                loading="lazy"
+                decoding="async"
                 className="pointer-events-none absolute -bottom-1 left-5 z-20 w-[100px] sm:w-[114px] rotate-[4deg] anim-kuromi-bob drop-shadow-[0_8px_16px_rgba(12,5,24,0.85)]"
                 style={{ animationDelay: '0.8s' }}
               />
