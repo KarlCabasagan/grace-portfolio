@@ -26,7 +26,26 @@ export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
       id="home"
       className="relative z-10 mx-auto flex min-h-[calc(100svh-68px)] lg:min-h-[min(86svh,820px)] max-w-[1200px] items-center scroll-mt-20 px-6 py-14 sm:px-8 sm:py-20 lg:px-10 lg:py-24"
     >
-      <div className="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-[50%_50%] lg:gap-12">
+      {/* Atmospheric behind-hero collector & moodboard visual bleed on the right */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-10 -right-8 lg:-right-16 z-0 h-[520px] w-[min(92vw,720px)] overflow-hidden"
+        style={{
+          opacity: 'var(--hero-bleed-opacity)',
+          maskImage:
+            'radial-gradient(ellipse 68% 66% at 62% 46%, black 22%, rgba(0,0,0,0.55) 54%, transparent 82%)',
+          WebkitMaskImage:
+            'radial-gradient(ellipse 68% 66% at 62% 46%, black 22%, rgba(0,0,0,0.55) 54%, transparent 82%)',
+        }}
+      >
+        <img
+          src="/assets/backdrops/hero-collage-bleed.png"
+          alt=""
+          className="h-full w-full object-cover object-center"
+        />
+      </div>
+
+      <div className="relative z-10 grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-[50%_50%] lg:gap-12">
         {/* Left Typography & CTAs */}
         <div className="relative z-20 flex flex-col items-start">
           <div className="flex items-center gap-2">
@@ -105,59 +124,83 @@ export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
           />
         </div>
 
-        {/* Right Tilted Portrait Frame + Room Backdrop + Peeking Kuromi */}
+        {/* Right Tilted Portrait Frame + Room Backdrop + Layered Collage + Peeking Kuromi */}
         <div className="relative flex justify-center lg:justify-end pt-4 pb-6 lg:pr-6">
-          <p className="pointer-events-none absolute -top-4 right-2 sm:right-0 z-20 font-hand text-[23px] sm:text-[26px] font-semibold leading-[1.02] text-center text-[var(--text-hand)] rotate-[6deg] anim-script-sway">
+          <p className="pointer-events-none absolute -top-4 right-2 sm:right-0 z-30 font-hand text-[23px] sm:text-[26px] font-semibold leading-[1.02] text-center text-[var(--text-hand)] rotate-[6deg] anim-script-sway">
             Nice to
             <br />
             meet you! ♡
           </p>
 
-          {/* Subtle right-side peeking Kuromi poster slip behind main tilted card */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none hidden sm:block absolute right-0 top-16 h-[210px] w-[108px] rotate-[10deg] overflow-hidden rounded-2xl border border-[#b886f4]/30 bg-[#2a1746]/80 shadow-lg opacity-85"
-          >
-            <img
-              src="/assets/stickers/kuromi-headphones.png"
-              alt=""
-              className="mt-5 ml-2.5 w-20 opacity-90"
+          {/* Tilted Hero Portrait Card + Layered Behind-Frame Collage */}
+          <div className="group relative w-full max-w-[495px]">
+            {/* Dreamy lilac-violet back-halo glow */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-4 z-0 rounded-[36px] blur-[44px] bg-[radial-gradient(circle,rgba(196,152,255,0.44),rgba(145,86,232,0.16)_60%,transparent_80%)]"
             />
-          </div>
 
-          {/* Tilted Hero Portrait Card */}
-          <div className="group relative w-full max-w-[490px]">
-            <div className="relative aspect-[4/3.3] w-full rotate-[6deg] overflow-hidden rounded-[26px] tilted-frame-glow bg-[#1a0d30] transition-transform duration-300 ease-out group-hover:rotate-[4deg]">
+            {/* Subtle back-left offset lilac frosted frame accent */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none hidden sm:block absolute -left-3 top-4 z-0 h-[84%] w-[78%] -rotate-[2deg] rounded-[24px] border border-[#d6b4fc]/35 bg-[#2d164e]/45 backdrop-blur-sm shadow-[0_14px_30px_rgba(12,4,28,0.45)]"
+            />
+
+            {/* Expanded right-side peeking Kuromi & manga art collage card */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none hidden sm:block absolute -right-3 lg:-right-6 top-10 z-0 h-[250px] w-[165px] rotate-[12deg] overflow-hidden rounded-[22px] border border-[#d6b4fc]/45 bg-[#2a154b]/85 shadow-[0_14px_34px_rgba(12,4,28,0.68)]"
+            >
+              <img
+                src="/assets/backdrops/manga-collage.png"
+                alt=""
+                className="h-full w-full object-cover object-center opacity-55 mix-blend-luminosity"
+              />
+              <div className="absolute inset-0 bg-gradient-to-br from-[#6b34b8]/45 via-[#3d1c6e]/35 to-[#1f0d3b]/70" />
+              <img
+                src="/assets/stickers/kuromi-headphones.png"
+                alt=""
+                className="absolute right-2 top-4 w-[84px] opacity-95 drop-shadow-[0_6px_12px_rgba(12,4,28,0.65)]"
+              />
+              <img
+                src="/assets/stickers/kuromi-hug-bear-wink.png"
+                alt=""
+                className="absolute bottom-3 right-3 w-[74px] -rotate-[8deg] opacity-92 drop-shadow-[0_6px_12px_rgba(12,4,28,0.65)]"
+              />
+              <SparkleStar className="absolute left-4 top-6 h-3.5 w-3.5 text-[#ebd7ff] anim-sparkle" />
+            </div>
+
+            <div className="relative z-10 aspect-[4/3.3] w-full rotate-[6deg] overflow-hidden rounded-[26px] tilted-frame-glow bg-[#1a0d30] transition-transform duration-300 ease-out group-hover:rotate-[4deg]">
               <img
                 src="/assets/backdrops/hero-room.png"
                 alt=""
                 aria-hidden="true"
-                className="absolute inset-0 h-full w-full object-cover object-center scale-[1.03]"
+                className="absolute inset-0 h-full w-full object-cover object-center scale-[1.02] brightness-[1.06] contrast-[1.04]"
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#190b2e]/82 via-[#241142]/10 to-[#2e1554]/28"
+                className="absolute inset-0 bg-gradient-to-t from-[#1c0d36]/42 via-transparent to-[#47207c]/18"
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-[radial-gradient(circle_at_55%_45%,rgba(196,152,250,0.2),transparent_60%)]"
+                className="absolute inset-0 bg-[radial-gradient(circle_at_30%_35%,rgba(216,180,254,0.22),transparent_58%)]"
               />
 
               {/* Grace Cutout Portrait */}
               <img
                 src="/assets/portraits/hero-grace.webp"
                 alt="Portrait of Mary Grace V. Soronio"
-                className="relative z-10 mx-auto mt-auto h-[97%] w-[92%] object-contain object-bottom brightness-[0.89] contrast-[1.06] saturate-[0.94] drop-shadow-[0_0_22px_rgba(92,42,168,0.58)]"
+                className="relative z-10 mx-auto mt-auto h-[96%] w-[88%] object-contain object-bottom brightness-[0.95] contrast-[1.04] saturate-[0.97] drop-shadow-[0_0_18px_rgba(118,62,204,0.48)]"
               />
 
-              {/* Edge-softening atmospheric vignette so portrait merges naturally */}
+              {/* Gentle soft-focus rim vignette keeping shelves and chair crisp */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 z-20 bg-[radial-gradient(ellipse_at_50%_40%,transparent_44%,rgba(21,10,40,0.72)_100%)]"
+                className="pointer-events-none absolute inset-0 z-20 bg-[radial-gradient(ellipse_at_50%_42%,transparent_54%,rgba(22,10,44,0.36)_100%)]"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[28%] bg-gradient-to-t from-[#1a0b30]/70 via-[#251042]/24 to-transparent"
+                className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[20%] bg-gradient-to-t from-[#1a0b30]/46 via-[#251042]/14 to-transparent"
               />
             </div>
 
