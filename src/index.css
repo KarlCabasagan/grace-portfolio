@@ -5,6 +5,15 @@
   --bg-canvas: #150b24;
   --bg-mid: #1c1031;
   --bg-deep: #11081e;
+  --bg-atmosphere: linear-gradient(
+    180deg,
+    #130822 0%,
+    #1d0e34 18%,
+    #251342 38%,
+    #1b0d31 58%,
+    #261245 80%,
+    #1a0c2f 100%
+  );
   --bg-nav: rgba(20, 10, 36, 0.78);
   --bg-drawer: rgba(20, 10, 36, 0.98);
   --bg-card: rgba(54, 36, 82, 0.66);
@@ -13,7 +22,7 @@
   --bg-pill-outline: rgba(22, 11, 39, 0.74);
   --bg-pill-outline-hover: rgba(54, 34, 86, 0.84);
   --bg-bubble: #e9d5fb;
-  --bg-footer: #1c0c34;
+  --bg-footer: rgba(28, 12, 52, 0.78);
   --border-card: rgba(192, 152, 245, 0.22);
   --border-card-bright: rgba(214, 180, 252, 0.44);
   --text-primary: #ffffff;
@@ -37,7 +46,11 @@
   --wave-fill-1: rgba(116, 72, 178, 0.44);
   --wave-fill-2: rgba(56, 32, 92, 0.34);
   --wave-fill-3: rgba(78, 46, 126, 0.38);
-  --aura-glow: rgba(154, 96, 236, 0.28);
+  --aura-glow: rgba(154, 96, 236, 0.34);
+  --aura-glow-lilac: rgba(210, 166, 255, 0.28);
+  --aura-cloud-crest: rgba(235, 212, 255, 0.24);
+  --mist-opacity: 0.52;
+  --mist-blend: screen;
   --frame-border: rgba(210, 178, 252, 0.55);
   --ease-out-ui: cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -47,6 +60,14 @@
   --bg-canvas: #f3e9ff;
   --bg-mid: #eadbff;
   --bg-deep: #dfc9fc;
+  --bg-atmosphere: linear-gradient(
+    180deg,
+    #f5ecff 0%,
+    #ece0ff 24%,
+    #e4d2fe 48%,
+    #efe4ff 74%,
+    #e2cdfd 100%
+  );
   --bg-nav: rgba(246, 238, 255, 0.88);
   --bg-drawer: rgba(247, 240, 255, 0.98);
   --bg-card: rgba(255, 255, 255, 0.8);
@@ -55,7 +76,7 @@
   --bg-pill-outline: rgba(255, 255, 255, 0.88);
   --bg-pill-outline-hover: rgba(238, 224, 255, 0.96);
   --bg-bubble: #2d144d;
-  --bg-footer: #e2cffd;
+  --bg-footer: rgba(226, 207, 253, 0.82);
   --border-card: rgba(124, 70, 198, 0.28);
   --border-card-bright: rgba(124, 70, 198, 0.48);
   --text-primary: #200c3a;
@@ -79,7 +100,11 @@
   --wave-fill-1: rgba(206, 176, 250, 0.5);
   --wave-fill-2: rgba(216, 190, 252, 0.44);
   --wave-fill-3: rgba(196, 162, 248, 0.48);
-  --aura-glow: rgba(147, 83, 235, 0.18);
+  --aura-glow: rgba(147, 83, 235, 0.22);
+  --aura-glow-lilac: rgba(196, 152, 252, 0.34);
+  --aura-cloud-crest: rgba(255, 255, 255, 0.56);
+  --mist-opacity: 0.2;
+  --mist-blend: soft-light;
   --frame-border: rgba(126, 67, 206, 0.55);
 }
 
@@ -95,7 +120,8 @@
   body {
     margin: 0;
     min-height: 100vh;
-    background: var(--bg-canvas);
+    background-color: var(--bg-canvas);
+    background-image: var(--bg-atmosphere);
     color: var(--text-primary);
     caret-color: var(--accent-soft);
     -webkit-font-smoothing: antialiased;
@@ -326,12 +352,54 @@
 
 @keyframes wave-breathe {
   0%, 100% {
-    opacity: 0.88;
+    opacity: 0.84;
     transform: translate3d(0, 0, 0);
   }
   50% {
     opacity: 1;
-    transform: translate3d(0, -3px, 0);
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+@keyframes mist-drift-a {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(2.5%, 1.5%, 0) scale(1.11);
+  }
+}
+
+@keyframes mist-drift-b {
+  0% {
+    transform: translate3d(2%, 1%, 0) scale(1.08);
+    opacity: 0.82;
+  }
+  100% {
+    transform: translate3d(-2.5%, -1.5%, 0) scale(1.13);
+    opacity: 1;
+  }
+}
+
+@keyframes cloud-breathe {
+  0%, 100% {
+    opacity: 0.75;
+    transform: translate3d(0, 0, 0) scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(10px, -12px, 0) scale(1.06);
+  }
+}
+
+@keyframes bokeh-drift {
+  0%, 100% {
+    opacity: 0.32;
+    transform: translate3d(0, 0, 0) scale(0.9);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translate3d(4px, -10px, 0) scale(1.14);
   }
 }
 
@@ -391,7 +459,27 @@
 }
 
 .anim-wave-breathe {
-  animation: wave-breathe 8s ease-in-out infinite;
+  animation: wave-breathe 9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.anim-mist-drift-a {
+  animation: mist-drift-a 28s ease-in-out alternate infinite;
+  will-change: transform;
+}
+
+.anim-mist-drift-b {
+  animation: mist-drift-b 36s ease-in-out alternate infinite;
+  will-change: transform, opacity;
+}
+
+.anim-cloud-breathe {
+  animation: cloud-breathe 16s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.anim-bokeh-drift {
+  animation: bokeh-drift 12s ease-in-out infinite;
   will-change: transform, opacity;
 }
 
@@ -418,6 +506,10 @@
   .anim-bubble-float,
   .anim-heart-rise,
   .anim-wave-breathe,
+  .anim-mist-drift-a,
+  .anim-mist-drift-b,
+  .anim-cloud-breathe,
+  .anim-bokeh-drift,
   .anim-script-sway {
     animation: none !important;
   }

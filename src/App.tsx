@@ -211,7 +211,10 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen w-full overflow-x-clip bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+      <div
+        className="relative min-h-screen w-full overflow-x-clip text-[var(--text-primary)]"
+        style={{ background: 'var(--bg-atmosphere)' }}
+      >
         <Navbar
           activeSection={activeSection}
           theme={theme}
