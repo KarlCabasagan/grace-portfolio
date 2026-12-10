@@ -18,22 +18,22 @@ export function ConnectSection({ onOpenContact }: ConnectSectionProps) {
   return (
     <section
       id="contact"
-      className="relative z-10 mx-auto max-w-[1060px] px-5 pt-4 pb-8 sm:px-7 sm:pb-10"
+      className="relative z-10 mx-auto max-w-[1140px] px-5 pt-2 pb-4 sm:px-6 sm:pb-5"
     >
-      <div className="grid grid-cols-1 items-center gap-7 lg:grid-cols-[36%_31%_33%] lg:gap-4">
+      <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[35%_32%_33%] lg:gap-3">
         {/* Left: Heading + Copy + Send a Message CTA */}
         <div className="flex flex-col items-start">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#b078f4]/25 text-[#d6b4fc]">
-              <Mail className="h-4.5 w-4.5" />
+          <div className="flex items-center gap-2">
+            <div className="flex h-6.5 w-6.5 items-center justify-center rounded-lg bg-[#b078f4]/25 text-[#d6b4fc]">
+              <Mail className="h-4 w-4" />
             </div>
-            <h2 className="font-display text-[26px] sm:text-[30px] font-bold tracking-[-0.015em] text-[var(--text-primary)]">
+            <h2 className="font-display text-[24px] sm:text-[27px] font-bold tracking-[-0.015em] text-[var(--text-primary)]">
               Let&apos;s Connect!
             </h2>
             <SketchyHeartIcon className="h-5 w-5 text-[var(--accent-soft)] anim-float-gentle" />
           </div>
 
-          <p className="mt-2.5 max-w-[340px] text-[13.5px] leading-[1.58] text-[var(--text-secondary)]">
+          <p className="mt-1.5 max-w-[330px] text-[12.5px] leading-[1.52] text-[var(--text-secondary)]">
             Feel free to reach out to me! Whether it&apos;s for OJT collaboration,
             embedded systems projects, or just to say hi — I&apos;d love to hear from you!
           </p>
@@ -41,9 +41,9 @@ export function ConnectSection({ onOpenContact }: ConnectSectionProps) {
           <button
             type="button"
             onClick={onOpenContact}
-            className="kuromi-pill-primary mt-4 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[13.5px] font-extrabold cursor-pointer"
+            className="kuromi-pill-primary mt-3 inline-flex items-center gap-2 rounded-full px-4.5 py-2 text-[13px] font-extrabold cursor-pointer"
           >
-            <Mail className="h-4 w-4" />
+            <Mail className="h-3.5 w-3.5" />
             <span>Send a Message</span>
             <Send className="h-3.5 w-3.5" />
           </button>
@@ -51,14 +51,14 @@ export function ConnectSection({ onOpenContact }: ConnectSectionProps) {
 
         {/* Center: Frosted Social Pill Dock */}
         <div className="flex justify-center">
-          <div className="kuromi-card inline-flex items-center gap-2.5 rounded-full px-4 py-2.5">
+          <div className="kuromi-card inline-flex items-center gap-2.5 rounded-full px-4 py-2">
             <a
               href={PROFILE.links.github}
               target="_blank"
               rel="noreferrer"
               title="GitHub — MaryGraceSoronio"
               aria-label="GitHub profile"
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-[#c89cf9] text-[#1c0836] shadow-[0_4px_12px_rgba(176,120,244,0.4)] transition-transform duration-150 hover:scale-110 hover:bg-[#dcbaff]"
+              className="flex h-8.5 w-8.5 items-center justify-center rounded-full bg-[#c89cf9] text-[#1c0836] shadow-[0_4px_12px_rgba(176,120,244,0.4)] transition-transform duration-150 hover:scale-110 hover:bg-[#dcbaff]"
             >
               <GithubGlyph />
             </a>
@@ -69,7 +69,7 @@ export function ConnectSection({ onOpenContact }: ConnectSectionProps) {
               rel="noreferrer"
               title="LinkedIn — Mary Grace Soronio"
               aria-label="LinkedIn profile"
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-[#c89cf9] text-[#1c0836] shadow-[0_4px_12px_rgba(176,120,244,0.4)] transition-transform duration-150 hover:scale-110 hover:bg-[#dcbaff]"
+              className="flex h-8.5 w-8.5 items-center justify-center rounded-full bg-[#c89cf9] text-[#1c0836] shadow-[0_4px_12px_rgba(176,120,244,0.4)] transition-transform duration-150 hover:scale-110 hover:bg-[#dcbaff]"
             >
               <Linkedin className="h-4 w-4" />
             </a>
@@ -80,7 +80,7 @@ export function ConnectSection({ onOpenContact }: ConnectSectionProps) {
               rel="noreferrer"
               title="Hackster.io Hardware Projects"
               aria-label="Hackster.io profile"
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-[#c89cf9] text-[#1c0836] shadow-[0_4px_12px_rgba(176,120,244,0.4)] transition-transform duration-150 hover:scale-110 hover:bg-[#dcbaff]"
+              className="flex h-8.5 w-8.5 items-center justify-center rounded-full bg-[#c89cf9] text-[#1c0836] shadow-[0_4px_12px_rgba(176,120,244,0.4)] transition-transform duration-150 hover:scale-110 hover:bg-[#dcbaff]"
             >
               <Cpu className="h-4 w-4" />
             </a>
@@ -91,7 +91,7 @@ export function ConnectSection({ onOpenContact }: ConnectSectionProps) {
               rel="noreferrer"
               title="Live Portfolio Mirror"
               aria-label="Personal portfolio website"
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-[#c89cf9] text-[#1c0836] shadow-[0_4px_12px_rgba(176,120,244,0.4)] transition-transform duration-150 hover:scale-110 hover:bg-[#dcbaff]"
+              className="flex h-8.5 w-8.5 items-center justify-center rounded-full bg-[#c89cf9] text-[#1c0836] shadow-[0_4px_12px_rgba(176,120,244,0.4)] transition-transform duration-150 hover:scale-110 hover:bg-[#dcbaff]"
             >
               <Globe className="h-4 w-4" />
             </a>
@@ -101,7 +101,7 @@ export function ConnectSection({ onOpenContact }: ConnectSectionProps) {
               onClick={onOpenContact}
               title={`Email ${PROFILE.email}`}
               aria-label="Open contact message composer"
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-[#c89cf9] text-[#1c0836] shadow-[0_4px_12px_rgba(176,120,244,0.4)] transition-transform duration-150 hover:scale-110 hover:bg-[#dcbaff] cursor-pointer"
+              className="flex h-8.5 w-8.5 items-center justify-center rounded-full bg-[#c89cf9] text-[#1c0836] shadow-[0_4px_12px_rgba(176,120,244,0.4)] transition-transform duration-150 hover:scale-110 hover:bg-[#dcbaff] cursor-pointer"
             >
               <Mail className="h-4 w-4" />
             </button>
@@ -109,9 +109,8 @@ export function ConnectSection({ onOpenContact }: ConnectSectionProps) {
         </div>
 
         {/* Right: Hugging Kuromi + Rising Hearts + Thanks for visiting! Speech Bubble */}
-        <div className="relative flex items-end justify-center lg:justify-end">
+        <div className="relative flex items-end justify-center lg:justify-end -mb-2">
           <div className="relative flex items-center">
-            {/* Rising animated lavender hearts */}
             <span
               aria-hidden="true"
               className="pointer-events-none absolute -top-2 left-2 text-[13px] text-[#c792ff] anim-heart-rise"
@@ -136,7 +135,7 @@ export function ConnectSection({ onOpenContact }: ConnectSectionProps) {
             <img
               src="/assets/stickers/kuromi-hug-plush-big.png"
               alt="Winking Kuromi hugging a purple teddy bear"
-              className="relative z-10 w-[152px] sm:w-[172px] anim-kuromi-snuggle drop-shadow-[0_12px_22px_rgba(8,3,20,0.78)]"
+              className="relative z-10 w-[165px] sm:w-[180px] anim-kuromi-snuggle drop-shadow-[0_12px_22px_rgba(8,3,20,0.78)]"
             />
 
             {/* Speech Bubble */}
@@ -153,7 +152,6 @@ export function ConnectSection({ onOpenContact }: ConnectSectionProps) {
                   <br />
                   visiting! ♡
                 </p>
-                {/* Speech tail pointing left-down */}
                 <svg
                   viewBox="0 0 22 18"
                   className="absolute -bottom-2.5 left-4 h-4 w-5"

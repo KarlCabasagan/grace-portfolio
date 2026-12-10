@@ -201,13 +201,13 @@ export const EXTRA_TOOLS = [
 export const PROJECTS: ProjectItem[] = [
   {
     id: 'fermonitor',
-    title: 'FERMONITOR: ML Electronic Nose',
+    title: 'FERMONITOR: ML E-Nose',
     shortDesc:
-      'ML-driven IoT electronic nose monitoring shrimp paste fermentation with MQ gas sensors & ADS1115.',
+      'ML-driven IoT electronic nose monitoring shrimp paste fermentation in real time.',
     fullDesc:
       'Undergraduate Thesis (In Progress). Leading hardware-software integration for a non-invasive electronic nose using MQ-137, MQ-136, MQ-135, and NDIR CO2 gas sensors with a 16-bit ADS1115 ADC and edge machine learning to classify fermentation states (Normal, At-Risk, Possible Spoilage).',
     category: 'iot',
-    tags: ['IoT', 'ESP32', 'Edge ML'],
+    tags: ['IoT', 'ESP32', 'ML'],
     image: '/assets/projects/fermonitor.png',
     featured: true,
     githubUrl: 'https://github.com/MaryGraceSoronio/SIDOSCD_VoxTek.git',
@@ -216,13 +216,13 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'contribution-tracker',
-    title: 'College Contribution Tracker',
+    title: 'Contribution Tracker',
     shortDesc:
-      'Web financial tracking portal with role-based auth, real-time analytics, and report generation.',
+      'Web financial tracking portal with role-based auth, analytics, and reports.',
     fullDesc:
       'Co-developed a full-stack web financial portal for student organizations featuring role-based authentication, live analytics dashboards, transaction verification workflows, and automated student fee reporting.',
     category: 'web',
-    tags: ['Web Dev', 'React', 'Database'],
+    tags: ['Web', 'React', 'DB'],
     image: '/assets/projects/contribution-tracker.png',
     featured: true,
     githubUrl: 'https://github.com/MaryGraceSoronio/ccs-contribution-tracker-system.git',
@@ -232,11 +232,11 @@ export const PROJECTS: ProjectItem[] = [
     id: 'campuslink',
     title: 'MSU-IIT CampusLink',
     shortDesc:
-      'Centralized mobile campus portal for notifications, e-services, and emergency safety modules.',
+      'Centralized mobile campus portal for notifications, e-services, and safety.',
     fullDesc:
       'Developed a centralized student service & engagement mobile portal featuring real-time campus notifications, e-service request tracking, emergency safety alerts, and role-based administrative dashboards.',
     category: 'mobile',
-    tags: ['Mobile App', 'Database', 'UI/UX'],
+    tags: ['Mobile', 'App', 'UI/UX'],
     image: '/assets/projects/campuslink.png',
     featured: true,
     githubUrl: 'https://github.com/MaryGraceSoronio/msu-iit-connect.git',

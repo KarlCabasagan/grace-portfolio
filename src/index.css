@@ -105,6 +105,10 @@
     background: rgba(199, 146, 255, 0.72);
   }
 
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
   :focus-visible {
     outline: 2px solid #d5b4fc;
     outline-offset: 2px;

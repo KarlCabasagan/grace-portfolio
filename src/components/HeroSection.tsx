@@ -24,51 +24,51 @@ export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
   return (
     <section
       id="home"
-      className="relative z-10 mx-auto max-w-[1060px] px-5 pt-7 pb-10 sm:px-7 sm:pt-9 sm:pb-12"
+      className="relative z-10 mx-auto max-w-[1140px] px-5 pt-4 pb-6 sm:px-6 sm:pt-5 sm:pb-7"
     >
-      <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[49%_51%] lg:gap-4">
+      <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[48%_52%] lg:gap-2">
         {/* Left Typography & CTAs */}
         <div className="relative z-20 flex flex-col items-start">
           <div className="flex items-center gap-1.5">
-            <span className="text-[22px] sm:text-[26px] font-semibold tracking-[-0.01em] text-[var(--text-primary)]">
+            <span className="text-[21px] sm:text-[24px] font-semibold tracking-[-0.01em] text-[var(--text-primary)]">
               Hello, I&apos;m
             </span>
-            <SketchyHeartIcon className="h-6 w-6 -rotate-6 text-[var(--accent-soft)] anim-float-gentle" />
+            <SketchyHeartIcon className="h-5.5 w-5.5 -rotate-6 text-[var(--accent-soft)] anim-float-gentle" />
           </div>
 
           {/* Display Headline + Crown + Swoosh */}
-          <div className="relative mt-1 inline-block pr-4">
-            <h1 className="hero-name-gradient font-display text-[44px] sm:text-[54px] lg:text-[60px] font-bold leading-[1.03] tracking-[-0.02em]">
+          <div className="relative mt-0.5 inline-block pr-4">
+            <h1 className="hero-name-gradient font-display text-[42px] sm:text-[50px] lg:text-[54px] font-bold leading-[1.02] tracking-[-0.02em]">
               {PROFILE.brandName}
             </h1>
-            <SketchyCrownIcon className="pointer-events-none absolute -top-5 -right-2 sm:-top-6 sm:-right-4 h-9 w-11 sm:h-11 sm:w-13 anim-crown-rock" />
-            <HeroUnderlineSwoosh className="-mt-0.5 w-full h-3.5" />
+            <SketchyCrownIcon className="pointer-events-none absolute -top-5 -right-2 sm:-top-5.5 sm:-right-3.5 h-9 w-11 anim-crown-rock" />
+            <HeroUnderlineSwoosh className="-mt-0.5 w-full h-3" />
           </div>
 
-          <p className="mt-1.5 font-display text-[21px] sm:text-[24px] font-semibold tracking-[-0.01em] text-[var(--text-primary)]">
+          <p className="mt-1 font-display text-[20px] sm:text-[22px] font-semibold tracking-[-0.01em] text-[var(--text-primary)]">
             {PROFILE.fullName}
           </p>
 
-          <p className="mt-0.5 text-[14px] font-semibold text-[var(--text-muted)]">
+          <p className="mt-0.5 text-[13px] font-semibold text-[var(--text-muted)]">
             {PROFILE.degreeLine}
           </p>
 
-          <p className="mt-3 font-serif-italic text-[16.5px] sm:text-[18px] font-medium text-[#e2c2ff]">
+          <p className="mt-2 font-serif-italic text-[15.5px] sm:text-[16.5px] font-medium text-[#e2c2ff]">
             {PROFILE.tagline}{' '}
-            <span className="not-italic text-[15px] text-[var(--accent-soft)]">♡</span>
+            <span className="not-italic text-[14px] text-[var(--accent-soft)]">♡</span>
           </p>
 
-          <p className="mt-3 max-w-[405px] text-[14.5px] leading-[1.58] text-[var(--text-secondary)]">
+          <p className="mt-2.5 max-w-[390px] text-[13.5px] leading-[1.52] text-[var(--text-secondary)]">
             {PROFILE.heroBio}
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3.5">
+          <div className="mt-4 flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={onViewProjects}
-              className="kuromi-pill-primary inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-extrabold cursor-pointer"
+              className="kuromi-pill-primary inline-flex items-center gap-2 rounded-full px-4.5 py-2 text-[13px] font-extrabold cursor-pointer"
             >
-              <Laptop className="h-4 w-4" />
+              <Laptop className="h-3.5 w-3.5" />
               <span>View My Projects</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
@@ -76,9 +76,9 @@ export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
             <button
               type="button"
               onClick={onContactMe}
-              className="kuromi-pill-outline inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-bold cursor-pointer"
+              className="kuromi-pill-outline inline-flex items-center gap-2 rounded-full px-4.5 py-2 text-[13px] font-bold cursor-pointer"
             >
-              <Mail className="h-4 w-4 text-[var(--accent-soft)]" />
+              <Mail className="h-3.5 w-3.5 text-[var(--accent-soft)]" />
               <span>Contact Me</span>
             </button>
           </div>
@@ -88,46 +88,44 @@ export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
             src="/assets/stickers/pixel-heart.png"
             alt=""
             aria-hidden="true"
-            className="pointer-events-none hidden lg:block absolute right-3 top-[135px] w-[38px] anim-float-gentle opacity-90 drop-shadow-[0_4px_12px_rgba(165,103,238,0.45)]"
+            className="pointer-events-none hidden lg:block absolute right-1 top-[115px] w-[36px] anim-float-gentle opacity-90 drop-shadow-[0_4px_12px_rgba(165,103,238,0.45)]"
             style={{ animationDelay: '0.6s' }}
           />
           <img
             src="/assets/stickers/bow-outline-purple.png"
             alt=""
             aria-hidden="true"
-            className="pointer-events-none hidden lg:block absolute -right-4 bottom-2 w-[48px] anim-float-gentle opacity-95 drop-shadow-[0_4px_12px_rgba(165,103,238,0.45)]"
+            className="pointer-events-none hidden lg:block absolute -right-5 bottom-1 w-[46px] anim-float-gentle opacity-95 drop-shadow-[0_4px_12px_rgba(165,103,238,0.45)]"
             style={{ animationDelay: '1.2s' }}
           />
-          <SparkleStar className="pointer-events-none hidden lg:block absolute right-12 top-3 h-4 w-4 text-[#f0e0ff] anim-sparkle" />
+          <SparkleStar className="pointer-events-none hidden lg:block absolute right-8 top-1 h-4 w-4 text-[#f0e0ff] anim-sparkle" />
           <SparkleStar
-            className="pointer-events-none hidden lg:block absolute right-24 top-[220px] h-3 w-3 text-[#d5b4fc] anim-sparkle"
+            className="pointer-events-none hidden lg:block absolute right-18 top-[195px] h-3 w-3 text-[#d5b4fc] anim-sparkle"
             style={{ animationDelay: '1.5s' }}
           />
         </div>
 
         {/* Right Tilted Portrait Frame + Room Backdrop + Peeking Kuromi */}
-        <div className="relative flex justify-center lg:justify-end pt-3 pb-5 lg:pr-4">
-          {/* Handwritten greeting top-right */}
-          <p className="pointer-events-none absolute -top-2 right-2 sm:right-0 z-20 font-hand text-[21px] sm:text-[23px] font-semibold text-[#e8d4ff] rotate-[6deg] anim-script-sway">
+        <div className="relative flex justify-center lg:justify-end pt-2 pb-4 lg:pr-6">
+          <p className="pointer-events-none absolute -top-2 right-2 sm:right-0 z-20 font-hand text-[20px] sm:text-[21px] font-semibold text-[#e8d4ff] rotate-[6deg] anim-script-sway">
             Nice to meet you! ♡
           </p>
 
           {/* Subtle right-side peeking Kuromi poster slip behind main tilted card */}
           <div
             aria-hidden="true"
-            className="pointer-events-none hidden sm:block absolute right-0 top-14 h-[210px] w-[105px] rotate-[10deg] overflow-hidden rounded-2xl border border-[#b886f4]/30 bg-[#2a1746]/80 shadow-lg opacity-85"
+            className="pointer-events-none hidden sm:block absolute right-0 top-12 h-[190px] w-[96px] rotate-[10deg] overflow-hidden rounded-2xl border border-[#b886f4]/30 bg-[#2a1746]/80 shadow-lg opacity-85"
           >
             <img
               src="/assets/stickers/kuromi-headphones.png"
               alt=""
-              className="mt-6 ml-3 w-20 opacity-90"
+              className="mt-5 ml-2 w-20 opacity-90"
             />
           </div>
 
           {/* Tilted Hero Portrait Card */}
-          <div className="group relative w-full max-w-[435px]">
-            <div className="relative aspect-[4/3.62] w-full rotate-[7deg] overflow-hidden rounded-[22px] tilted-frame-glow bg-[#1a0d30] transition-transform duration-300 ease-out group-hover:rotate-[5deg]">
-              {/* Neon purple room backdrop */}
+          <div className="group relative w-full max-w-[430px]">
+            <div className="relative aspect-[4/3.35] w-full rotate-[7deg] overflow-hidden rounded-[22px] tilted-frame-glow bg-[#1a0d30] transition-transform duration-300 ease-out group-hover:rotate-[5deg]">
               <img
                 src="/assets/backdrops/hero-room.png"
                 alt=""
@@ -137,18 +135,18 @@ export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
               {/* Atmospheric purple vignette so Grace blends naturally */}
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#190b2e]/85 via-transparent to-[#2e1554]/30"
+                className="absolute inset-0 bg-gradient-to-t from-[#190b2e]/78 via-[#241142]/10 to-[#2e1554]/28"
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-[radial-gradient(circle_at_54%_45%,rgba(196,152,250,0.22),transparent_60%)]"
+                className="absolute inset-0 bg-[radial-gradient(circle_at_55%_45%,rgba(196,152,250,0.22),transparent_60%)]"
               />
 
-              {/* Grace Cutout Portrait */}
+              {/* Grace Cutout Portrait — sized & harmonized to match reference */}
               <img
                 src="/assets/portraits/hero-grace.webp"
                 alt="Portrait of Mary Grace V. Soronio"
-                className="relative z-10 mx-auto mt-auto h-[95%] w-[86%] object-contain object-bottom drop-shadow-[0_0_24px_rgba(176,120,244,0.4)]"
+                className="relative z-10 mx-auto mt-auto h-[97%] w-[92%] object-contain object-bottom brightness-[0.97] contrast-[1.03] drop-shadow-[0_0_22px_rgba(116,58,204,0.48)]"
               />
             </div>
 
@@ -158,7 +156,7 @@ export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
               onClick={handleKuromiBoop}
               title="Boop Kuromi!"
               aria-label="Playful winking Kuromi sticker"
-              className={`absolute -bottom-7 -right-3 sm:-right-5 z-30 w-[132px] sm:w-[154px] cursor-pointer focus-visible:rounded-2xl transition-transform duration-200 ${
+              className={`absolute -bottom-6 -right-3 sm:-right-5 z-30 w-[124px] sm:w-[144px] cursor-pointer focus-visible:rounded-2xl transition-transform duration-200 ${
                 kuromiPop ? 'scale-110 -translate-y-2' : 'hover:scale-105'
               }`}
             >

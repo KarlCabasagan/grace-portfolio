@@ -57,10 +57,10 @@ export function Navbar({
 
   return (
     <header
-      className="sticky top-0 z-40 h-[58px] w-full border-b border-white/[0.08] backdrop-blur-md transition-colors duration-200"
+      className="sticky top-0 z-40 h-[52px] w-full border-b border-white/[0.08] backdrop-blur-md transition-colors duration-200"
       style={{ backgroundColor: 'var(--bg-nav)' }}
     >
-      <div className="mx-auto flex h-full max-w-[1060px] items-center justify-between px-4 sm:px-7">
+      <div className="mx-auto flex h-full max-w-[1140px] items-center justify-between px-4 sm:px-6">
         {/* Left brand */}
         <a
           href="#home"
