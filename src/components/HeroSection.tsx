@@ -150,7 +150,7 @@ export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
             {/* Subtle back-left offset lilac frosted frame accent */}
             <div
               aria-hidden="true"
-              className="pointer-events-none hidden sm:block absolute -left-3 top-4 z-0 h-[84%] w-[78%] -rotate-[2deg] rounded-[24px] border border-[#d6b4fc]/35 bg-[#2d164e]/45 backdrop-blur-sm shadow-[0_14px_30px_rgba(12,4,28,0.45)]"
+              className="pointer-events-none hidden sm:block absolute -left-3 top-4 z-0 h-[84%] w-[78%] -rotate-[2deg] rounded-[24px] border border-[#d6b4fc]/35 bg-[#2d164e]/75 shadow-[0_14px_30px_rgba(12,4,28,0.45)]"
             />
 
             {/* Expanded right-side peeking Kuromi & manga art collage card */}

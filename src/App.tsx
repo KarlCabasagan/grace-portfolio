@@ -241,7 +241,7 @@ export default function App() {
                 <span
                   key={p.id}
                   style={style}
-                  className="anim-confetti-burst fixed text-[18px] text-[#e2c2ff] drop-shadow-[0_0_8px_rgba(176,120,244,0.8)]"
+                  className="anim-confetti-burst fixed text-[18px] text-[#e2c2ff] [text-shadow:0_0_8px_rgba(176,120,244,0.8)]"
                 >
                   {p.glyph}
                 </span>

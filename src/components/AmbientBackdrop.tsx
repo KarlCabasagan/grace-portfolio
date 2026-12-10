@@ -74,23 +74,38 @@ export function AmbientBackdrop() {
         className="absolute inset-0 h-full w-full"
       >
         <defs>
-          <filter id="silk-rim-halo" x="-10%" y="-10%" width="120%" height="120%">
-            <feGaussianBlur stdDeviation="4.5" />
-          </filter>
-          <filter id="silk-soft-fold" x="-40%" y="-60%" width="180%" height="220%">
-            <feGaussianBlur stdDeviation="24" />
-          </filter>
-          <filter id="silk-pocket-blur" x="-40%" y="-60%" width="180%" height="220%">
-            <feGaussianBlur stdDeviation="42" />
-          </filter>
+          <radialGradient id="grad-pocket-hero" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" style={{ stopColor: 'var(--silk-lilac-glow)' }} stopOpacity="0.62" />
+            <stop offset="40%" style={{ stopColor: 'var(--silk-sheen-mid)' }} stopOpacity="0.34" />
+            <stop offset="72%" style={{ stopColor: 'var(--silk-sheen-mid)' }} stopOpacity="0.1" />
+            <stop offset="100%" style={{ stopColor: 'var(--silk-sheen-mid)' }} stopOpacity="0" />
+          </radialGradient>
+
+          <radialGradient id="grad-pocket-projects" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" style={{ stopColor: 'var(--silk-lilac-glow)' }} stopOpacity="0.18" />
+            <stop offset="40%" style={{ stopColor: 'var(--silk-lilac-glow)' }} stopOpacity="0.1" />
+            <stop offset="72%" style={{ stopColor: 'var(--silk-lilac-glow)' }} stopOpacity="0.03" />
+            <stop offset="100%" style={{ stopColor: 'var(--silk-lilac-glow)' }} stopOpacity="0" />
+          </radialGradient>
+
+          <radialGradient id="grad-pocket-interests" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" style={{ stopColor: 'var(--silk-lilac-glow)' }} stopOpacity="0.32" />
+            <stop offset="40%" style={{ stopColor: 'var(--silk-lilac-glow)' }} stopOpacity="0.18" />
+            <stop offset="72%" style={{ stopColor: 'var(--silk-lilac-glow)' }} stopOpacity="0.05" />
+            <stop offset="100%" style={{ stopColor: 'var(--silk-lilac-glow)' }} stopOpacity="0" />
+          </radialGradient>
 
           <linearGradient id="grad-left-curtain" x1="0" y1="0.2" x2="1" y2="0.8">
             <stop offset="0%" style={{ stopColor: 'var(--silk-curtain)' }} stopOpacity="0.55" />
+            <stop offset="45%" style={{ stopColor: 'var(--silk-curtain)' }} stopOpacity="0.26" />
+            <stop offset="78%" style={{ stopColor: 'var(--silk-curtain)' }} stopOpacity="0.07" />
             <stop offset="100%" style={{ stopColor: 'var(--silk-curtain)' }} stopOpacity="0" />
           </linearGradient>
 
           <linearGradient id="grad-top-right-silk" x1="1" y1="0" x2="0.2" y2="1">
             <stop offset="0%" style={{ stopColor: 'var(--silk-sheen-dark)' }} stopOpacity="0.62" />
+            <stop offset="42%" style={{ stopColor: 'var(--silk-sheen-dark)' }} stopOpacity="0.3" />
+            <stop offset="76%" style={{ stopColor: 'var(--silk-sheen-dark)' }} stopOpacity="0.08" />
             <stop offset="100%" style={{ stopColor: 'var(--silk-sheen-dark)' }} stopOpacity="0" />
           </linearGradient>
 
@@ -150,14 +165,12 @@ export function AmbientBackdrop() {
         <path
           d="M-40,-40 L310,-40 C265,155 190,295 255,455 C295,560 225,665 150,745 L-40,745 Z"
           fill="url(#grad-left-curtain)"
-          filter="url(#silk-soft-fold)"
         />
 
         {/* 2. Top-Right Sweeping Silk Veil (softly feathered) */}
         <path
           d="M780,-40 L1480,-40 L1480,350 C1330,280 1180,225 1015,175 C900,140 830,75 780,-40 Z"
           fill="url(#grad-top-right-silk)"
-          filter="url(#silk-soft-fold)"
         />
 
         {/* 3. Hero -> About Me Signature Double-Ribbon Silk Wave */}
@@ -168,10 +181,9 @@ export function AmbientBackdrop() {
         <ellipse
           cx="110"
           cy="755"
-          rx="320"
-          ry="110"
-          fill="url(#grad-hero-wave-left)"
-          filter="url(#silk-pocket-blur)"
+          rx="370"
+          ry="145"
+          fill="url(#grad-pocket-hero)"
           className="anim-silk-sheen"
         />
         <path
@@ -187,11 +199,19 @@ export function AmbientBackdrop() {
           d="M0,742 C260,820 550,822 865,772 C1120,732 1290,752 1440,735"
           fill="none"
           vectorEffect="non-scaling-stroke"
-          filter="url(#silk-rim-halo)"
           className="anim-silk-sheen"
           style={{ stroke: 'var(--silk-rim-halo)' }}
-          strokeWidth="5.5"
-          strokeOpacity="0.62"
+          strokeWidth="8"
+          strokeOpacity="0.14"
+        />
+        <path
+          d="M0,742 C260,820 550,822 865,772 C1120,732 1290,752 1440,735"
+          fill="none"
+          vectorEffect="non-scaling-stroke"
+          className="anim-silk-sheen"
+          style={{ stroke: 'var(--silk-rim-halo)' }}
+          strokeWidth="4"
+          strokeOpacity="0.26"
         />
         <path
           d="M0,742 C260,820 550,822 865,772 C1120,732 1290,752 1440,735"
@@ -216,10 +236,17 @@ export function AmbientBackdrop() {
           d="M0,1368 C305,1318 620,1408 975,1362 C1195,1334 1335,1346 1440,1372"
           fill="none"
           vectorEffect="non-scaling-stroke"
-          filter="url(#silk-rim-halo)"
+          style={{ stroke: 'var(--silk-rim-halo)' }}
+          strokeWidth="8"
+          strokeOpacity="0.14"
+        />
+        <path
+          d="M0,1368 C305,1318 620,1408 975,1362 C1195,1334 1335,1346 1440,1372"
+          fill="none"
+          vectorEffect="non-scaling-stroke"
           style={{ stroke: 'var(--silk-rim-halo)' }}
           strokeWidth="4"
-          strokeOpacity="0.42"
+          strokeOpacity="0.26"
         />
         <path
           d="M0,1368 C305,1318 620,1408 975,1362 C1195,1334 1335,1346 1440,1372"
@@ -244,10 +271,17 @@ export function AmbientBackdrop() {
           d="M0,2036 C290,1990 640,2078 985,2020 C1205,1982 1340,2008 1440,2042"
           fill="none"
           vectorEffect="non-scaling-stroke"
-          filter="url(#silk-rim-halo)"
           style={{ stroke: 'var(--silk-rim-halo)' }}
-          strokeWidth="4.2"
-          strokeOpacity="0.46"
+          strokeWidth="8"
+          strokeOpacity="0.14"
+        />
+        <path
+          d="M0,2036 C290,1990 640,2078 985,2020 C1205,1982 1340,2008 1440,2042"
+          fill="none"
+          vectorEffect="non-scaling-stroke"
+          style={{ stroke: 'var(--silk-rim-halo)' }}
+          strokeWidth="4"
+          strokeOpacity="0.26"
         />
         <path
           d="M0,2036 C290,1990 640,2078 985,2020 C1205,1982 1340,2008 1440,2042"
@@ -262,11 +296,9 @@ export function AmbientBackdrop() {
         <ellipse
           cx="990"
           cy="2335"
-          rx="220"
-          ry="135"
-          style={{ fill: 'var(--silk-lilac-glow)' }}
-          opacity="0.13"
-          filter="url(#silk-pocket-blur)"
+          rx="260"
+          ry="170"
+          fill="url(#grad-pocket-projects)"
           className="anim-silk-sheen"
         />
         <path
@@ -282,10 +314,17 @@ export function AmbientBackdrop() {
           d="M0,2656 C320,2602 680,2686 1030,2624 C1230,2588 1355,2620 1440,2654"
           fill="none"
           vectorEffect="non-scaling-stroke"
-          filter="url(#silk-rim-halo)"
           style={{ stroke: 'var(--silk-rim-halo)' }}
-          strokeWidth="4.5"
-          strokeOpacity="0.48"
+          strokeWidth="8"
+          strokeOpacity="0.14"
+        />
+        <path
+          d="M0,2656 C320,2602 680,2686 1030,2624 C1230,2588 1355,2620 1440,2654"
+          fill="none"
+          vectorEffect="non-scaling-stroke"
+          style={{ stroke: 'var(--silk-rim-halo)' }}
+          strokeWidth="4"
+          strokeOpacity="0.26"
         />
         <path
           d="M0,2656 C320,2602 680,2686 1030,2624 C1230,2588 1355,2620 1440,2654"
@@ -300,11 +339,9 @@ export function AmbientBackdrop() {
         <ellipse
           cx="80"
           cy="3135"
-          rx="420"
-          ry="110"
-          style={{ fill: 'var(--silk-lilac-glow)' }}
-          opacity="0.26"
-          filter="url(#silk-pocket-blur)"
+          rx="460"
+          ry="145"
+          fill="url(#grad-pocket-interests)"
           className="anim-silk-sheen"
         />
         <path
@@ -321,11 +358,19 @@ export function AmbientBackdrop() {
           d="M0,3136 C340,3076 720,3192 1080,3116 C1265,3076 1370,3104 1440,3138"
           fill="none"
           vectorEffect="non-scaling-stroke"
-          filter="url(#silk-rim-halo)"
           className="anim-silk-sheen"
           style={{ stroke: 'var(--silk-rim-halo)' }}
-          strokeWidth="5"
-          strokeOpacity="0.56"
+          strokeWidth="8"
+          strokeOpacity="0.14"
+        />
+        <path
+          d="M0,3136 C340,3076 720,3192 1080,3116 C1265,3076 1370,3104 1440,3138"
+          fill="none"
+          vectorEffect="non-scaling-stroke"
+          className="anim-silk-sheen"
+          style={{ stroke: 'var(--silk-rim-halo)' }}
+          strokeWidth="4"
+          strokeOpacity="0.26"
         />
         <path
           d="M0,3136 C340,3076 720,3192 1080,3116 C1265,3076 1370,3104 1440,3138"
@@ -368,11 +413,19 @@ export function AmbientBackdrop() {
           d="M810,3600 C1020,3578 1220,3488 1440,3442"
           fill="none"
           vectorEffect="non-scaling-stroke"
-          filter="url(#silk-rim-halo)"
           className="anim-silk-sheen"
           style={{ stroke: 'var(--silk-rim-halo)' }}
-          strokeWidth="6"
-          strokeOpacity="0.58"
+          strokeWidth="8"
+          strokeOpacity="0.14"
+        />
+        <path
+          d="M810,3600 C1020,3578 1220,3488 1440,3442"
+          fill="none"
+          vectorEffect="non-scaling-stroke"
+          className="anim-silk-sheen"
+          style={{ stroke: 'var(--silk-rim-halo)' }}
+          strokeWidth="4"
+          strokeOpacity="0.26"
         />
         <path
           d="M810,3600 C1020,3578 1220,3488 1440,3442"

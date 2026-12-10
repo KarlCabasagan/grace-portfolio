@@ -13,7 +13,7 @@ import { GamepadIcon, SketchyHeartIcon, SparkleStar, TechLogo } from './KawaiiIc
 
 function SkillIcon({ iconName }: { iconName: SkillTile['iconName'] }) {
   const cls =
-    'h-5.5 w-5.5 text-[var(--skill-icon)] drop-shadow-[0_0_8px_rgba(176,120,244,0.38)] transition-transform duration-200 group-hover:scale-110'
+    'h-5.5 w-5.5 text-[var(--skill-icon)] transition-transform duration-200 group-hover:scale-110'
   switch (iconName) {
     case 'code':
       return <Code2 className={cls} strokeWidth={1.9} />
