@@ -123,26 +123,28 @@ export function ProjectsSection({ onOpenAllProjects }: ProjectsSectionProps) {
         </div>
 
         {/* Right Decorative Quote Bubble + Books + Thinking Kuromi */}
-        <div className="relative flex min-h-[300px] lg:min-h-full flex-col items-center justify-between py-4 px-2">
-          <SparkleStar className="self-start h-4 w-4 text-[var(--text-hand)] anim-sparkle" />
-
+        <div className="relative flex flex-col items-center justify-center lg:justify-end gap-3 px-2 py-2 lg:py-0">
           {/* Hand-drawn quote bubble outline matching reference */}
-          <div className="relative w-full max-w-[260px] px-4 py-4 anim-float-gentle">
+          <div className="relative w-full max-w-[256px] px-5 py-4 anim-float-gentle">
+            <SparkleStar className="pointer-events-none absolute -top-3 -left-1 h-4 w-4 text-[var(--text-hand)] anim-sparkle" />
             <svg
               viewBox="0 0 240 120"
               fill="none"
               preserveAspectRatio="none"
-              className="pointer-events-none absolute inset-0 h-full w-full text-[var(--accent-soft)] opacity-45"
+              className="pointer-events-none absolute inset-0 h-full w-full text-[var(--accent-soft)]"
               aria-hidden="true"
             >
               <path
                 d="M28 16C78 6 164 8 212 18C228 22 234 45 230 72C226 95 205 104 176 104L184 115L156 105C110 107 52 106 24 96C8 90 6 58 12 34C15 22 20 18 28 16Z"
+                fill="var(--bg-card)"
+                fillOpacity="0.72"
                 stroke="currentColor"
+                strokeOpacity="0.5"
                 strokeWidth="1.5"
                 strokeLinecap="round"
               />
             </svg>
-            <blockquote className="relative z-10 text-center font-hand text-[22px] sm:text-[24px] font-semibold leading-[1.2] text-[var(--text-hand)]">
+            <blockquote className="relative z-10 text-center font-hand text-[21px] sm:text-[23px] font-semibold leading-[1.2] text-[var(--text-hand)]">
               &ldquo;Dream big,
               <br />
               code harder,
@@ -153,12 +155,12 @@ export function ProjectsSection({ onOpenAllProjects }: ProjectsSectionProps) {
             </blockquote>
           </div>
 
-          <div className="relative flex w-full items-end justify-between pt-4">
+          <div className="relative flex w-full items-end justify-center">
             <img
               src="/assets/stickers/bow-lavender.png"
               alt=""
               aria-hidden="true"
-              className="mb-2 ml-1 w-10 anim-float-gentle drop-shadow-[0_4px_10px_rgba(165,103,238,0.45)]"
+              className="mr-1.5 mb-1.5 w-9 anim-float-gentle drop-shadow-[0_4px_10px_rgba(165,103,238,0.45)]"
               style={{ animationDelay: '0.8s' }}
             />
 
@@ -167,7 +169,7 @@ export function ProjectsSection({ onOpenAllProjects }: ProjectsSectionProps) {
                 src="/assets/stickers/stacked-books.png"
                 alt=""
                 aria-hidden="true"
-                className="w-[84px] drop-shadow-[0_6px_14px_rgba(10,4,22,0.75)]"
+                className="w-[78px] drop-shadow-[0_6px_14px_rgba(10,4,22,0.75)]"
               />
               <div className="relative">
                 <span
@@ -179,7 +181,7 @@ export function ProjectsSection({ onOpenAllProjects }: ProjectsSectionProps) {
                 <img
                   src="/assets/stickers/kuromi-thinking.png"
                   alt="Cute thinking Kuromi beside stacked books"
-                  className="w-[108px] anim-kuromi-bob drop-shadow-[0_8px_16px_rgba(10,4,22,0.8)]"
+                  className="w-[102px] anim-kuromi-bob drop-shadow-[0_8px_16px_rgba(10,4,22,0.8)]"
                   style={{ animationDelay: '0.4s' }}
                 />
               </div>
