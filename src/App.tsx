@@ -305,8 +305,7 @@ export default function App() {
 
   return (
     <div
-      className="relative min-h-screen w-full overflow-x-clip text-[var(--text-primary)]"
-      style={{ background: 'var(--bg-atmosphere)' }}
+      className="relative min-h-screen w-full overflow-x-clip bg-[var(--bg-canvas)] text-[var(--text-primary)]"
     >
       {loaderPhase !== 'done' && (
         <PortfolioLoader progress={loadProgress} phase={loaderPhase} />
@@ -323,7 +322,7 @@ export default function App() {
       <SparkleShower ref={sparkleShowerRef} />
 
       <main ref={mainRef} className="relative">
-        <AmbientBackdrop paused={animationsPaused} />
+        <AmbientBackdrop paused={animationsPaused} theme={theme} />
         <HeroSection
           onViewProjects={handleViewProjects}
           onContactMe={handleOpenContact}

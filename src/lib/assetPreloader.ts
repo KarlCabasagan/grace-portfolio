@@ -1,4 +1,6 @@
 export const PORTFOLIO_PRELOAD_ASSETS: readonly string[] = [
+  '/assets/backdrops/silk-dark.webp',
+  '/assets/backdrops/silk-pastel.webp',
   '/assets/backdrops/hero-collage-bleed.webp',
   '/assets/backdrops/hero-room.webp',
   '/assets/backdrops/manga-collage.webp',

@@ -131,7 +131,6 @@
     margin: 0;
     min-height: 100vh;
     background-color: var(--bg-canvas);
-    background-image: var(--bg-atmosphere);
     color: var(--text-primary);
     caret-color: var(--accent-soft);
     -webkit-font-smoothing: antialiased;
@@ -359,12 +358,10 @@
 
 @keyframes silk-sheen {
   0%, 100% {
-    opacity: 0.88;
-    transform: translate3d(0, 0, 0);
+    opacity: 0.55;
   }
   50% {
     opacity: 1;
-    transform: translate3d(0, -1.5px, 0);
   }
 }
 
