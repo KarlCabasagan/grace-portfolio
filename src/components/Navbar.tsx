@@ -24,7 +24,7 @@ interface NavbarProps {
 }
 
 function NavItemIcon({ id }: { id: NavSectionId }) {
-  const cls = 'w-3.5 h-3.5 shrink-0'
+  const cls = 'w-4 h-4 shrink-0'
   switch (id) {
     case 'home':
       return <Home className={cls} />
@@ -57,10 +57,10 @@ export function Navbar({
 
   return (
     <header
-      className="sticky top-0 z-40 h-[52px] w-full border-b border-white/[0.08] backdrop-blur-md transition-colors duration-200"
+      className="sticky top-0 z-40 h-[68px] w-full border-b border-white/[0.08] backdrop-blur-md transition-colors duration-200"
       style={{ backgroundColor: 'var(--bg-nav)' }}
     >
-      <div className="mx-auto flex h-full max-w-[1140px] items-center justify-between px-4 sm:px-6">
+      <div className="mx-auto flex h-full max-w-[1200px] items-center justify-between px-5 sm:px-8 lg:px-10">
         {/* Left brand */}
         <a
           href="#home"
@@ -68,19 +68,19 @@ export function Navbar({
             e.preventDefault()
             handleNavClick('home')
           }}
-          className="group inline-flex items-center gap-2 rounded-full py-1 pr-2 text-left transition-transform duration-200 hover:scale-[1.02]"
+          className="group inline-flex items-center gap-2.5 rounded-full py-1.5 pr-2 text-left transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]"
         >
-          <KuromiEmblemIcon className="h-8 w-8 shrink-0 transition-transform duration-300 group-hover:-rotate-6" />
-          <span className="whitespace-nowrap font-display text-[15.5px] font-bold tracking-[-0.01em] text-[var(--text-primary)]">
+          <KuromiEmblemIcon className="h-9 w-9 shrink-0 transition-transform duration-300 group-hover:-rotate-6" />
+          <span className="whitespace-nowrap font-display text-[17px] font-bold tracking-[-0.01em] text-[var(--text-primary)]">
             {PROFILE.brandName}
           </span>
-          <span className="text-[13px] text-[var(--accent-soft)]" aria-hidden="true">
+          <span className="text-[14px] text-[var(--accent-soft)]" aria-hidden="true">
             ♥
           </span>
         </a>
 
         {/* Center pill navigation (desktop) */}
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-1">
+        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-1.5">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id
             return (
@@ -92,7 +92,7 @@ export function Navbar({
                   handleNavClick(item.id)
                 }}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-bold transition-colors duration-200 ${
+                className={`relative inline-flex items-center gap-2 rounded-full px-4 py-2 text-[14px] font-bold transition-colors duration-200 active:scale-95 ${
                   isActive
                     ? 'text-[#1c0836]'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -105,7 +105,7 @@ export function Navbar({
                     className="absolute inset-0 rounded-full bg-gradient-to-r from-[#b57cf6] to-[#c798fb] shadow-[0_4px_16px_rgba(176,120,244,0.52)]"
                   />
                 )}
-                <span className="relative z-10 inline-flex items-center gap-1.5">
+                <span className="relative z-10 inline-flex items-center gap-2">
                   <NavItemIcon id={item.id} />
                   {item.label}
                 </span>
@@ -115,15 +115,15 @@ export function Navbar({
         </nav>
 
         {/* Right controls */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={onTriggerSparkles}
             title="Play Kuromi Sparkle Burst!"
             aria-label="Trigger kawaii sparkle burst"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-transparent transition-transform duration-150 hover:scale-110 active:scale-95 cursor-pointer"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-transparent transition-transform duration-150 hover:scale-110 active:scale-95 cursor-pointer"
           >
-            <GamepadIcon className="h-6 w-6" />
+            <GamepadIcon className="h-6.5 w-6.5" />
           </button>
 
           <button
@@ -136,17 +136,17 @@ export function Navbar({
                 : 'Switch to dark Kuromi theme'
             }
             onClick={onToggleTheme}
-            className="relative inline-flex h-[24px] w-[46px] items-center rounded-full border border-[var(--border-card-bright)] bg-[#3a2559] p-0.5 transition-colors duration-200 cursor-pointer"
+            className="relative inline-flex h-[26px] w-[50px] items-center rounded-full border border-[var(--border-card-bright)] bg-[#3a2559] p-0.5 transition-colors duration-200 active:scale-95 cursor-pointer"
           >
             <span
-              className={`inline-flex h-[18px] w-[18px] items-center justify-center rounded-full bg-[#e4cbfd] text-[#220e3d] shadow transition-transform duration-200 ${
-                theme === 'pastel' ? 'translate-x-[22px]' : 'translate-x-0'
+              className={`inline-flex h-[20px] w-[20px] items-center justify-center rounded-full bg-[#e4cbfd] text-[#220e3d] shadow transition-transform duration-200 ${
+                theme === 'pastel' ? 'translate-x-[24px]' : 'translate-x-0'
               }`}
             >
               {theme === 'pastel' ? (
-                <Sun className="h-2.5 w-2.5" />
+                <Sun className="h-3 w-3" />
               ) : (
-                <Moon className="h-2.5 w-2.5" />
+                <Moon className="h-3 w-3" />
               )}
             </span>
           </button>
@@ -156,9 +156,9 @@ export function Navbar({
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label="Toggle navigation menu"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-card)] bg-[var(--bg-card)] text-[var(--text-primary)] md:hidden cursor-pointer"
+            className="inline-flex h-9.5 w-9.5 items-center justify-center rounded-lg border border-[var(--border-card)] bg-[var(--bg-card)] text-[var(--text-primary)] active:scale-95 md:hidden cursor-pointer"
           >
-            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            {mobileOpen ? <X className="h-4.5 w-4.5" /> : <Menu className="h-4.5 w-4.5" />}
           </button>
         </div>
       </div>
