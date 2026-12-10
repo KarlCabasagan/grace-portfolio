@@ -1,0 +1,199 @@
+import { useState } from 'react'
+import {
+  FolderKanban,
+  Home,
+  Mail,
+  Menu,
+  Moon,
+  SlidersHorizontal,
+  Sparkles,
+  Sun,
+  User,
+  X,
+} from 'lucide-react'
+import { motion } from 'framer-motion'
+import { NAV_ITEMS, PROFILE, type NavSectionId, type ThemeMode } from '../data/portfolio'
+import { GamepadIcon, KuromiEmblemIcon } from './KawaiiIcons'
+
+interface NavbarProps {
+  activeSection: NavSectionId
+  theme: ThemeMode
+  onToggleTheme: () => void
+  onSelectSection: (id: NavSectionId) => void
+  onTriggerSparkles: () => void
+}
+
+function NavItemIcon({ id }: { id: NavSectionId }) {
+  const cls = 'w-3.5 h-3.5 shrink-0'
+  switch (id) {
+    case 'home':
+      return <Home className={cls} />
+    case 'about':
+      return <User className={cls} />
+    case 'projects':
+      return <FolderKanban className={cls} />
+    case 'skills':
+      return <SlidersHorizontal className={cls} />
+    case 'interests':
+      return <Sparkles className={cls} />
+    case 'contact':
+      return <Mail className={cls} />
+  }
+}
+
+export function Navbar({
+  activeSection,
+  theme,
+  onToggleTheme,
+  onSelectSection,
+  onTriggerSparkles,
+}: NavbarProps) {
+  const [mobileOpen, setMobileOpen] = useState(false)
+
+  const handleNavClick = (id: NavSectionId) => {
+    setMobileOpen(false)
+    onSelectSection(id)
+  }
+
+  return (
+    <header
+      className="sticky top-0 z-40 h-[58px] w-full border-b border-white/[0.08] backdrop-blur-md transition-colors duration-200"
+      style={{ backgroundColor: 'var(--bg-nav)' }}
+    >
+      <div className="mx-auto flex h-full max-w-[1060px] items-center justify-between px-4 sm:px-7">
+        {/* Left brand */}
+        <a
+          href="#home"
+          onClick={(e) => {
+            e.preventDefault()
+            handleNavClick('home')
+          }}
+          className="group inline-flex items-center gap-2 rounded-full py-1 pr-2 text-left transition-transform duration-200 hover:scale-[1.02]"
+        >
+          <KuromiEmblemIcon className="h-8 w-8 transition-transform duration-300 group-hover:-rotate-6" />
+          <span className="font-display text-[15.5px] font-bold tracking-[-0.01em] text-[var(--text-primary)]">
+            {PROFILE.brandName}
+          </span>
+          <span className="text-[13px] text-[var(--accent-soft)]" aria-hidden="true">
+            ♥
+          </span>
+        </a>
+
+        {/* Center pill navigation (desktop) */}
+        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-1">
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeSection === item.id
+            return (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={(e) => {
+                  e.preventDefault()
+                  handleNavClick(item.id)
+                }}
+                aria-current={isActive ? 'page' : undefined}
+                className={`relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-bold transition-colors duration-200 ${
+                  isActive
+                    ? 'text-[#1c0836]'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="active-nav-pill"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    className="absolute inset-0 rounded-full bg-gradient-to-r from-[#b57cf6] to-[#c798fb] shadow-[0_4px_16px_rgba(176,120,244,0.52)]"
+                  />
+                )}
+                <span className="relative z-10 inline-flex items-center gap-1.5">
+                  <NavItemIcon id={item.id} />
+                  {item.label}
+                </span>
+              </a>
+            )
+          })}
+        </nav>
+
+        {/* Right controls */}
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={onTriggerSparkles}
+            title="Play Kuromi Sparkle Burst!"
+            aria-label="Trigger kawaii sparkle burst"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-transparent transition-transform duration-150 hover:scale-110 active:scale-95 cursor-pointer"
+          >
+            <GamepadIcon className="h-6 w-6" />
+          </button>
+
+          <button
+            type="button"
+            role="switch"
+            aria-checked={theme === 'pastel'}
+            aria-label={
+              theme === 'dark'
+                ? 'Switch to pastel lavender theme'
+                : 'Switch to dark Kuromi theme'
+            }
+            onClick={onToggleTheme}
+            className="relative inline-flex h-[24px] w-[46px] items-center rounded-full border border-[var(--border-card-bright)] bg-[#3a2559] p-0.5 transition-colors duration-200 cursor-pointer"
+          >
+            <span
+              className={`inline-flex h-[18px] w-[18px] items-center justify-center rounded-full bg-[#e4cbfd] text-[#220e3d] shadow transition-transform duration-200 ${
+                theme === 'pastel' ? 'translate-x-[22px]' : 'translate-x-0'
+              }`}
+            >
+              {theme === 'pastel' ? (
+                <Sun className="h-2.5 w-2.5" />
+              ) : (
+                <Moon className="h-2.5 w-2.5" />
+              )}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-label="Toggle navigation menu"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-card)] bg-[var(--bg-card)] text-[var(--text-primary)] md:hidden cursor-pointer"
+          >
+            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Drawer */}
+      {mobileOpen && (
+        <div
+          className="border-b border-[var(--border-card)] px-4 py-3 backdrop-blur-xl md:hidden"
+          style={{ backgroundColor: 'var(--bg-nav)' }}
+        >
+          <nav aria-label="Mobile navigation" className="grid grid-cols-3 gap-2">
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeSection === item.id
+              return (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    handleNavClick(item.id)
+                  }}
+                  className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-[13px] font-bold transition-colors ${
+                    isActive
+                      ? 'bg-gradient-to-r from-[#b57cf6] to-[#c798fb] text-[#1c0836]'
+                      : 'bg-[var(--bg-card)] text-[var(--text-secondary)]'
+                  }`}
+                >
+                  <NavItemIcon id={item.id} />
+                  {item.label}
+                </a>
+              )
+            })}
+          </nav>
+        </div>
+      )}
+    </header>
+  )
+}

@@ -148,9 +148,18 @@ export function GamepadIcon({ className = 'w-6 h-6' }: { className?: string }) {
   )
 }
 
-export function SparkleStar({ className = 'w-4 h-4' }: { className?: string }) {
+export function SparkleStar({
+  className = 'w-4 h-4',
+  ...props
+}: SVGProps<SVGSVGElement>) {
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+      aria-hidden="true"
+      {...props}
+    >
       <path d="M12 1.5L14.4 9.6L22.5 12L14.4 14.4L12 22.5L9.6 14.4L1.5 12L9.6 9.6Z" />
     </svg>
   )
