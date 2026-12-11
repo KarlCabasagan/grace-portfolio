@@ -13,7 +13,7 @@ export const PORTFOLIO_PRELOAD_ASSETS: readonly string[] = [
   '/assets/interests/manga.webp',
   '/assets/interests/kuromi.webp',
   '/assets/interests/iot.webp',
-  '/assets/interests/books.webp',
+  '/assets/interests/momonga.webp',
   '/assets/interests/collecting.webp',
   '/assets/stickers/pixel-heart.webp',
   '/assets/stickers/bow-outline-purple.webp',

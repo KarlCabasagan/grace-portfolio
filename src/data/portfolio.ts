@@ -331,10 +331,10 @@ export const INTERESTS: InterestItem[] = [
     subtitle: 'MCUs, sensors & hardware',
   },
   {
-    id: 'books',
-    title: 'Books & Novels',
-    image: '/assets/interests/books.webp',
-    subtitle: 'Late-night reading corners',
+    id: 'momonga',
+    title: 'Momonga ♡',
+    image: '/assets/interests/momonga.webp',
+    subtitle: 'Cheeky Chiikawa flying squirrel',
   },
   {
     id: 'collecting',
@@ -349,6 +349,7 @@ export const FUN_FACTS: string[] = [
   "I'm a manga & manhwa enthusiast!",
   'I adore Kuromi ♡',
   'I like pandas!',
+  'I love Momonga from Chiikawa!',
 ]
 
 export const EXPERIENCE: ExperienceItem[] = [
