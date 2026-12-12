@@ -129,7 +129,7 @@ export function ProjectsCvModal({
                 type="button"
                 onClick={onClose}
                 aria-label="Close modal"
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/5 text-[#e4d5f8] transition-colors hover:bg-[#b078f4]/30 hover:text-white cursor-pointer"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5 text-[#e4d5f8] transition-colors hover:bg-[#b078f4]/30 hover:text-white cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
