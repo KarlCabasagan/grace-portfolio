@@ -2,6 +2,9 @@ import { describe, it, expect } from 'vitest'
 import {
   filterProjectsByCategory,
   getFeaturedProjects,
+  getPrimaryProjectLink,
+  getProjectCategoryCounts,
+  getProjectLinks,
   buildMailtoHref,
   isScrollSpyLocked,
   resolveActiveSection,
@@ -11,35 +14,83 @@ import { NAV_ITEMS, PROJECTS } from '../../data/portfolio'
 
 describe('portfolioUtils', () => {
   describe('getFeaturedProjects', () => {
-    it('returns exactly the 3 featured projects matching the reference grid', () => {
+    it('returns exactly the 3 requested featured projects with WebP thumbnails', () => {
       const featured = getFeaturedProjects(PROJECTS)
       expect(featured).toHaveLength(3)
       expect(featured.map((p) => p.id)).toEqual([
-        'fermonitor',
+        'mp3-player',
         'contribution-tracker',
-        'campuslink',
+        'rt-thread-oven',
       ])
+      expect(featured.every((p) => Boolean(p.image?.endsWith('.webp')))).toBe(true)
     })
   })
 
   describe('filterProjectsByCategory', () => {
-    it('returns all 8 projects when category is "all"', () => {
-      expect(filterProjectsByCategory(PROJECTS, 'all')).toHaveLength(8)
+    it('returns all 17 unique projects when category is "all"', () => {
+      const all = filterProjectsByCategory(PROJECTS, 'all')
+      expect(all).toHaveLength(17)
+      expect(new Set(all.map((p) => p.id)).size).toBe(17)
     })
 
-    it('filters strictly to IoT / Embedded projects', () => {
-      const iot = filterProjectsByCategory(PROJECTS, 'iot')
-      expect(iot.length).toBe(6)
-      expect(iot.every((p) => p.category === 'iot')).toBe(true)
+    it('filters strictly to Embedded & Hardware projects', () => {
+      const embedded = filterProjectsByCategory(PROJECTS, 'embedded')
+      expect(embedded).toHaveLength(8)
+      expect(embedded.every((p) => p.category === 'embedded')).toBe(true)
     })
 
-    it('filters strictly to web and mobile categories', () => {
-      expect(filterProjectsByCategory(PROJECTS, 'web').map((p) => p.id)).toEqual([
+    it('filters strictly to IoT & Edge AI and Web & Mobile categories', () => {
+      const iotAi = filterProjectsByCategory(PROJECTS, 'iot-ai')
+      expect(iotAi).toHaveLength(5)
+      expect(iotAi.every((p) => p.category === 'iot-ai')).toBe(true)
+
+      const webMobile = filterProjectsByCategory(PROJECTS, 'web-mobile')
+      expect(webMobile.map((p) => p.id)).toEqual([
         'contribution-tracker',
-      ])
-      expect(filterProjectsByCategory(PROJECTS, 'mobile').map((p) => p.id)).toEqual([
         'campuslink',
+        'digistamp',
+        'qr-attendance-laravel',
       ])
+    })
+  })
+
+  describe('getProjectCategoryCounts', () => {
+    it('computes dynamic counts that sum to total projects', () => {
+      const counts = getProjectCategoryCounts(PROJECTS)
+      expect(counts).toEqual({
+        all: 17,
+        embedded: 8,
+        'iot-ai': 5,
+        'web-mobile': 4,
+      })
+      expect(counts.embedded + counts['iot-ai'] + counts['web-mobile']).toBe(counts.all)
+    })
+  })
+
+  describe('getProjectLinks and getPrimaryProjectLink', () => {
+    it('collects all defined external links in priority order', () => {
+      const cts = PROJECTS.find((p) => p.id === 'contribution-tracker')!
+      expect(getProjectLinks(cts)).toEqual([
+        { href: 'https://ccs-cts.netlify.app/', label: 'Live App' },
+        {
+          href: 'https://github.com/MaryGraceSoronio/ccs-contribution-tracker-system.git',
+          label: 'GitHub',
+        },
+      ])
+      expect(getPrimaryProjectLink(cts)).toEqual({
+        href: 'https://ccs-cts.netlify.app/',
+        label: 'Live App',
+      })
+
+      const mp3 = PROJECTS.find((p) => p.id === 'mp3-player')!
+      expect(getPrimaryProjectLink(mp3)).toEqual({
+        href: 'https://github.com/MaryGraceSoronio/bca182-laboratory2-mp3-player.git',
+        label: 'GitHub',
+      })
+
+      const robot = PROJECTS.find((p) => p.id === 'line-following-robot')!
+      expect(getProjectLinks(robot)).toEqual([])
+      expect(getPrimaryProjectLink(robot)).toBeNull()
     })
   })
 

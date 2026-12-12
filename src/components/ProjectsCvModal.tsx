@@ -1,16 +1,21 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Award, Briefcase, ExternalLink, FolderKanban, GraduationCap, X } from 'lucide-react'
 import {
   EDUCATION,
   EXPERIENCE,
   LEADERSHIP,
   PROFILE,
+  PROJECT_CATEGORY_META,
   PROJECTS,
   SEMINARS,
   type ProjectCategory,
 } from '../data/portfolio'
 import { useModalPresence } from '../hooks/useModalPresence'
-import { filterProjectsByCategory } from '../lib/portfolioUtils'
+import {
+  filterProjectsByCategory,
+  getProjectCategoryCounts,
+  getProjectLinks,
+} from '../lib/portfolioUtils'
 
 interface ProjectsCvModalProps {
   open: boolean
@@ -20,11 +25,22 @@ interface ProjectsCvModalProps {
 
 type ModalTab = 'projects' | 'experience' | 'leadership'
 
+const CATEGORY_COUNTS = getProjectCategoryCounts(PROJECTS)
+
 const CATEGORIES: { id: ProjectCategory; label: string }[] = [
-  { id: 'all', label: 'All (8)' },
-  { id: 'iot', label: 'IoT & Embedded (6)' },
-  { id: 'web', label: 'Web (1)' },
-  { id: 'mobile', label: 'Mobile (1)' },
+  { id: 'all', label: `All (${CATEGORY_COUNTS.all})` },
+  {
+    id: 'embedded',
+    label: `${PROJECT_CATEGORY_META.embedded.label} (${CATEGORY_COUNTS.embedded})`,
+  },
+  {
+    id: 'iot-ai',
+    label: `${PROJECT_CATEGORY_META['iot-ai'].label} (${CATEGORY_COUNTS['iot-ai']})`,
+  },
+  {
+    id: 'web-mobile',
+    label: `${PROJECT_CATEGORY_META['web-mobile'].label} (${CATEGORY_COUNTS['web-mobile']})`,
+  },
 ]
 
 export function ProjectsCvModal({
@@ -34,6 +50,7 @@ export function ProjectsCvModal({
 }: ProjectsCvModalProps) {
   const [tab, setTab] = useState<ModalTab>('projects')
   const [category, setCategory] = useState<ProjectCategory>('all')
+  const scrollContainerRef = useRef<HTMLDivElement | null>(null)
   const { rendered, state } = useModalPresence(open, 200)
 
   useEffect(() => {
@@ -47,6 +64,23 @@ export function ProjectsCvModal({
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [open, onClose])
+
+  useEffect(() => {
+    if (!open || !rendered || tab !== 'projects' || !initialProjectId) return
+    const container = scrollContainerRef.current
+    if (!container) return
+    const target = container.querySelector<HTMLElement>(
+      `[data-project-id="${initialProjectId}"]`,
+    )
+    if (!target || typeof target.scrollIntoView !== 'function') return
+    const prefersReduced = window.matchMedia?.(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+    target.scrollIntoView({
+      block: 'nearest',
+      behavior: prefersReduced ? 'auto' : 'smooth',
+    })
+  }, [open, rendered, tab, initialProjectId])
 
   if (!rendered) return null
 
@@ -104,7 +138,7 @@ export function ProjectsCvModal({
             {/* Tabs */}
             <div className="flex flex-wrap items-center gap-2 border-b border-white/10 px-6 py-3">
               {[
-                { id: 'projects' as const, label: 'All Projects (8)', icon: FolderKanban },
+                { id: 'projects' as const, label: `All Projects (${PROJECTS.length})`, icon: FolderKanban },
                 { id: 'experience' as const, label: 'Experience & Education', icon: Briefcase },
                 { id: 'leadership' as const, label: 'Leadership & Seminars', icon: Award },
               ].map(({ id, label, icon: Icon }) => (
@@ -125,7 +159,7 @@ export function ProjectsCvModal({
             </div>
 
             {/* Body */}
-            <div className="flex-1 overflow-y-auto px-6 py-5 space-y-4">
+            <div ref={scrollContainerRef} className="flex-1 overflow-y-auto px-6 py-5 space-y-4">
               {tab === 'projects' && (
                 <>
                   <div className="flex flex-wrap gap-2">
@@ -148,31 +182,43 @@ export function ProjectsCvModal({
                   <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                     {visibleProjects.map((project) => {
                       const highlighted = initialProjectId === project.id
+                      const links = getProjectLinks(project)
                       return (
                         <div
                           key={project.id}
-                          className={`rounded-2xl border p-4 transition-colors ${
+                          data-project-id={project.id}
+                          className={`flex flex-col justify-between rounded-2xl border p-4 transition-colors ${
                             highlighted
                               ? 'border-[#d6b4fc] bg-[#432a6b]/70'
                               : 'border-white/10 bg-[#2c1b47]/65'
                           }`}
                         >
-                          <div className="flex items-start justify-between gap-2">
-                            <h3 className="font-display text-[15.5px] font-bold text-white">
-                              {project.title}
-                            </h3>
-                            <span className="shrink-0 rounded-full bg-[#b078f4]/25 px-2 py-0.5 text-[10px] font-bold uppercase text-[#e4cbfd]">
-                              {project.category}
-                            </span>
-                          </div>
-                          {project.status && (
-                            <p className="mt-0.5 text-[11px] font-semibold text-[#c89cf9]">
-                              {project.status}
+                          <div>
+                            <div className="flex items-start justify-between gap-2">
+                              <h3 className="font-display text-[15.5px] font-bold leading-snug text-white">
+                                {project.title}
+                              </h3>
+                              <div className="flex shrink-0 items-center gap-1.5">
+                                {project.featured && (
+                                  <span className="rounded-full border border-[#d6b4fc]/40 bg-[#d6b4fc]/15 px-2 py-0.5 text-[10px] font-bold uppercase text-[#eedbff]">
+                                    Featured
+                                  </span>
+                                )}
+                                <span className="rounded-full bg-[#b078f4]/25 px-2 py-0.5 text-[10px] font-bold uppercase text-[#e4cbfd]">
+                                  {PROJECT_CATEGORY_META[project.category].shortLabel}
+                                </span>
+                              </div>
+                            </div>
+                            {project.status && (
+                              <p className="mt-1 text-[11px] font-semibold text-[#c89cf9]">
+                                {project.status}
+                              </p>
+                            )}
+                            <p className="mt-2 text-[12.5px] leading-relaxed text-[#d9c8f2]">
+                              {project.fullDesc}
                             </p>
-                          )}
-                          <p className="mt-2 text-[12.5px] leading-relaxed text-[#d9c8f2]">
-                            {project.fullDesc}
-                          </p>
+                          </div>
+
                           <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
                             <div className="flex flex-wrap gap-1.5">
                               {project.tags.map((tag) => (
@@ -184,28 +230,21 @@ export function ProjectsCvModal({
                                 </span>
                               ))}
                             </div>
-                            <div className="flex items-center gap-2">
-                              {project.githubUrl && (
-                                <a
-                                  href={project.githubUrl}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  className="inline-flex items-center gap-1 rounded-full border border-[#c89cf9]/35 px-2.5 py-1 text-[11px] font-bold text-[#e8d5ff] hover:bg-[#b078f4]/30"
-                                >
-                                  GitHub <ExternalLink className="h-3 w-3" />
-                                </a>
-                              )}
-                              {project.hacksterUrl && (
-                                <a
-                                  href={project.hacksterUrl}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  className="inline-flex items-center gap-1 rounded-full border border-[#c89cf9]/35 px-2.5 py-1 text-[11px] font-bold text-[#e8d5ff] hover:bg-[#b078f4]/30"
-                                >
-                                  Hackster <ExternalLink className="h-3 w-3" />
-                                </a>
-                              )}
-                            </div>
+                            {links.length > 0 && (
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                {links.map((link) => (
+                                  <a
+                                    key={link.label}
+                                    href={link.href}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="inline-flex items-center gap-1 rounded-full border border-[#c89cf9]/35 px-2.5 py-1 text-[11px] font-bold text-[#e8d5ff] transition-colors hover:bg-[#b078f4]/30"
+                                  >
+                                    {link.label} <ExternalLink className="h-3 w-3" />
+                                  </a>
+                                ))}
+                              </div>
+                            )}
                           </div>
                         </div>
                       )

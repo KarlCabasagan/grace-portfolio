@@ -2,7 +2,7 @@ import { memo } from 'react'
 import { ArrowRight, ExternalLink, Folder } from 'lucide-react'
 import { PROJECTS, type ProjectItem } from '../data/portfolio'
 import { useSectionInView } from '../hooks/useSectionInView'
-import { getFeaturedProjects } from '../lib/portfolioUtils'
+import { getFeaturedProjects, getPrimaryProjectLink } from '../lib/portfolioUtils'
 import { SketchyHeartIcon, SparkleStar } from './KawaiiIcons'
 
 interface ProjectsSectionProps {
@@ -50,86 +50,89 @@ export const ProjectsSection = memo(function ProjectsSection({
       {/* 3 Project Cards + Right Quote/Books/Kuromi Column */}
       <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-[1fr_260px] xl:grid-cols-[1fr_280px]">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          {featured.map((project) => (
-            <article
-              key={project.id}
-              className="group kuromi-card kuromi-card-interactive flex flex-col overflow-hidden rounded-2xl"
-            >
-              <button
-                type="button"
-                onClick={() => handleCardInspect(project)}
-                className="relative aspect-[16/10] w-full overflow-hidden bg-[#1a0d30] text-left cursor-pointer"
-                aria-label={`Inspect ${project.title} details`}
+          {featured.map((project) => {
+            const primaryLink = getPrimaryProjectLink(project)
+            return (
+              <article
+                key={project.id}
+                className="group kuromi-card kuromi-card-interactive flex flex-col overflow-hidden rounded-2xl"
               >
-                {project.image && (
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    width={800}
-                    height={500}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                <button
+                  type="button"
+                  onClick={() => handleCardInspect(project)}
+                  className="relative aspect-[16/10] w-full overflow-hidden bg-[#1a0d30] text-left cursor-pointer"
+                  aria-label={`Inspect ${project.title} details`}
+                >
+                  {project.image && (
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      width={800}
+                      height={500}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                    />
+                  )}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#24133d]/55 via-transparent to-transparent"
                   />
-                )}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#24133d]/55 via-transparent to-transparent"
-                />
-              </button>
+                </button>
 
-              <div className="flex flex-1 flex-col justify-between gap-5 p-5">
-                <div>
-                  <h3 className="font-display text-[17.5px] font-bold leading-snug text-[var(--text-primary)]">
-                    {project.title}
-                  </h3>
-                  <p className="mt-2 text-[14px] leading-[1.6] text-[var(--text-secondary)] line-clamp-3">
-                    {project.shortDesc}
-                  </p>
-                </div>
-
-                <div className="flex items-center justify-between gap-2 pt-1">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    {project.tags.slice(0, 3).map((tag) => (
-                      <span
-                        key={tag}
-                        className="whitespace-nowrap rounded-full border px-2.5 py-1 text-[12px] font-bold"
-                        style={{
-                          backgroundColor: 'var(--tag-bg)',
-                          borderColor: 'var(--tag-border)',
-                          color: 'var(--tag-text)',
-                        }}
-                      >
-                        {tag}
-                      </span>
-                    ))}
+                <div className="flex flex-1 flex-col justify-between gap-5 p-5">
+                  <div>
+                    <h3 className="font-display text-[17px] font-bold leading-snug text-[var(--text-primary)]">
+                      {project.title}
+                    </h3>
+                    <p className="mt-2 text-[14px] leading-[1.6] text-[var(--text-secondary)] line-clamp-3">
+                      {project.shortDesc}
+                    </p>
                   </div>
 
-                  {project.githubUrl ? (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`Open ${project.title} repository`}
-                      title="View Repository"
-                      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--tag-border)] bg-[var(--tag-bg)] text-[var(--tag-text)] transition-transform duration-150 hover:opacity-85 active:scale-95"
-                    >
-                      <ExternalLink className="h-4 w-4" />
-                    </a>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => handleCardInspect(project)}
-                      aria-label={`Inspect ${project.title}`}
-                      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--tag-border)] bg-[var(--tag-bg)] text-[var(--tag-text)] transition-transform duration-150 hover:opacity-85 active:scale-95 cursor-pointer"
-                    >
-                      <ExternalLink className="h-4 w-4" />
-                    </button>
-                  )}
+                  <div className="flex items-center justify-between gap-2 pt-1">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {project.tags.slice(0, 3).map((tag) => (
+                        <span
+                          key={tag}
+                          className="whitespace-nowrap rounded-full border px-2.5 py-1 text-[12px] font-bold"
+                          style={{
+                            backgroundColor: 'var(--tag-bg)',
+                            borderColor: 'var(--tag-border)',
+                            color: 'var(--tag-text)',
+                          }}
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    {primaryLink ? (
+                      <a
+                        href={primaryLink.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`Open ${project.title} ${primaryLink.label}`}
+                        title={primaryLink.label}
+                        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--tag-border)] bg-[var(--tag-bg)] text-[var(--tag-text)] transition-transform duration-150 hover:opacity-85 active:scale-95"
+                      >
+                        <ExternalLink className="h-4 w-4" />
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => handleCardInspect(project)}
+                        aria-label={`Inspect ${project.title}`}
+                        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--tag-border)] bg-[var(--tag-bg)] text-[var(--tag-text)] transition-transform duration-150 hover:opacity-85 active:scale-95 cursor-pointer"
+                      >
+                        <ExternalLink className="h-4 w-4" />
+                      </button>
+                    )}
+                  </div>
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            )
+          })}
         </div>
 
         {/* Right Decorative Quote Bubble + Books + Thinking Kuromi */}
